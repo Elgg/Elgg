@@ -23,12 +23,6 @@ if (elgg_language_key_exists("error:{$type}:title")) {
 	$title = elgg_echo("error:{$type}:title");
 }
 
-if (elgg_view_exists("errors/{$type}")) {
-	$content = elgg_view("errors/{$type}", $params);
-} else {
-	$content = elgg_view('errors/default', $params);
-}
-
 $httpCodes = [
 	'400' => 'Bad Request',
 	'401' => 'Unauthorized',
@@ -47,7 +41,10 @@ $layout = elgg_in_context('admin') && elgg_is_admin_logged_in() ? 'admin' : 'err
 
 $body = elgg_view_layout($layout, [
 	'title' => $title,
-	'content' => $content,
+	'content' => elgg_view_first([
+		"errors/{$type}",
+		'errors/default',
+	], $params),
 	'filter' => false,
 ]);
 

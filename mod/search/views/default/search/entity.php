@@ -20,18 +20,10 @@ $type = $entity->getType();
 $subtype = $entity->getSubtype();
 $search_type = elgg_extract('search_type', $params);
 
-$views = [
+echo elgg_view_first([
 	"search/{$search_type}/{$type}/{$subtype}",
 	"search/{$search_type}/{$type}/default",
 	"search/{$type}/{$subtype}",
 	"search/{$type}/default",
 	'search/entity/default',
-];
-
-foreach ($views as $view) {
-	if (elgg_view_exists($view)) {
-		echo elgg_view($view, $vars);
-		
-		return;
-	}
-}
+], $vars);

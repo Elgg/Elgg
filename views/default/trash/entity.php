@@ -10,17 +10,8 @@ if (!$entity instanceof \ElggEntity) {
 	return;
 }
 
-$views = [
+echo elgg_view_first([
 	"trash/{$entity->getType()}/{$entity->getSubtype()}",
 	"trash/{$entity->getType()}/default",
 	'trash/entity/default',
-];
-
-foreach ($views as $view) {
-	if (!elgg_view_exists($view)) {
-		continue;
-	}
-	
-	echo elgg_view($view, $vars);
-	break;
-}
+], $vars);

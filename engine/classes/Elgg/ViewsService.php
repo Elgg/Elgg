@@ -374,6 +374,29 @@ class ViewsService {
 	}
 
 	/**
+	 * Returns the contents of the first view that exists in the provided list
+	 *
+	 * @param string[] $views array of view names to check
+	 * @param array    $vars  variables to pass to the view
+	 *
+	 * @return string|null
+	 *
+	 * @since 7.2
+	 * @see elgg_view_first()
+	 */
+	public function renderFirstView(array $views, array $vars = []): ?string {
+		foreach ($views as $view) {
+			if (!$this->viewExists($view)) {
+				continue;
+			}
+
+			return $this->renderView($view, $vars);
+		}
+
+		return null;
+	}
+
+	/**
 	 * Wrapper for file_exists() that caches false results (the stat cache only caches true results).
 	 * This saves us from many unneeded file stat calls when a common view uses a fallback.
 	 *
