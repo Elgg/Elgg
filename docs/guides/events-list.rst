@@ -147,13 +147,9 @@ System events
 	Triggered after the ``init, system`` event. All plugins are fully loaded and the engine is ready
 	to serve pages.
 
-**regenerate_site_secret:before, system**
-    Return false to cancel regenerating the site secret. You should also provide a message
-    to the user.
+**regenerate_site_secret, system** |sequence|
+    Return false to cancel regenerating the site secret. You should also provide a message to the user.
 
-**regenerate_site_secret:after, system**
-    Triggered after the site secret has been regenerated.
-     
 **register, menu:<menu_name>** |results|
 	Filters the initial list of menu items pulled from configuration, before the menu has been split into
 	sections. Triggered by ``elgg_view_menu()`` and ``elgg()->menus->getMenu()``.

@@ -57,8 +57,6 @@ class EventsService {
 	 * @param array  $options (internal) options for triggering the event
 	 *
 	 * @see elgg_trigger_event()
-	 * @see elgg_trigger_after_event()
-	 * @see elgg_trigger_before_event()
 	 *
 	 * @return bool
 	 * @throws \Throwable
@@ -184,8 +182,9 @@ class EventsService {
 	 * @see EventsService::trigger()
 	 * @see EventsService::triggerAfter()
 	 * @since 2.0.0
+	 * @internal use EventsService::triggerSequence()
 	 */
-	public function triggerBefore(string $name, string $type, $object = null, array $options = []): bool {
+	public function triggerBefore(string $name, string $type, mixed $object = null, array $options = []): bool {
 		return $this->trigger("{$name}:before", $type, $object, $options);
 	}
 
@@ -206,8 +205,9 @@ class EventsService {
 	 * @see EventsService::trigger()
 	 * @see EventsService::triggerBefore()
 	 * @since 2.0.0
+	 * @internal use EventsService::triggerSequence()
 	 */
-	public function triggerAfter(string $name, string $type, $object = null, array $options = []): void {
+	public function triggerAfter(string $name, string $type, mixed $object = null, array $options = []): void {
 		$options[self::OPTION_STOPPABLE] = false;
 		
 		$this->trigger("{$name}:after", $type, $object, $options);
@@ -241,7 +241,7 @@ class EventsService {
 		}
 
 		if ($callable) {
-			$result = call_user_func($callable, $object);
+			$result = call_user_func($callable, $object) ?? true;
 		}
 
 		if ($result !== false) {
