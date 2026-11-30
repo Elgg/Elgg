@@ -4,6 +4,7 @@ use Elgg\Application;
 use Elgg\Application\ShutdownHandler;
 use Elgg\Exceptions\ConfigurationException;
 use Elgg\Exceptions\InvalidArgumentException;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 
 class ElggPluginUnitTest extends \Elgg\UnitTestCase {
 
@@ -176,6 +177,7 @@ class ElggPluginUnitTest extends \Elgg\UnitTestCase {
 		}
 	}
 
+	#[AllowMockObjectsWithoutExpectations]
 	public function testUsesBootstrapOnUpgrade() {
 
 		try {

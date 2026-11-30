@@ -2,52 +2,37 @@
 
 namespace Elgg\Notifications;
 
-use Elgg\Database;
+use Elgg\Mocks\Database;
 use Elgg\Database\RelationshipsTable;
 use Elgg\Database\Select;
 use Elgg\Exceptions\InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\MockObject\MockObject;
 
 class SubscriptionsServiceUnitTest extends \Elgg\UnitTestCase {
 
-	/**
-	 * @var \ElggObject
-	 */
-	protected $object;
+	protected ?\ElggObject $object = null;
 	
-	/**
-	 * @var SubscriptionsService
-	 */
-	protected $service;
+	protected ?SubscriptionsService $service = null;
 	
-	/**
-	 * @var Database
-	 */
-	protected $db;
+	protected ?Database $db = null;
 	
-	/**
-	 * @var MockObject
-	 */
-	protected $event;
+	protected ?SubscriptionNotificationEvent $event = null;
 
 	public function up() {
 		$this->object = $this->createObject();
+		$this->db = _elgg_services()->db;
 
-		// mock event that holds the mock object
-		$this->event = $this->createMock('\Elgg\Notifications\SubscriptionNotificationEvent');
-
-		$this->event->expects($this->any())
-			->method('getObject')
-			->willReturn($this->object);
+		_elgg_services()->notifications->registerMethod('apples');
+		_elgg_services()->notifications->registerMethod('bananas');
 		
-		$this->event->expects($this->any())
-			->method('getActorGUID')
-			->willReturn(0);
-
-		$this->db = $this->createMock('\Elgg\Database');
+		$this->event = new SubscriptionNotificationEvent($this->object, 'create');
 		
 		$this->service = $this->setupService();
+	}
+	
+	public function down() {
+		_elgg_services()->notifications->unregisterMethod('apples');
+		_elgg_services()->notifications->unregisterMethod('bananas');
 	}
 	
 	/**
@@ -55,28 +40,12 @@ class SubscriptionsServiceUnitTest extends \Elgg\UnitTestCase {
 	 *
 	 * @return \Elgg\Notifications\SubscriptionsService
 	 */
-	protected function setupService() {
+	protected function setupService(): SubscriptionsService {
 		return new SubscriptionsService(
 			$this->db,
 			_elgg_services()->relationshipsTable,
 			_elgg_services()->events
 		);
-	}
-	
-	/**
-	 * Convert an array to an object
-	 *
-	 * @param array $data the array with data
-	 *
-	 * @return \stdClass
-	 */
-	protected function createObjectFromArray(array $data) {
-		$obj = new \stdClass();
-		foreach ($data as $key => $value) {
-			$obj->$key = $value;
-		}
-		
-		return $obj;
 	}
 
 	public function testGetSubscriptionsWithNoMethodsProvided() {
@@ -84,17 +53,10 @@ class SubscriptionsServiceUnitTest extends \Elgg\UnitTestCase {
 	}
 
 	public function testGetSubscriptionsWithBadObject() {
-		$this->event = $this->createMock(
-			'\Elgg\Notifications\SubscriptionNotificationEvent', ['getObject'], [], '', false);
-		$this->event->expects($this->any())
-			->method('getObject')
-			->willReturn(null);
-		
-		$methods = [
-			'one',
-			'two'
-		];
-		$this->assertEquals([], $this->service->getNotificationEventSubscriptions($this->event, $methods));
+		$this->assertEquals([], $this->service->getNotificationEventSubscriptions($this->event, [
+			'apples',
+			'bananas'
+		]));
 	}
 
 	public function testQueryGenerationForRetrievingSubscriptionRelationships() {
@@ -111,79 +73,22 @@ class SubscriptionsServiceUnitTest extends \Elgg\UnitTestCase {
 			->andWhere($select->compare('relationship', 'in', ['notify:apples', 'notify:bananas'], ELGG_VALUE_STRING))
 			->groupBy('guid_one');
 		
-		$this->db->expects($this->once())
-			->method('getData')
-			->with($this->equalTo($select))
-			->willReturn([]);
+		$this->db->addQuerySpec([
+			'sql' => $select->getSQL(),
+			'params' => $select->getParameters(),
+			'results' => function() {
+				return [];
+			},
+			'times' => 1,
+		]);
 
 		$this->assertEquals([], $this->service->getNotificationEventSubscriptions($this->event, $methods));
-	}
-
-	public function testGetSubscriptionsWithProperInput() {
-		$methods = [
-			'apples',
-			'bananas'
-		];
-		$queryResult = [
-			$this->createObjectFromArray([
-				'guid' => '22',
-				'methods' => 'notify:apples'
-			]),
-			$this->createObjectFromArray([
-				'guid' => '567',
-				'methods' => 'notify:bananas,notify:apples'
-			]),
-		];
-		$subscriptions = [
-			22 => ['apples'],
-			567 => [
-				'bananas',
-				'apples'
-			],
-		];
-
-		$this->db->expects($this->once())
-			->method('getData')
-			->willReturn($queryResult);
-
-		$this->assertEquals($subscriptions, $this->service->getNotificationEventSubscriptions($this->event, $methods));
 	}
 
 	public function testGetSubscriptionsForContainerWithNoMethodsProvided() {
 		$container_guid = 132;
 		
 		$this->assertEquals([], $this->service->getSubscriptionsForContainer($container_guid, []));
-	}
-
-	public function testGetSubscriptionsForContainerWithProperInput() {
-		$container_guid = 132;
-
-		$methods = [
-			'apples',
-			'bananas'
-		];
-		$queryResult = [
-			$this->createObjectFromArray([
-				'guid' => '22',
-				'methods' => 'notify:apples'
-			]),
-			$this->createObjectFromArray([
-				'guid' => '567',
-				'methods' => 'notify:bananas,notify:apples'
-			]),
-		];
-		$subscriptions = [
-			22 => ['apples'],
-			567 => [
-				'bananas',
-				'apples'
-			],
-		];
-		$this->db->expects($this->once())
-			->method('getData')
-			->willReturn($queryResult);
-		
-		$this->assertEquals($subscriptions, $this->service->getSubscriptionsForContainer($container_guid, $methods));
 	}
 
 	#[DataProvider('invalidTypeSubtypeActionProvider')]

@@ -7,21 +7,10 @@ use Elgg\Helpers\Upgrade\NonRequiredTestBatch;
 
 class LocatorUnitTest extends \Elgg\UnitTestCase {
 
-	/**
-	 * @var \ElggPlugin
-	 */
-	private $plugin;
+	protected ?\ElggPlugin $plugin = null;
 
 	public function up() {
-		$this->plugin = $this->getMockBuilder(\ElggPlugin::class)
-			->disableOriginalConstructor()
-			->onlyMethods(['getStaticConfig', 'getID'])
-			->getMock();
-
-		$this->plugin
-			->expects($this->any())
-			->method('getID')
-			->willReturn('test_plugin');
+		$this->plugin = \ElggPlugin::fromId('test_plugin', $this->normalizeTestFilePath('mod/'));
 	}
 
 	public function testCanGetPluginUpgrade() {

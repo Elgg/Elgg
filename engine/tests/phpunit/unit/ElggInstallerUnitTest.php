@@ -4,7 +4,9 @@ use Elgg\Application;
 use Elgg\Config;
 use Elgg\Mocks\Di\InternalContainer;
 use Elgg\Project\Paths;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 
+#[AllowMockObjectsWithoutExpectations]
 class ElggInstallerUnitTest extends \Elgg\UnitTestCase {
 
 	/**
