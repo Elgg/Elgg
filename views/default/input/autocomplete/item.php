@@ -14,16 +14,15 @@ if (!$entity instanceof \ElggEntity) {
 $type = $entity->getType();
 $subtype = $entity->getSubtype();
 
-$views = [
+$result = elgg_view_first([
 	"input/autocomplete/{$type}/{$subtype}",
 	"input/autocomplete/{$type}/default",
 	'input/autocomplete/default',
-];
-foreach ($views as $view) {
-	if (elgg_view_exists($view)) {
-		echo elgg_view($view, $vars);
-		return;
-	}
+], $vars);
+
+if ($result === null) {
+	elgg_log("No autocomplete item view could be found for {$entity->guid}", \Psr\Log\LogLevel::WARNING);
+	return;
 }
 
-elgg_log("No autocomplete item view could be found for {$entity->guid}", \Psr\Log\LogLevel::WARNING);
+echo $result;

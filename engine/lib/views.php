@@ -158,6 +158,20 @@ function elgg_view(string $view, array $vars = [], string $viewtype = ''): strin
 }
 
 /**
+ * Returns the contents of the first view that exists in the provided list
+ *
+ * @param string[] $views array of view names to check
+ * @param array    $vars  variables to pass to the view
+ *
+ * @return string|null
+ *
+ * @since 7.2
+ */
+function elgg_view_first(array $views, array $vars = []): ?string {
+	return _elgg_services()->views->renderFirstView($views, $vars);
+}
+
+/**
  * Extends a view with another view.
  *
  * The output of any view can be prepended or appended to any other view.
@@ -362,19 +376,11 @@ function elgg_view_layout(string $layout_name, array $vars = []): string {
 
 	$vars['layout'] = $layout_name;
 
-	$layout_views = [
+	$output = (string) elgg_view_first([
 		"page/layouts/{$layout_name}",
 		'page/layouts/default',
-	];
-
-	$output = '';
-	foreach ($layout_views as $layout_view) {
-		if (elgg_view_exists($layout_view)) {
-			$output = elgg_view($layout_view, $vars);
-			break;
-		}
-	}
-
+	], $vars);
+	
 	$timer->end([__FUNCTION__]);
 	return $output;
 }
@@ -456,23 +462,12 @@ function elgg_view_menu($menu, array $vars = []): string {
 	if (!$menu instanceof Menu) {
 		throw new ElggInvalidArgumentException('$menu must be a menu name, a Menu, or UnpreparedMenu');
 	}
-
-	$name = $menu->getName();
-	$params = $menu->getParams();
-
-	$views = [
-		$menu_view,
-		"navigation/menu/{$name}",
-		'navigation/menu/default',
-	];
-
-	foreach ($views as $view) {
-		if (elgg_view_exists($view)) {
-			return elgg_view($view, $params);
-		}
-	}
 	
-	return '';
+	return (string) elgg_view_first([
+		$menu_view,
+		"navigation/menu/{$menu->getName()}",
+		'navigation/menu/default',
+	], $menu->getParams());
 }
 
 /**
@@ -512,23 +507,13 @@ function elgg_view_entity(\ElggEntity $entity, array $vars = []): string {
 	$entity_subtype = $entity->getSubtype();
 
 	$subview = $vars['full_view'] ? 'full' : 'summary';
-
-	$entity_views = [
+	
+	return (string) elgg_view_first([
 		(string) elgg_extract('item_view', $vars, ''),
 		"{$entity_type}/{$entity_subtype}/{$subview}",
 		"{$entity_type}/{$entity_subtype}",
 		"{$entity_type}/default",
-	];
-
-	$contents = '';
-	foreach ($entity_views as $view) {
-		if (elgg_view_exists($view)) {
-			$contents = elgg_view($view, $vars);
-			break;
-		}
-	}
-
-	return $contents;
+	], $vars);
 }
 
 /**
@@ -547,28 +532,14 @@ function elgg_view_entity(\ElggEntity $entity, array $vars = []): string {
  * @return string HTML to display or false
  */
 function elgg_view_entity_icon(\ElggEntity $entity, string $size = 'medium', array $vars = []): string {
-
 	$vars['entity'] = $entity;
 	$vars['size'] = $size;
-
-	$entity_type = $entity->getType();
-
-	$subtype = $entity->getSubtype();
-
-	$contents = '';
-	if (elgg_view_exists("icon/{$entity_type}/{$subtype}")) {
-		$contents = elgg_view("icon/{$entity_type}/{$subtype}", $vars);
-	}
 	
-	if (empty($contents) && elgg_view_exists("icon/{$entity_type}/default")) {
-		$contents = elgg_view("icon/{$entity_type}/default", $vars);
-	}
-	
-	if (empty($contents)) {
-		$contents = elgg_view('icon/default', $vars);
-	}
-
-	return $contents;
+	return (string) elgg_view_first([
+		"icon/{$entity->getType()}/{$entity->getSubtype()}",
+		"icon/{$entity->getType()}/default",
+		'icon/default',
+	], $vars);
 }
 
 /**
@@ -599,20 +570,12 @@ function elgg_view_annotation(\ElggAnnotation $annotation, array $vars = []): st
 	if (empty($name)) {
 		return '';
 	}
-
-	$annotation_views = [
+	
+	return (string) elgg_view_first([
 		(string) elgg_extract('item_view', $vars, ''),
 		"annotation/{$name}",
 		'annotation/default',
-	];
-
-	foreach ($annotation_views as $view) {
-		if (elgg_view_exists($view)) {
-			return elgg_view($view, $vars);
-		}
-	}
-
-	return '';
+	], $vars);
 }
 
 /**
@@ -641,18 +604,13 @@ function elgg_view_annotation(\ElggAnnotation $annotation, array $vars = []): st
  * @return string The rendered list of entities
  */
 function elgg_view_entity_list(array $entities, array $vars = []): string {
-	$offset = (int) get_input('offset', 0);
-
-	// list type can be passed as request parameter
-	$list_type = get_input('list_type', 'list');
-
 	$defaults = [
 		'items' => $entities,
 		'list_class' => 'elgg-list-entity',
 		'full_view' => true,
 		'pagination' => true,
-		'list_type' => $list_type,
-		'offset' => $offset,
+		'list_type' => (string) get_input('list_type', 'list'),
+		'offset' => (int) get_input('offset', 0),
 		'limit' => null,
 	];
 
@@ -662,13 +620,11 @@ function elgg_view_entity_list(array $entities, array $vars = []): string {
 		// no need for pagination if listing is unlimited
 		$vars['pagination'] = false;
 	}
-
-	$view = "page/components/{$vars['list_type']}";
-	if (!elgg_view_exists($view)) {
-		$view = 'page/components/list';
-	}
 	
-	return elgg_view($view, $vars);
+	return (string) elgg_view_first([
+		"page/components/{$vars['list_type']}",
+		'page/components/list',
+	], $vars);
 }
 
 /**
@@ -690,16 +646,13 @@ function elgg_view_entity_list(array $entities, array $vars = []): string {
  * @return string The list of annotations
  */
 function elgg_view_annotation_list(array $annotations, array $vars = []): string {
-	// list type can be passed as request parameter
-	$list_type = get_input('list_type', 'list');
-
 	$defaults = [
 		'items' => $annotations,
 		'offset' => null,
 		'limit' => null,
 		'list_class' => 'elgg-list-annotation',
 		'full_view' => true,
-		'list_type' => $list_type,
+		'list_type' => (string) get_input('list_type', 'list'),
 		'offset_key' => 'annoff',
 	];
 
@@ -709,13 +662,11 @@ function elgg_view_annotation_list(array $annotations, array $vars = []): string
 		// no need for pagination if listing is unlimited
 		$vars['pagination'] = false;
 	}
-
-	$view = "page/components/{$vars['list_type']}";
-	if (!elgg_view_exists($view)) {
-		$view = 'page/components/list';
-	}
 	
-	return elgg_view($view, $vars);
+	return (string) elgg_view_first([
+		"page/components/{$vars['list_type']}",
+		'page/components/list',
+	], $vars);
 }
 
 /**
@@ -737,16 +688,13 @@ function elgg_view_annotation_list(array $annotations, array $vars = []): string
  * @return string The list of relationships
  */
 function elgg_view_relationship_list(array $relationships, array $vars = []): string {
-	// list type can be passed as request parameter
-	$list_type = get_input('list_type', 'list');
-
 	$defaults = [
 		'items' => $relationships,
 		'offset' => null,
 		'limit' => null,
 		'list_class' => 'elgg-list-relationship',
 		'full_view' => false,
-		'list_type' => $list_type,
+		'list_type' => (string) get_input('list_type', 'list'),
 		'offset_key' => 'reloff',
 	];
 	
@@ -756,13 +704,11 @@ function elgg_view_relationship_list(array $relationships, array $vars = []): st
 		// no need for pagination if listing is unlimited
 		$vars['pagination'] = false;
 	}
-	
-	$view = "page/components/{$vars['list_type']}";
-	if (!elgg_view_exists($view)) {
-		$view = 'page/components/list';
-	}
-	
-	return elgg_view($view, $vars);
+		
+	return (string) elgg_view_first([
+		"page/components/{$vars['list_type']}",
+		'page/components/list',
+	], $vars);
 }
 
 /**
@@ -794,19 +740,11 @@ function elgg_view_relationship(\ElggRelationship $relationship, array $vars = [
 		return '';
 	}
 	
-	$relationship_views = [
+	return (string) elgg_view_first([
 		(string) elgg_extract('item_view', $vars, ''),
 		"relationship/{$name}",
 		'relationship/default',
-	];
-	
-	foreach ($relationship_views as $view) {
-		if (elgg_view_exists($view)) {
-			return elgg_view($view, $vars);
-		}
-	}
-	
-	return '';
+	], $vars);
 }
 
 /**
@@ -982,7 +920,7 @@ function elgg_view_river_item(\ElggRiverItem $item, array $vars = []): string {
 	$subtype = $object->getSubtype();
 	$action = $item->action_type;
 
-	$river_views = [
+	return (string) elgg_view_first([
 		elgg_extract('item_view', $vars, ''),
 		'river/item', // important for other viewtypes, e.g. "rss"
 		$view,
@@ -991,15 +929,7 @@ function elgg_view_river_item(\ElggRiverItem $item, array $vars = []): string {
 		"river/{$type}/{$action}",
 		"river/{$type}/default",
 		'river/elements/layout',
-	];
-
-	foreach ($river_views as $view) {
-		if (elgg_view_exists($view)) {
-			return elgg_view($view, $vars);
-		}
-	}
-
-	return '';
+	], $vars);
 }
 
 /**

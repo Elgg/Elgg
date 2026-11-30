@@ -1,23 +1,13 @@
 <?php
 
 $entity = elgg_extract('entity', $vars);
-if (!$entity instanceof ElggEntity) {
+if (!$entity instanceof \ElggEntity) {
 	return;
 }
 
-$type = $entity->getType();
-$subtype = $entity->getSubtype();
+$result = elgg_view_first([
+	"search/{$entity->getType()}/{$entity->getSubtype()}",
+	"search/{$entity->getType()}/default",
+], $vars);
 
-$views = [
-	"search/$type/$subtype",
-	"search/$type/default",
-];
-
-foreach ($views as $view) {
-	if (elgg_view_exists($view)) {
-		echo elgg_view($view, $vars);
-		return;
-	}
-}
-
-echo json_encode($entity->toObject());
+echo $result ?? json_encode($entity->toObject());

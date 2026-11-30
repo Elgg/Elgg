@@ -13,19 +13,15 @@ if (!$entity instanceof \ElggFile) {
 if (elgg_extract('full_view', $vars) && !elgg_in_context('gallery')) {
 	$mime = $entity->getMimeType() ?: '';
 	$base_type = substr($mime, 0, strpos($mime, '/'));
-
-	$extra = '';
-	if (elgg_view_exists("file/specialcontent/{$mime}")) {
-		$extra = elgg_view("file/specialcontent/{$mime}", $vars);
-	} elseif (elgg_view_exists("file/specialcontent/{$base_type}/default")) {
-		$extra = elgg_view("file/specialcontent/{$base_type}/default", $vars);
-	}
 	
 	$params = [
 		'show_summary' => true,
 		'icon_entity' => $entity->getOwnerEntity(),
 		'body' => elgg_view('output/longtext', ['value' => $entity->description]),
-		'attachments' => $extra,
+		'attachments' => elgg_view_first([
+			"file/specialcontent/{$mime}",
+			"file/specialcontent/{$base_type}/default",
+		], $vars),
 		'show_navigation' => true,
 	];
 	$params = $params + $vars;

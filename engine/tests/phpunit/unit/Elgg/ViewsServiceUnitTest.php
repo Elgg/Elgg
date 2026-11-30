@@ -31,6 +31,15 @@ class ViewsServiceUnitTest extends \Elgg\UnitTestCase {
 		
 		_elgg_services()->logger->enable();
 	}
+	
+	public function testRenderFirstView() {
+		$this->assertNull($this->views->renderFirstView([]));
+
+		$this->assertEquals('1', $this->views->renderFirstView(['output/1', 'output/2']));
+		$this->assertEquals('2', $this->views->renderFirstView(['output/1-fail', 'output/2']));
+		
+		$this->assertNull($this->views->renderFirstView(['output/1-fail', 'output/2-fail']));
+	}
 
 	public function testCanExtendViews() {
 		$this->views->extendView('foo', 'bar');
