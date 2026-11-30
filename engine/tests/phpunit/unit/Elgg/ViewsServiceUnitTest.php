@@ -6,33 +6,30 @@ use Elgg\Project\Paths;
 
 class ViewsServiceUnitTest extends \Elgg\UnitTestCase {
 
-	/**
-	 * @var EventsService
-	 */
-	protected $events;
+	protected ?EventsService $events = null;
 
-	/**
-	 * @var ViewsService
-	 */
-	protected $views;
-	protected $viewsDir;
+	protected ?ViewsService $views = null;
+	
+	protected ?string $viewsDir = null;
 
 	public function up() {
-		$this->viewsDir = $this->normalizeTestFilePath("views");
+		$this->viewsDir = $this->normalizeTestFilePath('views');
 
 		$this->events = new EventsService(_elgg_services()->handlers);
-		$logger = $this->createMock('\Elgg\Logger', array(), array(), '', false);
 
 		$this->views = new ViewsService($this->events, _elgg_services()->request, _elgg_services()->config, _elgg_services()->serverCache);
-		$this->views->setLogger($logger);
 		$this->views->autoregisterViews('', "{$this->viewsDir}/default", 'default');
 		$this->views->autoregisterViews('', "{$this->viewsDir}/json", 'json');
 		$this->views->setViewtype('');
+		
+		_elgg_services()->logger->disable();
 	}
 	
 	public function down() {
 		set_input('view', '');
 		elgg_set_config('view', null);
+		
+		_elgg_services()->logger->enable();
 	}
 
 	public function testCanExtendViews() {

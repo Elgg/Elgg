@@ -3,12 +3,11 @@
 namespace Elgg;
 
 use Elgg\Helpers\Database\DatabaseTestObj;
-use PHPUnit\Framework\MockObject\MockObject;
 
 class DatabaseUnitTest extends \Elgg\UnitTestCase {
 
 	public function testFingerprintingOfCallbacks() {
-		$db = $this->getDbMock();
+		$db = _elgg_services()->db;
 		
 		$prints = [];
 		$uniques = 0;
@@ -42,24 +41,10 @@ class DatabaseUnitTest extends \Elgg\UnitTestCase {
 	}
 
 	public function testInvalidCallbacksThrow() {
-		$db = $this->getDbMock();
+		$db = _elgg_services()->db;
 		
 		$this->expectException(\RuntimeException::class);
 		$this->expectExceptionMessage('$callback must be a callable function. Given blorg!');
 		$db->getData(\Elgg\Database\Select::fromTable('foo')->select('*'), 'blorg!');
-	}
-	
-	/**
-	 * @return \Elgg\Database|MockObject
-	 */
-	private function getDbMock() {
-		return $this->getMockBuilder(\Elgg\Database::class)
-			->onlyMethods(['updateData'])
-			->setConstructorArgs([
-				new \Elgg\Database\DbConfig((object) ['dbprefix' => 'test_']),
-				_elgg_services()->queryCache,
-				_elgg_services()->config,
-			])
-			->getMock();
 	}
 }

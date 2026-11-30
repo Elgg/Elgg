@@ -10,13 +10,7 @@ class ElggUserUnitTest extends \Elgg\UnitTestCase {
 	}
 
 	public function testCanSetNotificationSettings() {
-
-		$obj = $this->getMockBuilder(ElggUser::class)
-				->onlyMethods(['save'])
-				->getMock();
-		$obj->expects($this->any())
-				->method('save')
-				->willReturn(true);
+		$obj = $this->createUser();
 
 		_elgg_services()->notifications->registerMethod('registered1');
 		_elgg_services()->notifications->registerMethod('registered2');
@@ -35,13 +29,7 @@ class ElggUserUnitTest extends \Elgg\UnitTestCase {
 	}
 	
 	public function testCanSetNotificationSettingsWithPurpose() {
-
-		$obj = $this->getMockBuilder(ElggUser::class)
-				->onlyMethods(['save'])
-				->getMock();
-		$obj->expects($this->any())
-				->method('save')
-				->willReturn(true);
+		$obj = $this->createUser();
 
 		_elgg_services()->notifications->registerMethod('registered1');
 		_elgg_services()->notifications->registerMethod('registered2');
