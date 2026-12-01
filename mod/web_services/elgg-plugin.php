@@ -5,6 +5,7 @@ use Elgg\WebServices\ApiMethods\AuthGetToken;
 use Elgg\WebServices\ApiMethods\SystemApiList;
 use Elgg\WebServices\Forms\PrepareFields;
 use Elgg\WebServices\RestServiceController;
+use Elgg\WebServices\Upgrades\UpdateApiUserTimeCreated;
 
 require_once(__DIR__ . '/lib/functions.php');
 require_once(__DIR__ . '/lib/web_services.php');
@@ -59,11 +60,6 @@ return [
 			'walled' => false,
 		],
 	],
-	'view_extensions' => [
-		'admin.css'	=> [
-			'webservices/admin.css' => [],
-		],
-	],
 	'events' => [
 		'form:prepare:fields' => [
 			'webservices/api_key/edit' => [
@@ -77,6 +73,14 @@ return [
 			'menu:entity' => [
 				'\Elgg\WebServices\EntityMenu' => [],
 			],
+		],
+	],
+	'upgrades' => [
+		UpdateApiUserTimeCreated::class,
+	],
+	'view_extensions' => [
+		'admin.css'	=> [
+			'webservices/admin.css' => [],
 		],
 	],
 	'web_services' => [

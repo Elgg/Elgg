@@ -2,13 +2,13 @@
 /**
  * Class to store API key information in
  *
- * @property string public_key the public key for this api object
+ * @property string $public_key the public key for this api object
  *
  * @since 3.2
  */
 class ElggApiKey extends ElggObject {
 	
-	const SUBTYPE = 'api_key';
+	public const SUBTYPE = 'api_key';
 	
 	/**
 	 * {@inheritdoc}
@@ -60,7 +60,6 @@ class ElggApiKey extends ElggObject {
 	 * @return false|stdClass
 	 */
 	public function getKeys() {
-		
 		if (empty($this->public_key)) {
 			return false;
 		}
@@ -97,7 +96,6 @@ class ElggApiKey extends ElggObject {
 	 * @return bool
 	 */
 	public function generateKeys(): bool {
-		
 		$keys = _elgg_services()->apiUsersTable->createApiUser();
 		if (empty($keys)) {
 			return false;

@@ -63,6 +63,7 @@ return array(
 	'webservices:api_key:public' => "Public key:",
 	'webservices:api_key:secret' => "Secret key:",
 	'webservices:api_key:secret:show' => "Show secret key",
+	'webservices:api_key:last_refresh' => "Last refresh: %s",
 	
 	'webservices:action:api_key:edit:success' => "API token saved successfully",
 	'webservices:action:api_key:regenerate:success' => "The API keys have been regenerated",
@@ -81,4 +82,8 @@ Please note that at least one API authentication method needs to be active in or
 	'web_services:settings:authentication:allow_key:help' => "The API public key can be passed as a parameter in the request.",
 	'web_services:settings:authentication:allow_hmac' => "Allow HMAC header API authentication",
 	'web_services:settings:authentication:allow_hmac:help' => "With HMAC authentication special headers need to be passed in a request to ensure authenticity of the request.",
+	
+	// upgrades
+	'web_services:upgrade:2026120101:title' => "Update API key generation time",
+	'web_services:upgrade:2026120101:description' => "API keys in the database keep track of their creation time. Update this time for older keys.",
 );

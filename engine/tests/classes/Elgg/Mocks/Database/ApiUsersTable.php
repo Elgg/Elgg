@@ -13,13 +13,13 @@ class ApiUsersTable extends dbApiUsersTable {
 	/**
 	 * @var \stdClass[]
 	 */
-	protected $rows = [];
+	protected array $rows = [];
 	
 	/**
 	 * DB query query_specs
 	 * @var array
 	 */
-	protected $query_specs = [];
+	protected array $query_specs = [];
 	
 	/**
 	 * @var int
@@ -40,6 +40,7 @@ class ApiUsersTable extends dbApiUsersTable {
 			'api_key' => $public,
 			'secret' => $secret,
 			'active' => 1,
+			'time_created' => $this->getCurrentTime()->getTimestamp(),
 		];
 		
 		$this->addQuerySpecs($row);
@@ -84,6 +85,7 @@ class ApiUsersTable extends dbApiUsersTable {
 		$insert->values([
 			'api_key' => $insert->param($row->api_key, ELGG_VALUE_STRING),
 			'secret' => $insert->param($row->secret, ELGG_VALUE_STRING),
+			'time_created' => $insert->param($row->time_created, ELGG_VALUE_TIMESTAMP),
 		]);
 		
 		$this->query_specs[$row->id][] = $this->database->addQuerySpec([
@@ -147,7 +149,6 @@ class ApiUsersTable extends dbApiUsersTable {
 		]);
 		
 		// enable
-		$enable = Update::table(self::TABLE_NAME);
 		$enable = Update::table(self::TABLE_NAME);
 		$enable->set('active', $enable->param(1, ELGG_VALUE_INTEGER))
 			->where($enable->compare('api_key', '=', $row->api_key, ELGG_VALUE_STRING));
