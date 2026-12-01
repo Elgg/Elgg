@@ -38,20 +38,13 @@ if (!$entity->save()) {
 	return elgg_error_response(elgg_echo('entity:restore:fail', [$display_name]));
 }
 
-$success_keys = [
-	"entity:restore:{$entity->type}:{$entity->subtype}:success",
-	"entity:restore:{$entity->type}:success",
-	'entity:restore:success',
-];
-
 $message = '';
 if (get_input('show_success', true)) {
-	foreach ($success_keys as $success_key) {
-		if (elgg_language_key_exists($success_key)) {
-			$message = elgg_echo($success_key, [$display_name]);
-			break;
-		}
-	}
+	$message = elgg_echo_first([
+		"entity:restore:{$entity->type}:{$entity->subtype}:success",
+		"entity:restore:{$entity->type}:success",
+		'entity:restore:success',
+	], [$display_name]);
 }
 
 return elgg_ok_response('', $message);

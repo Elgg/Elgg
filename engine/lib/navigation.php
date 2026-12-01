@@ -144,22 +144,16 @@ function elgg_register_title_button(string $name = 'add', string $entity_type = 
 		return;
 	}
 	
-	$href = elgg_generate_url($route_name, [
-		'guid' => $owner->guid,
-	]);
-	
-	if (elgg_language_key_exists("{$name}:{$entity_type}:{$entity_subtype}")) {
-		$text = elgg_echo("{$name}:{$entity_type}:{$entity_subtype}");
-	} else {
-		$text = elgg_echo($name);
-	}
-	
-	// register the title menu item
 	elgg_register_menu_item('title', [
 		'name' => $name,
 		'icon' => $name === 'add' ? 'plus' : '',
-		'href' => $href,
-		'text' => $text,
-		'link_class' => 'elgg-button elgg-button-action',
+		'href' => elgg_generate_url($route_name, [
+			'guid' => $owner->guid,
+		]),
+		'text' => elgg_echo_first([
+			"{$name}:{$entity_type}:{$entity_subtype}",
+			$name,
+		]),
+		'link_class' => ['elgg-button', 'elgg-button-action'],
 	]);
 }

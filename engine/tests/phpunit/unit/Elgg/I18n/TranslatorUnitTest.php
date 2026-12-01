@@ -42,6 +42,43 @@ class TranslatorUnitTest extends \Elgg\UnitTestCase {
 		$this->assertEquals('Dummy', $this->translator->translate($this->key));
 		$this->assertEquals('Estúpido', $this->translator->translate($this->key, [], 'es'));
 	}
+	
+	public function testCanTranslateFirst() {
+		$this->translator->addTranslation('en', [$this->key . ':first' => 'First %s']);
+		$this->translator->addTranslation('en', [$this->key . ':second' => 'Second %s']);
+		$this->translator->addTranslation('en', [$this->key . ':third' => 'Third %s']);
+		$this->translator->addTranslation('nl', [$this->key . ':first' => 'Eerste %s']);
+		$this->translator->addTranslation('nl', [$this->key . ':second' => 'Tweede %s']);
+		
+		$this->assertEquals('', $this->translator->translateFirst([], ['item']));
+
+		$this->assertEquals('First item', $this->translator->translateFirst([
+			$this->key . ':first',
+			$this->key . ':second',
+		], ['item']));
+		
+		$this->assertEquals('Second item', $this->translator->translateFirst([
+			$this->key . ':first:missing',
+			$this->key . ':second',
+		], ['item']));
+
+		$this->assertEquals($this->key . ':second:missing', $this->translator->translateFirst([
+			$this->key . ':first:missing',
+			$this->key . ':second:missing',
+		], ['item']));
+		
+		// with language set
+		$this->assertEquals('Eerste item', $this->translator->translateFirst([
+			$this->key . ':first',
+			$this->key . ':second',
+		], ['item'], 'nl'));
+		
+		$this->assertEquals('Tweede item', $this->translator->translateFirst([
+			$this->key . ':first:missing', // missing
+			$this->key . ':third', // only in english
+			$this->key . ':second',
+		], ['item'], 'nl'));
+	}
 
 	public function testUsesSprintfArguments() {
 		$this->translator->addTranslation('en', [$this->key => 'Dummy %s']);

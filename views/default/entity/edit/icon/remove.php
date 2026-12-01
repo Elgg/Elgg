@@ -31,15 +31,12 @@ if (elgg_is_empty($name)) {
 	$name = elgg_extract('name', $vars, 'icon') . '_remove';
 }
 
-if (elgg_language_key_exists("entity:edit:{$icon_type}:remove:label")) {
-	$label = elgg_echo("entity:edit:{$icon_type}:remove:label");
-} else {
-	$label = elgg_echo('entity:edit:icon:remove:label');
-}
-
 echo elgg_view_field([
 	'#type' => 'switch',
-	'#label' => $label,
+	'#label' => elgg_echo_first([
+		"entity:edit:{$icon_type}:remove:label",
+		'entity:edit:icon:remove:label',
+	]),
 	'#class' => 'elgg-entity-edit-icon-remove',
 	'name' => $name,
 ]);

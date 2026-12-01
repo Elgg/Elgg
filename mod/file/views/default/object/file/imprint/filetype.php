@@ -41,12 +41,6 @@ $type = 'unknown';
 if (!empty($mime)) {
 	$type = elgg_extract($mime, $type_mapping, elgg_extract($entity->getSimpleType(), $type_mapping, 'unknown'));
 }
-
-if (elgg_language_key_exists("item:object:file:{$type}")) {
-	$content = elgg_echo("item:object:file:{$type}");
-} else {
-	$content = elgg_echo('unknown');
-}
 	
 $icon_mapping = [
 	'excel' => 'file-excel',
@@ -65,5 +59,8 @@ $icon_mapping = [
 
 echo elgg_view('object/elements/imprint/element', [
 	'icon_name' => elgg_extract($type, $icon_mapping, 'file'),
-	'content' => $content,
+	'content' => elgg_echo_first([
+		"item:object:file:{$type}",
+		'unknown',
+	]),
 ]);

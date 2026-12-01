@@ -19,6 +19,22 @@ function elgg_echo(string $message_key, array $args = [], string $language = '')
 }
 
 /**
+ * Given a set of message keys, returns an appropriately translated full-text string for the first key that exists
+ *
+ * @param array  $message_keys An array of message codes
+ * @param array  $args         An array of arguments to pass through vsprintf().
+ * @param string $language     Optionally, the standard language code
+ *                             (defaults to site/user default, then English)
+ *
+ * @return string Either the translated string, the English string or the original language string.
+ *
+ * @since 7.2
+ */
+function elgg_echo_first(array $message_keys, array $args = [], string $language = ''): string {
+	return _elgg_services()->translator->translateFirst($message_keys, $args, $language);
+}
+
+/**
  * Get the current system/user language or 'en'.
  *
  * @return string
