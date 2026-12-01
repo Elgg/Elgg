@@ -12,8 +12,11 @@ The admin notices feature has been deprecated and will be removed in the next ma
 with alternative ways of communicating information to admins. Plugin developers that rely on admin notice features to
 communicate with administrators should also change to alternative ways of communicating.
 
+Changes in functions
+--------------------
+
 Deprecated APIs
----------------
+~~~~~~~~~~~~~~~
 
 * ``elgg_add_admin_notice()``
 * ``elgg_admin_notice_exists()``
@@ -31,3 +34,8 @@ Deprecated class functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * ``\ElggEntity::getDatabase()``
+
+Deprecated constants
+~~~~~~~~~~~~~~~~~~~~
+
+* ``\ElggRelationship::PRIMARY_ATTR_NAMES``

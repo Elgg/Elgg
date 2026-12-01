@@ -59,12 +59,17 @@ abstract class ElggExtender extends \ElggData {
 	 * @return void
 	 */
 	public function __set($name, $value) {
-		if ($name === 'access_id' && $this instanceof ElggMetadata) {
+		if ($name === 'access_id' && $this instanceof \ElggMetadata) {
 			$value = ACCESS_PUBLIC;
 		}
-		
+
 		if (isset($value) && in_array($name, static::INTEGER_ATTR_NAMES)) {
 			$value = (int) $value;
+		}
+		
+		if ($this->$name === $value) {
+			// nothing changed
+			return;
 		}
 		
 		$this->attributes[$name] = $value;
@@ -110,7 +115,7 @@ abstract class ElggExtender extends \ElggData {
 				}
 			}
 
-			if ($name === 'access_id' && $this instanceof ElggMetadata) {
+			if ($name === 'access_id' && $this instanceof \ElggMetadata) {
 				return ACCESS_PUBLIC;
 			}
 

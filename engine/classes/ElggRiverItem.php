@@ -41,26 +41,17 @@ class ElggRiverItem {
 	public function __construct(?\stdClass $row = null) {
 		$this->initializeAttributes();
 		
-		if (empty($row)) {
-			return;
-		}
-		
-		// build from database
-		foreach ($row as $key => $value) {
-			if (!array_key_exists($key, $this->attributes)) {
-				continue;
-			}
-			
-			if (in_array($key, static::INTEGER_ATTR_NAMES)) {
-				$value = (int) $value;
-			}
-			
-			$this->attributes[$key] = $value;
+		foreach ((array) $row as $key => $value) {
+			$this->$key = $value;
 		}
 	}
 	
 	/**
-	 * {@inheritdoc}
+	 * Set an attribute
+	 *
+	 * @param string $name  Name
+	 * @param mixed  $value Value
+	 * @return void
 	 *
 	 * @throws \Elgg\Exceptions\RuntimeException
 	 */
@@ -69,42 +60,50 @@ class ElggRiverItem {
 			throw new ElggRuntimeException("It's not allowed to set {$name} on " . get_class($this));
 		}
 		
-		if (in_array($name, static::INTEGER_ATTR_NAMES)) {
+		if (isset($value) && in_array($name, static::INTEGER_ATTR_NAMES)) {
 			$value = (int) $value;
+		}
+
+		if ($this->$name === $value) {
+			// nothing changed
+			return;
 		}
 		
 		$this->attributes[$name] = $value;
 	}
 
 	/**
-	 * {@inheritdoc}
+	 * Gets an attribute
+	 *
+	 * @param string $name Name
+	 *
+	 * @return mixed
 	 */
 	public function __get($name) {
-		switch ($name) {
-			case 'type':
-			case 'subtype':
-				$object = $this->getObjectEntity();
-				if ($object) {
-					return $object->$name;
-				}
-				break;
-			default:
-				if (array_key_exists($name, $this->attributes)) {
-					return $this->attributes[$name];
-				}
-				break;
+		if (in_array($name, ['type', 'subtype'])) {
+			return $this->getObjectEntity()?->$name;
 		}
+
+		return $this->attributes[$name] ?? null;
 	}
 	
 	/**
-	 * {@inheritdoc}
+	 * Test if property is set
+	 *
+	 * @param string $name The name of the attribute
+	 *
+	 * @return bool
 	 */
 	public function __isset($name) : bool {
 		return isset($this->attributes[$name]);
 	}
 	
 	/**
-	 * {@inheritdoc}
+	 * Unset a property
+	 *
+	 * @param string $name The name of the attribute
+	 *
+	 * @return void
 	 */
 	public function __unset($name): void {
 		if (!array_key_exists($name, $this->attributes)) {
