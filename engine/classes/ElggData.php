@@ -39,8 +39,11 @@ abstract class ElggData implements CollectionItemInterface,
 	 * Provides a pointer to the database object.
 	 *
 	 * @return \Elgg\Database The database where this data is (will be) stored.
+	 * @deprecated 7.2
 	 */
 	protected function getDatabase(): \Elgg\Database {
+		elgg_deprecated_notice(__METHOD__ . ' has been deprecated.', '7.2');
+		
 		return _elgg_services()->db;
 	}
 
