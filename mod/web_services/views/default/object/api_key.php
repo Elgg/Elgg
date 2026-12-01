@@ -57,6 +57,14 @@ if ($entity->hasActiveKeys()) {
 	];
 }
 
+$keys = $entity->getKeys();
+if (!empty($keys)) {
+	$imprint[] = [
+		'icon_name' => 'key',
+		'content' => elgg_echo('webservices:api_key:last_refresh', [elgg_view_friendly_time($keys->time_created)]),
+	];
+}
+
 $params = [
 	'title' => $entity->getDisplayName(),
 	'byline' => false,

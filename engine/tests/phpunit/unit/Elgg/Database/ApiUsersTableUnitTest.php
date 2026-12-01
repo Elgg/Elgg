@@ -6,32 +6,29 @@ use Elgg\UnitTestCase;
 
 class ApiUsersTableUnitTest extends UnitTestCase {
 
-	/**
-	 * @var ApiUsersTable
-	 */
-	protected $service;
+	protected ?ApiUsersTable $service = null;
 	
-	/**
-	 * @var \stdClass
-	 */
-	protected $api_user;
+	protected ?\StdClass $api_user = null;
 	
-	/**
-	 * {@inheritDoc}
-	 */
 	public function up() {
 		$this->service = _elgg_services()->apiUsersTable;
 		
-		$this->api_user = $this->service->createApiUser();
-		$this->assertNotFalse($this->api_user);
+		$api_user = $this->service->createApiUser();
+		$this->assertNotFalse($api_user);
+		
+		$this->api_user = $api_user;
+	}
+	
+	public function down() {
+		if (isset($this->api_user) && isset($this->service)) {
+			$this->service->removeApiUser($this->api_user->api_key);
+		}
 	}
 	
 	public function testCreateApiUser() {
-		$api_user = $this->service->createApiUser();
-		
-		$this->assertNotFalse($api_user);
-		$this->assertNotEmpty($api_user->api_key);
-		$this->assertNotEmpty($api_user->secret);
+		$this->assertNotEmpty($this->api_user->api_key);
+		$this->assertNotEmpty($this->api_user->secret);
+		$this->assertNotEmpty($this->api_user->time_created);
 	}
 	
 	public function testGetApiUser() {

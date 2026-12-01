@@ -4,6 +4,7 @@ namespace Elgg\Database;
 
 use Elgg\Database;
 use Elgg\Security\Crypto;
+use Elgg\Traits\TimeUsing;
 
 /**
  * Manage the contents of the api_users table
@@ -12,6 +13,8 @@ use Elgg\Security\Crypto;
  * @internal
  */
 class ApiUsersTable {
+	
+	use TimeUsing;
 	
 	/**
 	 * @var string name of the api users database table
@@ -40,6 +43,7 @@ class ApiUsersTable {
 		$insert->values([
 			'api_key' => $insert->param($public, ELGG_VALUE_STRING),
 			'secret' => $insert->param($secret, ELGG_VALUE_STRING),
+			'time_created' => $insert->param($this->getCurrentTime()->getTimestamp(), ELGG_VALUE_TIMESTAMP),
 		]);
 		
 		if ($this->database->insertData($insert) === false) {
