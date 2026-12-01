@@ -69,20 +69,16 @@ class ShutdownHandler {
 	public function shutdownApplication() {
 		$services = $this->app->internal_services;
 
-		if (!$services->events->triggerBefore('shutdown', 'system')) {
-			return;
-		}
-
-		$services->events->trigger('shutdown', 'system');
-
-		global $GLOBALS;
-		if (isset($GLOBALS['START_MICROTIME'])) {
+		$services->events->triggerSequence('shutdown', 'system', null, function() use ($services) {
+			if (!isset($GLOBALS['START_MICROTIME'])) {
+				return;
+			}
+			
 			$time = (float) (microtime(true) - $GLOBALS['START_MICROTIME']);
 			$uri = $services->request->server->get('REQUEST_URI', 'CLI');
-			$this->log(LogLevel::INFO, "Page {$uri} generated in $time seconds");
-		}
-
-		$services->events->triggerAfter('shutdown', 'system');
+			
+			$this->log(LogLevel::INFO, "Page {$uri} generated in {$time} seconds");
+		});
 	}
 
 	/**

@@ -195,3 +195,49 @@ function elgg_save_new_password(\ElggUser $user, string $conf_code, ?string $pas
 
 	return true;
 }
+
+/**
+ * Trigger a "Before event" indicating a process is about to begin.
+ *
+ * Like regular events, a handler returning false will cancel the process and false
+ * will be returned.
+ *
+ * To register for a before event, append ":before" to the event name when registering.
+ *
+ * @param string $event  The event name. The fired event name will be appended with ":before".
+ * @param string $type   The event type
+ * @param mixed  $object The object involved in the event
+ *
+ * @return bool False if any handler returned false, otherwise true
+ *
+ * @see elgg_trigger_event()
+ * @see elgg_trigger_after_event()
+ * @deprecated 7.2 use elgg()->events->triggerSequence()
+ */
+function elgg_trigger_before_event(string $event, string $type, $object = null): bool {
+	elgg_deprecated_notice(__METHOD__ . ' has been deprecated, use "elgg()->events->triggerSequence()"', '7.2');
+	
+	return _elgg_services()->events->triggerBefore($event, $type, $object);
+}
+
+/**
+ * Trigger an "After event" indicating a process has finished.
+ *
+ * Unlike regular events, all the handlers will be called, their return values ignored.
+ *
+ * To register for an after event, append ":after" to the event name when registering.
+ *
+ * @param string $event  The event name. The fired event name will be appended with ":after".
+ * @param string $type   The event type
+ * @param mixed  $object The object involved in the event
+ *
+ * @return void
+ *
+ * @see elgg_trigger_before_event()
+ * @deprecated 7.2 use elgg()->events->triggerSequence()
+ */
+function elgg_trigger_after_event(string $event, string $type, $object = null): void {
+	elgg_deprecated_notice(__METHOD__ . ' has been deprecated, use "elgg()->events->triggerSequence()"', '7.2');
+	
+	_elgg_services()->events->triggerAfter($event, $type, $object);
+}

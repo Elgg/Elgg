@@ -119,46 +119,6 @@ function elgg_trigger_event_results(string $event, string $type, array $params =
 }
 
 /**
- * Trigger a "Before event" indicating a process is about to begin.
- *
- * Like regular events, a handler returning false will cancel the process and false
- * will be returned.
- *
- * To register for a before event, append ":before" to the event name when registering.
- *
- * @param string $event  The event name. The fired event name will be appended with ":before".
- * @param string $type   The event type
- * @param mixed  $object The object involved in the event
- *
- * @return bool False if any handler returned false, otherwise true
- *
- * @see elgg_trigger_event()
- * @see elgg_trigger_after_event()
- */
-function elgg_trigger_before_event(string $event, string $type, $object = null): bool {
-	return _elgg_services()->events->triggerBefore($event, $type, $object);
-}
-
-/**
- * Trigger an "After event" indicating a process has finished.
- *
- * Unlike regular events, all the handlers will be called, their return values ignored.
- *
- * To register for an after event, append ":after" to the event name when registering.
- *
- * @param string $event  The event name. The fired event name will be appended with ":after".
- * @param string $type   The event type
- * @param mixed  $object The object involved in the event
- *
- * @return void
- *
- * @see elgg_trigger_before_event()
- */
-function elgg_trigger_after_event(string $event, string $type, $object = null): void {
-	_elgg_services()->events->triggerAfter($event, $type, $object);
-}
-
-/**
  * Trigger an event normally, but send a notice about deprecated use if any handlers are registered.
  *
  * @param string $event   The event name

@@ -14,7 +14,8 @@ Plugins influence the system by creating handlers (`callables <http://php.net/ma
 such as functions and methods) and registering them to handle the events.
 
 When an event is triggered, a set of handlers is executed in order of priority. Each handler is passed arguments
-and has a chance to influence the process. After execution, the "trigger" function returns a value based on the behavior of the handlers.
+and has a chance to influence the process. After execution, the "trigger" function returns a value based on the behavior 
+of the handlers.
 
 .. seealso::
 
@@ -112,8 +113,8 @@ Example:
 Invokable classes as handlers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You may use a class with an ``__invoke()`` method as a handler. Just register the class name and it will be instantiated (with no arguments) 
-for the lifetime of the event.
+You may use a class with an ``__invoke()`` method as a handler. Just register the class name and it will be instantiated 
+(with no arguments) for the lifetime of the event.
 
 .. code-block:: php
 
@@ -146,22 +147,6 @@ You can trigger a custom Elgg event using ``elgg_trigger_event``:
         // Event was cancelled. Roll back any progress made before the event.
     }
 
-For events with ambiguous states, like logging in a user, you should use :ref:`before-after`
-by calling ``elgg_trigger_before_event`` or ``elgg_trigger_after_event``.
-This makes it clear for the event handler what state to expect and which events can be cancelled.
-
-.. code-block:: php
-
-    <?php
-
-    // handlers for the user, login:before event know the user isn't logged in yet.
-    if (!elgg_trigger_before_event('login', 'user', $user)) {
-        return false;
-    }
-
-    // handlers for the user, login:after event know the user is logged in.
-    elgg_trigger_after_event('login', 'user', $user);
-
 Parameters:
 
 -  **$event** The event name.
@@ -170,6 +155,10 @@ Parameters:
 
 The function will return ``false`` if any of the selected handlers returned
 ``false`` and the event is stoppable, otherwise it will return ``true``.
+
+For events with ambiguous states, like logging in a user, you should use :ref:`event-sequence`
+by calling ``elgg()->events->triggerSequence()`` or ``elgg()->events->triggerResultsSequence()``.
+This makes it clear for the event handler what state to expect and which events can be canceled.
 
 .. _design/events#event-sequence:
 
@@ -206,8 +195,8 @@ Parameters:
 Trigger an Elgg Event sequence
 ------------------------------
 
-Instead of triggering the ``:before`` and ``:after`` event manually, it's possible to trigger an event sequence. This will trigger 
-the ``:before`` event, then the actual event and finally the ``:after`` event.
+Instead of triggering the ``:before`` and ``:after`` event manually, it's possible to trigger an event sequence. This 
+will trigger the ``:before`` event, then the actual event and finally the ``:after`` event.
 
 .. code-block:: php
 
