@@ -36,14 +36,7 @@ if (empty($info) && $container instanceof \ElggGroup) {
 	
 	$language_keys[] = 'input:container_guid:info';
 	
-	foreach ($language_keys as $key) {
-		if (!elgg_language_key_exists($key)) {
-			continue;
-		}
-		
-		$info = elgg_echo($key, [elgg_view_entity_url($container)]);
-		break;
-	}
+	$info = elgg_echo_first($language_keys, [elgg_view_entity_url($container)]);
 }
 
 if (empty($info)) {

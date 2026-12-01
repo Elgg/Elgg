@@ -50,7 +50,7 @@ class ElggSite extends \ElggEntity {
 		$qb->select('*')
 			->where($qb->compare('type', '=', 'site', ELGG_VALUE_STRING));
 
-		$row = $this->getDatabase()->getDataRow($qb);
+		$row = _elgg_services()->db->getDataRow($qb);
 		if (!empty($row)) {
 			if ($row->guid == $this->attributes['guid']) {
 				// can save active site

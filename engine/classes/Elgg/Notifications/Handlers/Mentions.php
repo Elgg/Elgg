@@ -64,12 +64,10 @@ class Mentions extends NonConfigurableNotificationEventHandler {
 	 * {@inheritdoc}
 	 */
 	protected function getNotificationSubject(\ElggUser $recipient, string $method): string {
-		$lan_key = 'notification:mentions:subject';
-		if (elgg_language_key_exists("notification:{$this->event->getDescription()}:subject")) {
-			$lan_key = "notification:{$this->event->getDescription()}:subject";
-		}
-		
-		return elgg_echo($lan_key, [$this->getEventActor()?->getDisplayName()]);
+		return elgg_echo_first([
+			"notification:{$this->event->getDescription()}:subject",
+			'notification:mentions:subject',
+		], [$this->getEventActor()?->getDisplayName()]);
 	}
 	
 	/**
@@ -77,13 +75,11 @@ class Mentions extends NonConfigurableNotificationEventHandler {
 	 */
 	protected function getNotificationBody(\ElggUser $recipient, string $method): string {
 		$entity = $this->getEventEntity();
-		
-		$lan_key = 'notification:mentions:body';
-		if (elgg_language_key_exists("notification:{$this->event->getDescription()}:body")) {
-			$lan_key = "notification:{$this->event->getDescription()}:body";
-		}
-		
-		return elgg_echo($lan_key, [
+				
+		return elgg_echo_first([
+			"notification:{$this->event->getDescription()}:body",
+			'notification:mentions:body',
+		], [
 			$this->getEventActor()?->getDisplayName(),
 			$entity?->getDisplayName(),
 			$entity?->getURL(),

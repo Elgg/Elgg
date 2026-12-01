@@ -146,6 +146,36 @@ class Translator {
 	}
 
 	/**
+	 * Given a set of message keys, returns an appropriately translated full-text string for the first key that exists
+	 *
+	 * @param array  $message_keys An array of message codes
+	 * @param array  $args         An array of arguments to pass through vsprintf().
+	 * @param string $language     Optionally, the standard language code
+	 *                             (defaults to site/user default, then English)
+	 *
+	 * @return string Either the translated string, the English string or the original language string.
+	 *
+	 * @since 7.2
+	 * @see elgg_echo_first()
+	 */
+	public function translateFirst(array $message_keys, array $args = [], string $language = ''): string {
+		if (empty($message_keys)) {
+			return '';
+		}
+		
+		foreach ($message_keys as $message_key) {
+			if (!$this->languageKeyExists($message_key, $language === '' ? 'en' : $language)) {
+				continue;
+			}
+			
+			return $this->translate($message_key, $args, $language);
+		}
+		
+		// if none of the keys exists return the latest
+		return $this->translate($message_key, $args, $language);
+	}
+
+	/**
 	 * Add a translation.
 	 *
 	 * Translations are arrays in the Zend Translation array format, eg:

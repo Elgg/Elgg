@@ -77,20 +77,13 @@ if (empty($forward_url)) {
 	}
 }
 
-$success_keys = [
-	"entity:delete:{$type}:{$subtype}:success",
-	"entity:delete:{$type}:success",
-	'entity:delete:success',
-];
-
 $message = '';
 if (get_input('show_success', true)) {
-	foreach ($success_keys as $success_key) {
-		if (elgg_language_key_exists($success_key)) {
-			$message = elgg_echo($success_key, [$display_name]);
-			break;
-		}
-	}
+	$message = elgg_echo_first([
+		"entity:delete:{$type}:{$subtype}:success",
+		"entity:delete:{$type}:success",
+		'entity:delete:success',
+	], [$display_name]);
 }
 
 return elgg_ok_response('', $message, $forward_url);

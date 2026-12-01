@@ -17,11 +17,10 @@ $exception = elgg_extract('exception', $vars);
 $params = elgg_extract('params', $vars, []);
 $params['exception'] = elgg_extract('exception', $params, $exception);
 
-$title = elgg_echo('error:default:title');
-if (elgg_language_key_exists("error:{$type}:title")) {
-	// use custom error title is available
-	$title = elgg_echo("error:{$type}:title");
-}
+$title = elgg_echo_first([
+	"error:{$type}:title",
+	'error:default:title',
+]);
 
 $httpCodes = [
 	'400' => 'Bad Request',

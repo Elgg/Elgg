@@ -26,3 +26,8 @@ Deprecated APIs
 * ``elgg_save_new_password()``
 * ``elgg_trigger_after_event()`` use ``elgg()->events->triggerSequence()``
 * ``elgg_trigger_before_event()`` use ``elgg()->events->triggerSequence()``
+
+Deprecated class functions
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* ``\ElggEntity::getDatabase()``

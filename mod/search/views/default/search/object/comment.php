@@ -14,18 +14,11 @@ if ($container instanceof \ElggEntity) {
 	$title = $container->getDisplayName();
 	
 	if (!$title) {
-		$keys = [
-			"item:{$container->type}:{$container->getSubtype()}",
+		$title = elgg_echo_first([
+			"item:{$container->type}:{$container->subtype}",
 			"item:{$container->subtype}",
 			'untitled',
-		];
-	
-		foreach ($keys as $key) {
-			if (elgg_language_key_exists($key)) {
-				$title = elgg_echo($key);
-				break;
-			}
-		}
+		]);
 	}
 		
 	$entity->setVolatileData('search_matched_title', elgg_echo('search:comment_on', [$title]));

@@ -144,18 +144,11 @@ class EntityEditAction extends GenericAction {
 	protected function success(?string $forward_url = null): OkResponse {
 		$this->createRiverItem();
 		
-		$success_keys = [
+		$message = elgg_echo_first([
 			"entity:edit:{$this->entity->getType()}:{$this->entity->getSubtype()}:success",
 			"entity:edit:{$this->entity->getType()}:success",
-		];
-		
-		$message = elgg_echo('entity:edit:success');
-		foreach ($success_keys as $success_key) {
-			if (elgg_language_key_exists($success_key)) {
-				$message = elgg_echo($success_key);
-				break;
-			}
-		}
+			'entity:edit:success',
+		]);
 		
 		if (!isset($forward_url)) {
 			$forward_url = get_input('forward_url');

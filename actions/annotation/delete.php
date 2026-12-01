@@ -22,17 +22,13 @@ $ok_content = [
 ];
 
 if (!$annotation->delete()) {
-	$lan_key = "annotation:delete:{$annotation->name}:fail";
-	if (!elgg_language_key_exists($lan_key)) {
-		$lan_key = 'annotation:delete:fail';
-	}
-	
-	return elgg_error_response(elgg_echo($lan_key));
+	return elgg_error_response(elgg_echo_first([
+		"annotation:delete:{$annotation->name}:fail",
+		'annotation:delete:fail',
+	]));
 }
 
-$lan_key = "annotation:delete:{$annotation->name}:success";
-if (!elgg_language_key_exists($lan_key)) {
-	$lan_key = 'annotation:delete:success';
-}
-
-return elgg_ok_response($ok_content, elgg_echo($lan_key));
+return elgg_ok_response($ok_content, elgg_echo_first([
+	"annotation:delete:{$annotation->name}:success",
+	'annotation:delete:success',
+]));

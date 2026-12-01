@@ -13,18 +13,12 @@ if (!$entity instanceof \ElggEntity || !$recipient instanceof \ElggUser) {
 	return;
 }
 
-$get_language_key = function(\ElggEntity $entity, string $default_postfix) {
-	$keys = [
+$get_label = function(\ElggEntity $entity, string $default_postfix, array $args = []) {
+	return elgg_echo_first([
 		"notifications:mute:{$entity->type}:{$entity->subtype}",
 		"notifications:mute:{$entity->type}",
 		"notifications:mute:{$default_postfix}",
-	];
-	
-	foreach ($keys as $key) {
-		if (elgg_language_key_exists($key)) {
-			return $key;
-		}
-	}
+	], $args);
 };
 
 $checkboxes = '';
@@ -36,7 +30,7 @@ if ($entity instanceof \ElggComment) {
 	
 	$checkboxes .= elgg_view_field([
 		'#type' => 'switch',
-		'#label' => elgg_echo($get_language_key($commented_entity, 'entity'), [$commented_entity->getDisplayName()]),
+		'#label' => $get_label($commented_entity, 'entity', [$commented_entity->getDisplayName()]),
 		'name' => "mute[{$commented_entity->guid}]",
 		'value' => $commented_entity->hasMutedNotifications($recipient->guid),
 	]);
@@ -45,7 +39,7 @@ if ($entity instanceof \ElggComment) {
 	
 	$checkboxes .= elgg_view_field([
 		'#type' => 'switch',
-		'#label' => elgg_echo($get_language_key($entity, 'entity'), [$entity->getDisplayName()]),
+		'#label' => $get_label($entity, 'entity', [$entity->getDisplayName()]),
 		'name' => "mute[{$entity->guid}]",
 		'value' => $entity->hasMutedNotifications($recipient->guid),
 	]);
@@ -57,7 +51,7 @@ if (($container instanceof \ElggGroup || $container instanceof \ElggUser) && !in
 	
 	$checkboxes .= elgg_view_field([
 		'#type' => 'switch',
-		'#label' => elgg_echo($get_language_key($container, 'container'), [$container->getDisplayName()]),
+		'#label' => $get_label($container, 'container', [$container->getDisplayName()]),
 		'name' => "mute[{$container->guid}]",
 		'value' => $container->hasMutedNotifications($recipient->guid),
 	]);
@@ -69,7 +63,7 @@ if (($owner instanceof \ElggGroup || $owner instanceof \ElggUser) && !in_array($
 	
 	$checkboxes .= elgg_view_field([
 		'#type' => 'switch',
-		'#label' => elgg_echo($get_language_key($owner, 'owner'), [$owner->getDisplayName()]),
+		'#label' => $get_label($owner, 'owner', [$owner->getDisplayName()]),
 		'name' => "mute[{$owner->guid}]",
 		'value' => $owner->hasMutedNotifications($recipient->guid),
 	]);
@@ -81,7 +75,7 @@ if (($actor instanceof \ElggGroup || $actor instanceof \ElggUser) && !in_array($
 	
 	$checkboxes .= elgg_view_field([
 		'#type' => 'switch',
-		'#label' => elgg_echo($get_language_key($actor, 'actor'), [$actor->getDisplayName()]),
+		'#label' => $get_label($actor, 'actor', [$actor->getDisplayName()]),
 		'name' => "mute[{$actor->guid}]",
 		'value' => $actor->hasMutedNotifications($recipient->guid),
 	]);
