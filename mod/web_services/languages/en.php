@@ -82,6 +82,8 @@ Please note that at least one API authentication method needs to be active in or
 	'web_services:settings:authentication:api' => "Application settings",
 	'web_services:settings:authentication:allow_key' => "Allow basic API public key authentication",
 	'web_services:settings:authentication:allow_key:help' => "The API public key can be passed as a parameter in the request.",
+	'web_services:settings:authentication:allow_header' => "Allow API key authentication though a header",
+	'web_services:settings:authentication:allow_header:help' => "The API public key can be passed as the 'X-Elgg-apikey' header in the request.",
 	'web_services:settings:authentication:allow_hmac' => "Allow HMAC header API authentication",
 	'web_services:settings:authentication:allow_hmac:help' => "With HMAC authentication special headers need to be passed in a request to ensure authenticity of the request.",
 	

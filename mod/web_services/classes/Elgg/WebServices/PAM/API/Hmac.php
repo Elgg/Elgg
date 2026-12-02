@@ -82,7 +82,7 @@ class Hmac {
 	protected function getHeaderInformation(): ?\stdClass {
 		$server = _elgg_services()->request->server;
 		
-		$header_keys = [
+		$required_header_keys = [
 			'HTTP_X_ELGG_APIKEY',
 			'HTTP_X_ELGG_HMAC',
 			'HTTP_X_ELGG_HMAC_ALGO',
@@ -90,17 +90,11 @@ class Hmac {
 			'HTTP_X_ELGG_NONCE',
 		];
 		
-		$found = false;
-		foreach ($header_keys as $key) {
+		foreach ($required_header_keys as $key) {
 			$value = $server->get($key);
-			if (isset($value)) {
-				$found = true;
-				break;
+			if (!isset($value)) {
+				return null;
 			}
-		}
-		
-		if (!$found) {
-			return null;
 		}
 		
 		$result = new \stdClass;

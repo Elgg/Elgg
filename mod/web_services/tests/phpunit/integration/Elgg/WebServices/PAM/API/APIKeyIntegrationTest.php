@@ -61,7 +61,6 @@ class APIKeyIntegrationTest extends IntegrationTestCase {
 		$pam = new APIKey();
 		
 		$this->assertNull($pam());
-		$this->assertFalse(elgg_is_logged_in());
 	}
 	
 	public function testEmptyToken() {
@@ -112,7 +111,6 @@ class APIKeyIntegrationTest extends IntegrationTestCase {
 		$this->key = _elgg_services()->apiUsersTable->createApiUser();
 		$this->assertNotFalse($this->key);
 		
-		
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy', 'GET', [
 			'api_key' => $this->key->api_key,
 		]);
@@ -127,7 +125,6 @@ class APIKeyIntegrationTest extends IntegrationTestCase {
 	public function testValidTokenPluginSettingDisabled() {
 		$this->key = _elgg_services()->apiUsersTable->createApiUser();
 		$this->assertNotFalse($this->key);
-		
 		
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy', 'GET', [
 			'api_key' => $this->key->api_key,

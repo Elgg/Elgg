@@ -281,6 +281,16 @@ on this API method passing in the key string as the parameter
 ``api_key``. It might look something like this:
 http://yoursite.com/services/api/rest/xml/?method=users.active&api_key=1140321cb56c71710c38feefdf72bc462938f59f.
 
+.. note::
+
+	If the API key is provided as a ``GET`` parameter it'll show up in the webserver (access) logs.
+
+Header-based authentication
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+As of Elgg 7.2 the public API key can also be provided in the ``X-Elgg-apikey`` header. The advantage of using a header
+to provide the API key is that in most cases the API key will not end up in webserver logs. 
+
 Signature-based authentication
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

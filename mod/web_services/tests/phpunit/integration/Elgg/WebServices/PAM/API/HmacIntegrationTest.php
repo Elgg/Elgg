@@ -119,11 +119,35 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$pam();
 	}
 	
+	#[DataProvider('missingHeaderProvider')]
+	public function testMissingHeader(string $missing_header) {
+		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
+		
+		$request = $this->setHmacHeader($request);
+		$request->server->remove($missing_header);
+		
+		$this->createService($request);
+		
+		$pam = new Hmac();
+		
+		$this->assertNull($pam());
+	}
+	
+	public static function missingHeaderProvider(): array {
+		return [
+			['HTTP_X_ELGG_APIKEY'],
+			['HTTP_X_ELGG_HMAC'],
+			['HTTP_X_ELGG_HMAC_ALGO'],
+			['HTTP_X_ELGG_TIME'],
+			['HTTP_X_ELGG_NONCE'],
+		];
+	}
+	
 	public function testEmptyAPIKey() {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->remove('HTTP_X_ELGG_APIKEY');
+		$request->server->set('HTTP_X_ELGG_APIKEY', '');
 		
 		$this->createService($request);
 		
@@ -138,7 +162,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->remove('HTTP_X_ELGG_HMAC');
+		$request->server->set('HTTP_X_ELGG_HMAC', '');
 		
 		$this->createService($request);
 		
@@ -153,7 +177,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->remove('HTTP_X_ELGG_HMAC_ALGO');
+		$request->server->set('HTTP_X_ELGG_HMAC_ALGO', '');
 		
 		$this->createService($request);
 		
@@ -168,7 +192,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->remove('HTTP_X_ELGG_TIME');
+		$request->server->set('HTTP_X_ELGG_TIME', '');
 		
 		$this->createService($request);
 		
@@ -213,7 +237,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->remove('HTTP_X_ELGG_NONCE');
+		$request->server->set('HTTP_X_ELGG_NONCE', '');
 		
 		$this->createService($request);
 		

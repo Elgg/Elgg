@@ -25,6 +25,13 @@ $authentication .= elgg_view_field([
 		],
 		[
 			'#type' => 'switch',
+			'#label' => elgg_echo('web_services:settings:authentication:allow_header'),
+			'#help' => elgg_echo('web_services:settings:authentication:allow_header:help'),
+			'name' => 'params[auth_allow_header]',
+			'value' => $plugin->auth_allow_header,
+		],
+		[
+			'#type' => 'switch',
 			'#label' => elgg_echo('web_services:settings:authentication:allow_hmac'),
 			'#help' => elgg_echo('web_services:settings:authentication:allow_hmac:help'),
 			'name' => 'params[auth_allow_hmac]',

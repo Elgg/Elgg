@@ -15,6 +15,15 @@ communicate with administrators should also change to alternative ways of commun
 Webservices
 -----------
 
+Application token
+~~~~~~~~~~~~~~~~~
+
+The API (application) token can now be provided in the ``X-Elgg-apikey`` header. However is any of other the 
+:doc:`/guides/web-services/hmac` headers are provided, those need to be valid.
+
+User token
+~~~~~~~~~~
+
 The user token needed when an API call requires user authentication can now be provided in the ``Authorization`` header
 as a Bearer token.
 
@@ -50,3 +59,8 @@ Deprecated constants
 ~~~~~~~~~~~~~~~~~~~~
 
 * ``\ElggRelationship::PRIMARY_ATTR_NAMES``
+
+Deprecated events
+~~~~~~~~~~~~~~~~~
+
+* ``'api_key', 'use'``
