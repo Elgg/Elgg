@@ -12,6 +12,9 @@ Options +FollowSymLinks
 # Default handler
 DirectoryIndex index.php
 
+# Allow access to the HTTP authorization headers
+CGIPassAuth On
+
 ############################
 # BROWSER CACHING
 ############################

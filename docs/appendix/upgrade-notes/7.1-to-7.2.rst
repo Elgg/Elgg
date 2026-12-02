@@ -12,6 +12,17 @@ The admin notices feature has been deprecated and will be removed in the next ma
 with alternative ways of communicating information to admins. Plugin developers that rely on admin notice features to
 communicate with administrators should also change to alternative ways of communicating.
 
+Webservices
+-----------
+
+The user token needed when an API call requires user authentication can now be provided in the ``Authorization`` header
+as a Bearer token.
+
+.. note::
+
+	For this to work properly on an Apache webserver a small change need to be made in the ``.htaccess``. Check out the 
+	``install/config/htaccess.dist`` file for the ``CGIPassAuth`` setting.
+
 Changes in functions
 --------------------
 
