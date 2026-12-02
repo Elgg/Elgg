@@ -34,6 +34,7 @@ Deprecated class functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * ``\ElggEntity::getDatabase()``
+* ``\ElggRelationship::getOriginalAttributes()``
 
 Deprecated constants
 ~~~~~~~~~~~~~~~~~~~~

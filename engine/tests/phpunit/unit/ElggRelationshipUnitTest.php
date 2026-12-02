@@ -121,11 +121,11 @@ class ElggRelationshipUnitTest extends \Elgg\UnitTestCase {
 		
 		foreach ($relationship as $attribute => $value) {
 			$relationship->$attribute = $value;
-			$this->assertEmpty($relationship->getOriginalAttributes());
+			$this->assertEmpty($this->getInaccessableProperty($relationship, 'orig_attributes'));
 			
 			// check for int casting
 			$relationship->$attribute = (string) $value;
-			$this->assertEmpty($relationship->getOriginalAttributes());
+			$this->assertEmpty($this->getInaccessableProperty($relationship, 'orig_attributes'));
 		}
 	}
 
@@ -135,7 +135,7 @@ class ElggRelationshipUnitTest extends \Elgg\UnitTestCase {
 		
 		$relationship->$name = $value;
 		
-		$this->assertArrayHasKey($name, $relationship->getOriginalAttributes());
+		$this->assertArrayHasKey($name, $this->getInaccessableProperty($relationship, 'orig_attributes'));
 	}
 	
 	public static function originalAttributesProvider() {
