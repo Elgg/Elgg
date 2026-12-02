@@ -215,8 +215,11 @@ class ElggRelationship extends \ElggData {
 	 * Get the original values of attribute(s) that have been modified since the relationship was persisted.
 	 *
 	 * @return array
+	 * @deprecated 7.2
 	 */
 	public function getOriginalAttributes(): array {
+		elgg_deprecated_notice(__METHOD__ . ' has been deprecated.', '7.2');
+		
 		return $this->orig_attributes;
 	}
 }
