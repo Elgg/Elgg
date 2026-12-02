@@ -11,6 +11,14 @@
 class ElggAccessCollection extends ElggData {
 
 	/**
+	 * @var string[] attributes that are integers
+	 */
+	protected const INTEGER_ATTR_NAMES = [
+		'id',
+		'owner_guid',
+	];
+	
+	/**
 	 * Create an access collection object
 	 *
 	 * @param null|\stdClass $row Database row
@@ -19,7 +27,7 @@ class ElggAccessCollection extends ElggData {
 		$this->initializeAttributes();
 
 		foreach ((array) $row as $key => $value) {
-			$this->attributes[$key] = $value;
+			$this->$key = $value;
 		}
 	}
 
@@ -48,10 +56,11 @@ class ElggAccessCollection extends ElggData {
 	 * @throws \Elgg\Exceptions\ExceptionInterface
 	 */
 	public function __set($name, $value): void {
+		if (isset($value) && in_array($name, static::INTEGER_ATTR_NAMES)) {
+			$value = (int) $value;
+		}
+		
 		switch ($name) {
-			case 'id':
-				$value = (int) $value;
-				break;
 			case 'subtype':
 				if (isset($value)) {
 					$value = trim((string) $value);
@@ -67,11 +76,15 @@ class ElggAccessCollection extends ElggData {
 				}
 				break;
 			case 'owner_guid':
-				$value = (int) $value;
-				if (!_elgg_services()->entityTable->exists($value)) {
+				if (!_elgg_services()->entityTable->exists((int) $value)) {
 					throw new \Elgg\Exceptions\InvalidArgumentException("The 'owner_guid' ({$value}) for the ElggAccessCollection doesn't seem to exists");
 				}
 				break;
+		}
+
+		if ($this->$name === $value) {
+			// nothing changed
+			return;
 		}
 		
 		$this->attributes[$name] = $value;

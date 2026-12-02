@@ -13,6 +13,8 @@ class ElggRelationship extends \ElggData {
 
 	/**
 	 * @var string[] database columns
+	 *
+	 * @deprecated 7.2
 	 */
 	public const PRIMARY_ATTR_NAMES = [
 		'id',
@@ -46,20 +48,12 @@ class ElggRelationship extends \ElggData {
 	public function __construct(?\stdClass $row = null) {
 		$this->initializeAttributes();
 
-		if (!empty($row)) {
-			foreach ((array) $row as $key => $value) {
-				if (!in_array($key, static::PRIMARY_ATTR_NAMES)) {
-					// don't set arbitrary attributes that aren't supported
-					continue;
-				}
-				
-				if (in_array($key, static::INTEGER_ATTR_NAMES)) {
-					$value = (int) $value;
-				}
-				
-				$this->attributes[$key] = $value;
-			}
+		foreach ((array) $row as $key => $value) {
+			$this->$key = $value;
 		}
+		
+		// reset original attributes after loading from db row
+		$this->orig_attributes = [];
 	}
 
 	/**
@@ -83,7 +77,7 @@ class ElggRelationship extends \ElggData {
 	 * @return void
 	 */
 	public function __set(string $name, mixed $value): void {
-		if (in_array($name, static::INTEGER_ATTR_NAMES) && isset($value) && !is_int($value)) {
+		if (isset($value) && in_array($name, static::INTEGER_ATTR_NAMES)) {
 			// make sure the new value is an int for the int columns
 			$value = (int) $value;
 		}

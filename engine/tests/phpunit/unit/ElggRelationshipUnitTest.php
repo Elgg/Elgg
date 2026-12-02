@@ -146,7 +146,7 @@ class ElggRelationshipUnitTest extends \Elgg\UnitTestCase {
 			['relationship', 'bar'],
 			['guid_two', 123],
 			['guid_two', '123'],
-			['time_created', time()],
+			['time_created', time() + 100],
 		];
 	}
 	

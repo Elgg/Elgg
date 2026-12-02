@@ -25,10 +25,8 @@ class ElggAnnotation extends \ElggExtender {
 	public function __construct(?\stdClass $row = null) {
 		$this->initializeAttributes();
 
-		if ($row) {
-			foreach ((array) $row as $key => $value) {
-				$this->$key = $value;
-			}
+		foreach ((array) $row as $key => $value) {
+			$this->$key = $value;
 		}
 	}
 
