@@ -298,6 +298,10 @@ class EntityTable {
 	 * @return bool
 	 */
 	public function exists(int $guid): bool {
+		if ($this->entity_cache->load($guid) !== null) {
+			return true;
+		}
+		
 		return elgg_call(ELGG_IGNORE_ACCESS | ELGG_SHOW_DISABLED_ENTITIES | ELGG_SHOW_DELETED_ENTITIES, function() use ($guid) {
 			// need to ignore access and show hidden entities to check existence
 			return !empty($this->getRow($guid));
