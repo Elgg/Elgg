@@ -20,6 +20,8 @@ use Symfony\Component\HttpFoundation\Session\Storage\NativeSessionStorage;
 class ElggSession {
 	
 	use Profilable;
+	
+	protected string $session_hash = '';
 
 	/**
 	 * Constructor
@@ -92,14 +94,20 @@ class ElggSession {
 	 * @since 1.9
 	 */
 	public function start() {
-		
-		if ($this->storage->getId()) {
+		if ($this->getID()) {
 			return true;
 		}
-
-		$result = $this->storage->start();
+		
+		if (!$this->storage->start()) {
+			return false;
+		}
+		
 		$this->generateSessionToken();
-		return $result;
+		
+		// keep track of session contents to determine if it has changed when saving
+		$this->session_hash = $this->generateSessionHash();
+		
+		return true;
 	}
 
 	/**
@@ -136,6 +144,12 @@ class ElggSession {
 	 * @since 3.0
 	 */
 	public function save() {
+		$current_session_hash = $this->generateSessionHash();
+		if ($current_session_hash === $this->session_hash) {
+			// no changes detected
+			return;
+		}
+		
 		$this->storage->save();
 	}
 
@@ -248,6 +262,22 @@ class ElggSession {
 		if (!$this->has('__elgg_session')) {
 			$this->set('__elgg_session', _elgg_services()->crypto->getRandomString(22));
 		}
+	}
+
+	/**
+	 * Returns a hash based on current session contents (empty string if session not active)
+	 *
+	 * Used for detection changes in session
+	 *
+	 * @return string
+	 * @since 7.2
+	 */
+	protected function generateSessionHash(): string {
+		if (session_status() !== PHP_SESSION_ACTIVE) {
+			return '';
+		}
+		
+		return md5($this->getID() . session_encode());
 	}
 
 	/**
