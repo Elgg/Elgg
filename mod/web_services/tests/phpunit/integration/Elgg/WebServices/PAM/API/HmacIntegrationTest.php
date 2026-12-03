@@ -73,8 +73,8 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		if ($request->getMethod() === 'POST') {
 			$api_header->posthash_algo = 'sha256';
 			$api_header->posthash = elgg_ws_calculate_posthash($request->getContent(), $api_header->posthash_algo);
-			$request->server->set('HTTP_X_ELGG_POSTHASH', $api_header->posthash);
-			$request->server->set('HTTP_X_ELGG_POSTHASH_ALGO', $api_header->posthash_algo);
+			$request->headers->set('X-Elgg-posthash', $api_header->posthash);
+			$request->headers->set('X-Elgg-posthash-algo', $api_header->posthash_algo);
 		}
 		
 		$hmac = elgg_ws_calculate_hmac(
@@ -87,11 +87,11 @@ class HmacIntegrationTest extends IntegrationTestCase {
 			$api_header->posthash
 		);
 		
-		$request->server->set('HTTP_X_ELGG_APIKEY', $key->api_key);
-		$request->server->set('HTTP_X_ELGG_HMAC', $hmac);
-		$request->server->set('HTTP_X_ELGG_HMAC_ALGO', $api_header->algo);
-		$request->server->set('HTTP_X_ELGG_TIME', $api_header->time);
-		$request->server->set('HTTP_X_ELGG_NONCE', $api_header->nounce);
+		$request->headers->set('X-Elgg-apikey', $key->api_key);
+		$request->headers->set('X-Elgg-hmac', $hmac);
+		$request->headers->set('X-Elgg-hmac-algo', $api_header->algo);
+		$request->headers->set('X-Elgg-time', $api_header->time);
+		$request->headers->set('X-Elgg-nonce', $api_header->nounce);
 		
 		return $request;
 	}
@@ -124,7 +124,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->remove($missing_header);
+		$request->headers->remove($missing_header);
 		
 		$this->createService($request);
 		
@@ -135,11 +135,11 @@ class HmacIntegrationTest extends IntegrationTestCase {
 	
 	public static function missingHeaderProvider(): array {
 		return [
-			['HTTP_X_ELGG_APIKEY'],
-			['HTTP_X_ELGG_HMAC'],
-			['HTTP_X_ELGG_HMAC_ALGO'],
-			['HTTP_X_ELGG_TIME'],
-			['HTTP_X_ELGG_NONCE'],
+			['X-Elgg-apikey'],
+			['X-Elgg-hmac'],
+			['X-Elgg-hmac-algo'],
+			['X-Elgg-time'],
+			['X-Elgg-nonce'],
 		];
 	}
 	
@@ -147,7 +147,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->set('HTTP_X_ELGG_APIKEY', '');
+		$request->headers->set('X-Elgg-apikey', '');
 		
 		$this->createService($request);
 		
@@ -162,7 +162,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->set('HTTP_X_ELGG_HMAC', '');
+		$request->headers->set('X-Elgg-hmac', '');
 		
 		$this->createService($request);
 		
@@ -177,7 +177,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->set('HTTP_X_ELGG_HMAC_ALGO', '');
+		$request->headers->set('X-Elgg-hmac-algo', '');
 		
 		$this->createService($request);
 		
@@ -192,7 +192,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->set('HTTP_X_ELGG_TIME', '');
+		$request->headers->set('X-Elgg-time', '');
 		
 		$this->createService($request);
 		
@@ -207,7 +207,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->set('HTTP_X_ELGG_TIME', Values::normalizeTimestamp('-26 hours'));
+		$request->headers->set('X-Elgg-time', Values::normalizeTimestamp('-26 hours'));
 		
 		$this->createService($request);
 		
@@ -222,7 +222,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->set('HTTP_X_ELGG_TIME', Values::normalizeTimestamp('+26 hours'));
+		$request->headers->set('X-Elgg-time', Values::normalizeTimestamp('+26 hours'));
 		
 		$this->createService($request);
 		
@@ -237,7 +237,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->set('HTTP_X_ELGG_NONCE', '');
+		$request->headers->set('X-Elgg-nonce', '');
 		
 		$this->createService($request);
 		
@@ -254,7 +254,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		]);
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->remove('HTTP_X_ELGG_POSTHASH');
+		$request->headers->remove('X-Elgg-posthash');
 		
 		$this->createService($request);
 		
@@ -271,7 +271,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		]);
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->remove('HTTP_X_ELGG_POSTHASH_ALGO');
+		$request->headers->remove('X-Elgg-posthash-algo');
 		
 		$this->createService($request);
 		
@@ -288,7 +288,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		]);
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->remove('CONTENT_TYPE');
+		$request->headers->remove('Content-Type');
 		
 		$this->createService($request);
 		
@@ -303,7 +303,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->set('HTTP_X_ELGG_APIKEY', 'dummy');
+		$request->headers->set('X-Elgg-apikey', 'dummy');
 		
 		$this->createService($request);
 		
@@ -318,7 +318,7 @@ class HmacIntegrationTest extends IntegrationTestCase {
 		$request = $this->prepareHttpRequest('/services/api/rest/json/dummy');
 		
 		$request = $this->setHmacHeader($request);
-		$request->server->set('HTTP_X_ELGG_HMAC', 'dummy');
+		$request->headers->set('X-Elgg-hmac', 'dummy');
 		
 		$this->createService($request);
 		
