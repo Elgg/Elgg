@@ -20,7 +20,7 @@ use Elgg\Traits\Entity\ProfileData;
  * @property      string $validated_method User validation method
  * @property      int    $validated_ts     A UNIX timestamp of the last moment a users validation status is set to true
  * @property-read string $password_hash    The hashed password of the user
- * @property-read int    $prev_last_action A UNIX timestamp of the previous last action
+ * @property-read int    $prev_last_action (deprecated in 7.2) A UNIX timestamp of the previous last action
  * @property-read int    $first_login      A UNIX timestamp of the first login
  * @property-read int    $last_login       A UNIX timestamp of the last login
  * @property-read int    $prev_last_login  A UNIX timestamp of the previous login

@@ -191,7 +191,6 @@ Beyond the standard ``ElggEntity`` properties, ``ElggUser`` also supports:
 -  ``password`` A hashed version of their password
 -  ``email`` Their email address
 -  ``language`` Their default language code.
--  ``prev_last_action`` The previous value of ``last_action``
 -  ``last_login`` The UNIX timestamp of their last log in
 -  ``prev_last_login`` the previous value of ``last_login``
 
