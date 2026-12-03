@@ -139,6 +139,7 @@ class RestServiceControllerIntegrationTest extends IntegrationTestCase {
 		$this->assertArrayHasKey('api', $pam_handlers);
 		
 		$this->assertArrayHasKey(\Elgg\WebServices\PAM\User\AuthToken::class, $pam_handlers['api:user']);
+		$this->assertArrayHasKey(\Elgg\WebServices\PAM\User\Bearer::class, $pam_handlers['api:user']);
 		$this->assertArrayHasKey(\Elgg\WebServices\PAM\API\APIKey::class, $pam_handlers['api']);
 		$this->assertArrayHasKey(\Elgg\WebServices\PAM\API\Hmac::class, $pam_handlers['api']);
 	}
@@ -158,6 +159,7 @@ class RestServiceControllerIntegrationTest extends IntegrationTestCase {
 		$this->assertArrayNotHasKey('api', $pam_handlers);
 		
 		$this->assertArrayNotHasKey(\Elgg\WebServices\PAM\User\AuthToken::class, $pam_handlers['user']);
+		$this->assertArrayNotHasKey(\Elgg\WebServices\PAM\User\Bearer::class, $pam_handlers['user']);
 	}
 	
 	public function testApiRequestWithUnknownMethod() {

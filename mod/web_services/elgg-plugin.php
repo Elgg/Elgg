@@ -15,8 +15,11 @@ return [
 		'name' => 'Web Services',
 	],
 	'settings' => [
-		'auth_allow_key' => 1,
-		'auth_allow_hmac' => 1,
+		'auth_allow_key' => true, // @todo in Elgg 8.0 set default to false
+		'auth_allow_header' => true,
+		'auth_allow_hmac' => true,
+		'auth_allow_user_token' => true, // @todo in Elgg 8.0 set default to false
+		'auth_allow_user_bearer' => true,
 	],
 	'entities' => [
 		[

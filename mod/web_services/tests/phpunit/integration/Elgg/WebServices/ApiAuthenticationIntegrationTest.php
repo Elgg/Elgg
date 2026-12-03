@@ -223,11 +223,11 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 			$key->secret,
 			$request->server->get('QUERY_STRING', '')
 		);
-		$request->server->set('HTTP_X_ELGG_APIKEY', $key->api_key);
-		$request->server->set('HTTP_X_ELGG_HMAC', $hmac);
-		$request->server->set('HTTP_X_ELGG_HMAC_ALGO', $api_header->algo);
-		$request->server->set('HTTP_X_ELGG_TIME', $api_header->time);
-		$request->server->set('HTTP_X_ELGG_NONCE', $api_header->nounce);
+		$request->headers->set('X-Elgg-apikey', $key->api_key);
+		$request->headers->set('X-Elgg-hmac', $hmac);
+		$request->headers->set('X-Elgg-hmac-algo', $api_header->algo);
+		$request->headers->set('X-Elgg-time', $api_header->time);
+		$request->headers->set('X-Elgg-nonce', $api_header->nounce);
 		
 		$this->createService($request);
 		
@@ -286,11 +286,11 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 			$key->secret,
 			$request->server->get('QUERY_STRING', '')
 		);
-		$request->server->set('HTTP_X_ELGG_APIKEY', $key->api_key);
-		$request->server->set('HTTP_X_ELGG_HMAC', $hmac);
-		$request->server->set('HTTP_X_ELGG_HMAC_ALGO', $api_header->algo);
-		$request->server->set('HTTP_X_ELGG_TIME', $api_header->time);
-		$request->server->set('HTTP_X_ELGG_NONCE', $api_header->nounce);
+		$request->headers->set('X-Elgg-apikey', $key->api_key);
+		$request->headers->set('X-Elgg-hmac', $hmac);
+		$request->headers->set('X-Elgg-hmac-algo', $api_header->algo);
+		$request->headers->set('X-Elgg-time', $api_header->time);
+		$request->headers->set('X-Elgg-nonce', $api_header->nounce);
 		
 		$this->createService($request);
 		
@@ -337,11 +337,11 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 			$key->secret,
 			$request->server->get('QUERY_STRING', '')
 		);
-		$request->server->set('HTTP_X_ELGG_APIKEY', $key->api_key);
-		$request->server->set('HTTP_X_ELGG_HMAC', $hmac);
-		$request->server->set('HTTP_X_ELGG_HMAC_ALGO', $api_header->algo);
-		$request->server->set('HTTP_X_ELGG_TIME', $api_header->time + 1); // time header isn't valid
-		$request->server->set('HTTP_X_ELGG_NONCE', $api_header->nounce);
+		$request->headers->set('X-Elgg-apikey', $key->api_key);
+		$request->headers->set('X-Elgg-hmac', $hmac);
+		$request->headers->set('X-Elgg-hmac-algo', $api_header->algo);
+		$request->headers->set('X-Elgg-time', $api_header->time + 1); // time header isn't valid
+		$request->headers->set('X-Elgg-nonce', $api_header->nounce);
 		
 		$this->createService($request);
 		
@@ -383,8 +383,8 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 		
 		$api_header->posthash_algo = 'sha256';
 		$api_header->posthash = elgg_ws_calculate_posthash($request->getContent(), $api_header->posthash_algo);
-		$request->server->set('HTTP_X_ELGG_POSTHASH', $api_header->posthash);
-		$request->server->set('HTTP_X_ELGG_POSTHASH_ALGO', $api_header->posthash_algo);
+		$request->headers->set('X-Elgg-posthash', $api_header->posthash);
+		$request->headers->set('X-Elgg-posthash-algo', $api_header->posthash_algo);
 		
 		$hmac = elgg_ws_calculate_hmac(
 			$api_header->algo,
@@ -395,11 +395,11 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 			$request->server->get('QUERY_STRING', ''),
 			$api_header->posthash
 		);
-		$request->server->set('HTTP_X_ELGG_APIKEY', $key->api_key);
-		$request->server->set('HTTP_X_ELGG_HMAC', $hmac);
-		$request->server->set('HTTP_X_ELGG_HMAC_ALGO', $api_header->algo);
-		$request->server->set('HTTP_X_ELGG_TIME', $api_header->time);
-		$request->server->set('HTTP_X_ELGG_NONCE', $api_header->nounce);
+		$request->headers->set('X-Elgg-apikey', $key->api_key);
+		$request->headers->set('X-Elgg-hmac', $hmac);
+		$request->headers->set('X-Elgg-hmac-algo', $api_header->algo);
+		$request->headers->set('X-Elgg-time', $api_header->time);
+		$request->headers->set('X-Elgg-nonce', $api_header->nounce);
 		
 		$this->createService($request);
 		
@@ -453,8 +453,8 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 		
 		$api_header->posthash_algo = 'sha256';
 		$api_header->posthash = elgg_ws_calculate_posthash($request->getContent(), $api_header->posthash_algo);
-		$request->server->set('HTTP_X_ELGG_POSTHASH', $api_header->posthash);
-		$request->server->set('HTTP_X_ELGG_POSTHASH_ALGO', $api_header->posthash_algo);
+		$request->headers->set('X-Elgg-posthash', $api_header->posthash);
+		$request->headers->set('X-Elgg-posthash-algo', $api_header->posthash_algo);
 		
 		$hmac = elgg_ws_calculate_hmac(
 			$api_header->algo,
@@ -465,11 +465,11 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 			$request->server->get('QUERY_STRING', ''),
 			$api_header->posthash
 		);
-		$request->server->set('HTTP_X_ELGG_APIKEY', $key->api_key);
-		$request->server->set('HTTP_X_ELGG_HMAC', $hmac);
-		$request->server->set('HTTP_X_ELGG_HMAC_ALGO', $api_header->algo);
-		$request->server->set('HTTP_X_ELGG_TIME', $api_header->time + 1); // time header isn't valid
-		$request->server->set('HTTP_X_ELGG_NONCE', $api_header->nounce);
+		$request->headers->set('X-Elgg-apikey', $key->api_key);
+		$request->headers->set('X-Elgg-hmac', $hmac);
+		$request->headers->set('X-Elgg-hmac-algo', $api_header->algo);
+		$request->headers->set('X-Elgg-time', $api_header->time + 1); // time header isn't valid
+		$request->headers->set('X-Elgg-nonce', $api_header->nounce);
 		
 		$this->createService($request);
 		

@@ -78,10 +78,20 @@ return array(
 	'web_services:settings:authentication:description' => "Some API methods require that the external sources authenticate themselves. These external sources need to be provided with an API key pair (public and secret key).
 
 Please note that at least one API authentication method needs to be active in order to authenticate API requests.",
+	
+	'web_services:settings:authentication:api' => "Application settings",
 	'web_services:settings:authentication:allow_key' => "Allow basic API public key authentication",
 	'web_services:settings:authentication:allow_key:help' => "The API public key can be passed as a parameter in the request.",
+	'web_services:settings:authentication:allow_header' => "Allow API key authentication though a header",
+	'web_services:settings:authentication:allow_header:help' => "The API public key can be passed as the 'X-Elgg-apikey' header in the request.",
 	'web_services:settings:authentication:allow_hmac' => "Allow HMAC header API authentication",
 	'web_services:settings:authentication:allow_hmac:help' => "With HMAC authentication special headers need to be passed in a request to ensure authenticity of the request.",
+	
+	'web_services:settings:authentication:user' => "User settings",
+	'web_services:settings:authentication:user:token' => "Allow the user token to be sent in POST/GET",
+	'web_services:settings:authentication:user:token:help' => "For the APIs that require user authentication the user token can be sent using the POST/GET variable 'auth_token'.",
+	'web_services:settings:authentication:user:bearer' => "Allow the user token to be sent using the Bearer Authorization header",
+	'web_services:settings:authentication:user:bearer:help' => "For the APIs that require user authentication the user token can be sent using a Bearer Authorization header.",
 	
 	// upgrades
 	'web_services:upgrade:2026120101:title' => "Update API key generation time",

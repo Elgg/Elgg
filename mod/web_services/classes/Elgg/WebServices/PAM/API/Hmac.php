@@ -80,27 +80,21 @@ class Hmac {
 	 * @throws HttpException Detailing any error
 	 */
 	protected function getHeaderInformation(): ?\stdClass {
-		$server = _elgg_services()->request->server;
+		$headers = _elgg_services()->request->headers;
 		
-		$header_keys = [
-			'HTTP_X_ELGG_APIKEY',
-			'HTTP_X_ELGG_HMAC',
-			'HTTP_X_ELGG_HMAC_ALGO',
-			'HTTP_X_ELGG_TIME',
-			'HTTP_X_ELGG_NONCE',
+		$required_header_keys = [
+			'X-Elgg-apikey',
+			'X-Elgg-hmac',
+			'X-Elgg-hmac-algo',
+			'X-Elgg-time',
+			'X-Elgg-nonce',
 		];
 		
-		$found = false;
-		foreach ($header_keys as $key) {
-			$value = $server->get($key);
-			if (isset($value)) {
-				$found = true;
-				break;
+		foreach ($required_header_keys as $key) {
+			$value = $headers->get($key);
+			if (!isset($value)) {
+				return null;
 			}
-		}
-		
-		if (!$found) {
-			return null;
 		}
 		
 		$result = new \stdClass;
@@ -111,22 +105,22 @@ class Hmac {
 			throw new MethodNotAllowedException(elgg_echo('APIException:NotGetOrPost'));
 		}
 		
-		$result->api_key = $server->get('HTTP_X_ELGG_APIKEY');
+		$result->api_key = $headers->get('X-Elgg-apikey');
 		if (empty($result->api_key)) {
 			throw new BadRequestException(elgg_echo('APIException:MissingAPIKey'));
 		}
 		
-		$result->hmac = $server->get('HTTP_X_ELGG_HMAC');
+		$result->hmac = $headers->get('X-Elgg-hmac');
 		if (empty($result->hmac)) {
 			throw new BadRequestException(elgg_echo('APIException:MissingHmac'));
 		}
 		
-		$result->hmac_algo = $server->get('HTTP_X_ELGG_HMAC_ALGO');
+		$result->hmac_algo = $headers->get('X-Elgg-hmac-algo');
 		if (empty($result->hmac_algo)) {
 			throw new BadRequestException(elgg_echo('APIException:MissingHmacAlgo'));
 		}
 		
-		$result->time = $server->get('HTTP_X_ELGG_TIME');
+		$result->time = $headers->get('X-Elgg-time');
 		if (empty($result->time)) {
 			throw new BadRequestException(elgg_echo('APIException:MissingTime'));
 		}
@@ -140,23 +134,23 @@ class Hmac {
 			throw new BadRequestException(elgg_echo('APIException:TemporalDrift'));
 		}
 		
-		$result->nonce = $server->get('HTTP_X_ELGG_NONCE');
+		$result->nonce = $headers->get('X-Elgg-nonce');
 		if (empty($result->nonce)) {
 			throw new BadRequestException(elgg_echo('APIException:MissingNonce'));
 		}
 		
 		if ($result->method === 'POST') {
-			$result->posthash = $server->get('HTTP_X_ELGG_POSTHASH');
+			$result->posthash = $headers->get('X-Elgg-posthash');
 			if (empty($result->posthash)) {
 				throw new BadRequestException(elgg_echo('APIException:MissingPOSTHash'));
 			}
 			
-			$result->posthash_algo = $server->get('HTTP_X_ELGG_POSTHASH_ALGO');
+			$result->posthash_algo = $headers->get('X-Elgg-posthash-algo');
 			if (empty($result->posthash_algo)) {
 				throw new BadRequestException(elgg_echo('APIException:MissingPOSTAlgo'));
 			}
 			
-			$result->content_type = $server->get('CONTENT_TYPE');
+			$result->content_type = $headers->get('Content-Type');
 			if (empty($result->content_type)) {
 				throw new BadRequestException(elgg_echo('APIException:MissingContentType'));
 			}
