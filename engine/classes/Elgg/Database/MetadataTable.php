@@ -431,11 +431,7 @@ class MetadataTable {
 				->where($qb->compare('entity_guid', '=', $entity_guid, ELGG_VALUE_INTEGER))
 				->andWhere($qb->compare('name', '=', $name, ELGG_VALUE_STRING));
 
-			$callback = function (\stdClass $row) {
-				return (int) $row->id;
-			};
-
-			$ids = $this->db->getData($qb, $callback);
+			$ids = $this->db->getData($qb, [$this, 'rowToID']);
 		}
 
 		if (empty($ids)) {
@@ -447,5 +443,17 @@ class MetadataTable {
 		}
 
 		return $ids;
+	}
+	
+	/**
+	 * Returns the id of the row
+	 *
+	 * @param \stdClass $row database row
+	 *
+	 * @return int
+	 * @since 7.2
+	 */
+	public function rowToID(\stdClass $row): int {
+		return (int) $row->id;
 	}
 }
