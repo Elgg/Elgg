@@ -12,6 +12,12 @@ The admin notices feature has been deprecated and will be removed in the next ma
 with alternative ways of communicating information to admins. Plugin developers that rely on admin notice features to
 communicate with administrators should also change to alternative ways of communicating.
 
+User prev_last_action metadata 
+------------------------------
+
+Using the metadata ``prev_last_action`` currently set on ``\ElggUser`` is deprecated. This data will not be updated anymore
+in Elgg 8.0. You can use the ``last_action`` attribute for most use cases.
+
 Changes in functions
 --------------------
 
