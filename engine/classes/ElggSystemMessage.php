@@ -10,39 +10,27 @@
 class ElggSystemMessage {
 
 	/**
-	 * @var string the message text
-	 */
-	protected $message;
-
-	/**
 	 * @var int number of seconds before the message disappears. Error messages will never autohide. If set to -1 it will use the default TTL
 	 */
-	protected $ttl = -1;
-	
-	/**
-	 * @var string type of the message (usually 'success' or 'error')
-	 */
-	protected $type;
-	
+	protected int $ttl = -1;
+		
 	/**
 	 * @var array additional variables set in the factory
 	 */
-	protected $vars = [];
+	protected array $vars = [];
 	
 	/**
 	 * @var string optional link text
 	 */
-	protected $link = '';
+	protected string $link = '';
 
 	/**
 	 * \ElggSystemMessage constructor
 	 *
 	 * @param string $message Message text
-	 * @param string $type    Message type
+	 * @param string $type    Type of the message (usually 'success' or 'error')
 	 */
-	public function __construct(string $message, string $type = 'success') {
-		$this->message = $message;
-		$this->type = $type;
+	public function __construct(protected string $message, protected string $type = 'success') {
 	}
 
 	/**
@@ -61,7 +49,7 @@ class ElggSystemMessage {
 	 * @return \ElggSystemMessage
 	 */
 	public static function factory(array $options): \ElggSystemMessage {
-		$message = new static(elgg_extract('message', $options));
+		$message = new static((string) elgg_extract('message', $options));
 		unset($options['message']);
 		
 		foreach ($options as $key => $value) {

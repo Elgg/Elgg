@@ -162,7 +162,7 @@ class Service {
 		$response = new JsonResponse(['error' => $msg], $status);
 		
 		// clear already set system messages as we respond directly with an error as message body
-		$this->msgs->dumpRegister();
+		$this->msgs->clearRegisters();
 
 		$this->response_sent = true;
 		return _elgg_services()->responseFactory->send($response);

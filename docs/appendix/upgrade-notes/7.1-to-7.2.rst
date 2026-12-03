@@ -41,6 +41,8 @@ Deprecated class functions
 
 * ``\ElggEntity::getDatabase()``
 * ``\ElggRelationship::getOriginalAttributes()``
+* ``\Elgg\SystemMessagesService::count()``
+* ``\Elgg\SystemMessagesService::saveRegisters()``
 
 Deprecated constants
 ~~~~~~~~~~~~~~~~~~~~

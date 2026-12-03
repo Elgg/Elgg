@@ -2,8 +2,6 @@
 
 namespace Elgg;
 
-use Elgg\Exceptions\InvalidArgumentException;
-
 /**
  * System messages service
  *
@@ -13,9 +11,9 @@ use Elgg\Exceptions\InvalidArgumentException;
  */
 class SystemMessagesService {
 
-	const SUCCESS = 'success';
-	const ERROR = 'error';
-	const SESSION_KEY = '_elgg_msgs';
+	const string SUCCESS = 'success';
+	const string ERROR = 'error';
+	const string SESSION_KEY = '_elgg_msgs';
 
 	/**
 	 * Constructor
@@ -29,32 +27,14 @@ class SystemMessagesService {
 	 * Empty and return the given register or all registers. In each case, the return value is
 	 * a filtered version of the full registers array.
 	 *
-	 * @param string $register_name The register. Empty string for all.
-	 *
 	 * @return array The array of registers dumped
 	 * @internal
 	 */
-	public function dumpRegister(string $register_name = ''): array {
-		$set = $this->loadRegisters();
-		$return = [];
-
-		foreach ($set as $prop => $values) {
-			if ($register_name === $prop || $register_name === '') {
-				if ($values || $register_name === $prop) {
-					$return[$prop] = $values;
-				}
-
-				$set[$prop] = [];
-			}
-		}
-
-		// support arbitrary registers for 2.0 BC
-		if ($register_name && !isset($return[$register_name])) {
-			$return[$register_name] = [];
-		}
-
-		$this->saveRegisters($set);
-		return $return;
+	public function dumpRegister(): array {
+		$result = $this->loadRegisters();
+		$this->clearRegisters();
+		
+		return $result;
 	}
 
 	/**
@@ -63,6 +43,7 @@ class SystemMessagesService {
 	 * @param string $register_name Optionally, the register
 	 *
 	 * @return integer The number of messages
+	 * @deprecated 7.2
 	 */
 	public function count(string $register_name = ''): int {
 		$set = $this->loadRegisters();
@@ -78,25 +59,37 @@ class SystemMessagesService {
 	}
 
 	/**
-	 * Display a system message on next page load.
+	 * Registers a success system message
 	 *
-	 * @param string $message Message or messages to add
+	 * @param string|array $options a single string or an array of system message options
 	 *
 	 * @return void
 	 */
-	public function addSuccessMessage(string $message): void {
-		$this->addMessage(new \ElggSystemMessage($message, 'success'));
+	public function addSuccessMessage(string|array $options): void {
+		if (!is_array($options)) {
+			$options = ['message' => $options];
+		}
+
+		$options['type'] = self::SUCCESS;
+		
+		$this->addMessage($options);
 	}
 
 	/**
-	 * Display an error on next page load.
+	 * Registers a error system message
 	 *
-	 * @param string $message Error or errors to add
+	 * @param string|array $options a single string or an array of system message options
 	 *
 	 * @return void
 	 */
-	public function addErrorMessage(string $message): void {
-		$this->addMessage(new \ElggSystemMessage($message, 'error'));
+	public function addErrorMessage(string|array $options): void {
+		if (!is_array($options)) {
+			$options = ['message' => $options];
+		}
+
+		$options['type'] = self::ERROR;
+		
+		$this->addMessage($options);
 	}
 
 	/**
@@ -108,22 +101,21 @@ class SystemMessagesService {
 	 *
 	 * @return void
 	 *
-	 * @throws InvalidArgumentException
-	 *
 	 * @since 4.2.0
 	 */
-	public function addMessage($message): void {
+	public function addMessage(\ElggSystemMessage|array $message): void {
 		if (is_array($message)) {
 			$message = \ElggSystemMessage::factory($message);
 		}
 		
-		if (!$message instanceof \ElggSystemMessage) {
-			throw new InvalidArgumentException(__METHOD__ . ' $message needs to be an \ElggSystemMessage or an array of options');
+		if (empty($message->getMessage())) {
+			return;
 		}
 		
-		$set = $this->loadRegisters();
-		$set[$message->getType()][] = $message;
-		$this->saveRegisters($set);
+		$registers = $this->loadRegisters();
+		$registers[$message->getType()][] = $message;
+
+		$this->session->set(self::SESSION_KEY, $registers);
 	}
 
 	/**
@@ -133,6 +125,15 @@ class SystemMessagesService {
 	 */
 	public function loadRegisters(): array {
 		return $this->session->get(self::SESSION_KEY, []);
+	}
+	
+	/**
+	 * Clears the registers from the session
+	 *
+	 * @return void
+	 */
+	public function clearRegisters(): void {
+		$this->session->set(self::SESSION_KEY, []);
 	}
 
 	/**
@@ -147,6 +148,7 @@ class SystemMessagesService {
 	 *
 	 * @param array $set The set of registers
 	 * @return void
+	 * @deprecated 7.2
 	 */
 	public function saveRegisters(array $set): void {
 		$filter = function ($el) {
