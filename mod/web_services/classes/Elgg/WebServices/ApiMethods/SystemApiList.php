@@ -32,6 +32,6 @@ class SystemApiList {
 			];
 		}
 		
-		return \SuccessResult::getInstance($result);
+		return new \SuccessResult($result);
 	}
 }

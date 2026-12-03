@@ -45,8 +45,11 @@ class ErrorResult extends \GenericResult {
 	 * @param \Throwable|null $exception Optional exception for generating a stack trace.
 	 *
 	 * @return static
+	 * @deprecated 7.2 use the class constructor
 	 */
 	public static function getInstance(string $message, ?int $code = null, ?\Throwable $exception = null): static {
+		elgg_deprecated_notice(__METHOD__ . ' has been deprecated, use "new ' . __CLASS__ . '()"', '7.2');
+		
 		return new static($message, $code, $exception);
 	}
 }

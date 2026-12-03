@@ -38,20 +38,19 @@ class RestServiceController {
 			if ($api instanceof ApiMethod) {
 				$result = $api->execute($request);
 			} else {
-				$result = \ErrorResult::getInstance(elgg_echo('APIException:MethodCallNotImplemented', [$method]));
-				$result->setHttpStatus(ELGG_HTTP_BAD_REQUEST);
+				throw new BadRequestException(elgg_echo('APIException:MethodCallNotImplemented', [$method]));
 			}
 		} catch (\APIException $e) {
 			$prev = $e->getPrevious();
 			if ($prev instanceof AuthenticationException) {
-				$result = \ErrorResult::getInstance($prev->getMessage(), $e->getCode() ?: null);
+				$result = new \ErrorResult($prev->getMessage(), $e->getCode() ?: null);
 				$result->setHttpStatus(ELGG_HTTP_FORBIDDEN);
 			} else {
-				$result = \ErrorResult::getInstance($e->getMessage(), $e->getCode() ?: null);
+				$result = new \ErrorResult($e->getMessage(), $e->getCode() ?: null);
 				$result->setHttpStatus(ELGG_HTTP_INTERNAL_SERVER_ERROR);
 			}
 		} catch (HttpException $e) {
-			$result = \ErrorResult::getInstance($e->getMessage());
+			$result = new \ErrorResult($e->getMessage());
 			$result->setHttpStatus($e->getCode());
 		}
 		
