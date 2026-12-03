@@ -55,6 +55,8 @@ Deprecated class functions
 
 * ``\ElggEntity::getDatabase()``
 * ``\ElggRelationship::getOriginalAttributes()``
+* ``\ErrorResult::getInstance()`` use ``new \ErrorResult()``
+* ``\SuccessResult::getInstance()`` use ``new \SuccessResult()``
 
 Deprecated constants
 ~~~~~~~~~~~~~~~~~~~~

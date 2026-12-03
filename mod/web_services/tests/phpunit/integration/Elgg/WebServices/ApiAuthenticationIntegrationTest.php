@@ -116,7 +116,7 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 			'callback' => function() use (&$called) {
 				$called++;
 				
-				return \SuccessResult::getInstance(['called' => $called]);
+				return new \SuccessResult(['called' => $called]);
 			},
 			'require_api_auth' => true,
 		]));
@@ -159,7 +159,7 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 			'callback' => function() use (&$called) {
 				$called++;
 				
-				return \SuccessResult::getInstance(['called' => $called]);
+				return new \SuccessResult(['called' => $called]);
 			},
 			'require_api_auth' => true,
 		]));
@@ -188,7 +188,7 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 			'callback' => function() use (&$called) {
 				$called++;
 				
-				return \SuccessResult::getInstance(['called' => $called]);
+				return new \SuccessResult(['called' => $called]);
 			},
 			'require_api_auth' => true,
 		]));
@@ -240,7 +240,7 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 			'callback' => function() use (&$called) {
 				$called++;
 				
-				return \SuccessResult::getInstance(['called' => $called]);
+				return new \SuccessResult(['called' => $called]);
 			},
 			'require_api_auth' => true,
 		]));
@@ -302,7 +302,7 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 			'callback' => function() use (&$called) {
 				$called++;
 				
-				return \SuccessResult::getInstance(['called' => $called]);
+				return new \SuccessResult(['called' => $called]);
 			},
 			'require_api_auth' => true,
 		]));
@@ -354,7 +354,7 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 			'callback' => function() use (&$called) {
 				$called++;
 				
-				return \SuccessResult::getInstance(['called' => $called]);
+				return new \SuccessResult(['called' => $called]);
 			},
 			'require_api_auth' => true,
 		]));
@@ -413,7 +413,7 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 			'callback' => function() use (&$called) {
 				$called++;
 				
-				return \SuccessResult::getInstance(['called' => $called]);
+				return new \SuccessResult(['called' => $called]);
 			},
 			'require_api_auth' => true,
 		]));
@@ -483,7 +483,7 @@ class ApiAuthenticationIntegrationTest extends IntegrationTestCase {
 			'callback' => function() use (&$called) {
 				$called++;
 				
-				return \SuccessResult::getInstance(['called' => $called]);
+				return new \SuccessResult(['called' => $called]);
 			},
 			'require_api_auth' => true,
 		]));

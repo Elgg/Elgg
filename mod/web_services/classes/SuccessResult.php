@@ -25,8 +25,11 @@ class SuccessResult extends \GenericResult {
 	 * @param mixed $result A result of some kind?
 	 *
 	 * @return static
+	 * @deprecated 7.2 use the class constructor
 	 */
 	public static function getInstance(mixed $result): static {
+		elgg_deprecated_notice(__METHOD__ . ' has been deprecated, use "new ' . __CLASS__ . '()"', '7.2');
+		
 		return new static($result);
 	}
 }

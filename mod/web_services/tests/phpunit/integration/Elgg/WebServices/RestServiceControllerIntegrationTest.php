@@ -3,6 +3,7 @@
 namespace Elgg\WebServices;
 
 use Elgg\Exceptions\Http\BadRequestException;
+use Elgg\Exceptions\Http\PageNotFoundException;
 use Elgg\Http\OkResponse;
 use Elgg\Http\Request as HttpRequest;
 use Elgg\Plugins\IntegrationTestCase;
@@ -189,7 +190,7 @@ class RestServiceControllerIntegrationTest extends IntegrationTestCase {
 		$api = ApiMethod::factory([
 			'method' => 'foo',
 			'callback' => function() {
-				return \SuccessResult::getInstance('bar');
+				return new \SuccessResult('bar');
 			},
 		]);
 		$registration = ApiRegistrationService::instance();
@@ -221,10 +222,42 @@ class RestServiceControllerIntegrationTest extends IntegrationTestCase {
 		$api = ApiMethod::factory([
 			'method' => 'foo',
 			'callback' => function() {
-				$result = \ErrorResult::getInstance('bar');
+				$result = new \ErrorResult('bar');
 				$result->setHttpStatus(ELGG_HTTP_NOT_FOUND);
 				
 				return $result;
+			},
+		]);
+		$registration = ApiRegistrationService::instance();
+		$registration->registerApiMethod($api);
+		
+		$controller = new RestServiceController();
+		
+		$request = $this->getRequest($http_request);
+		
+		$response = $controller($request);
+		
+		$this->assertInstanceOf(OkResponse::class, $response);
+		$this->assertEquals(ELGG_HTTP_NOT_FOUND, $response->getStatusCode());
+		
+		$expected_result = json_encode([
+			'status' => \ErrorResult::RESULT_FAIL,
+			'message' => 'bar',
+		]);
+		$this->assertEquals($expected_result, $response->getContent());
+	}
+	
+	public function testApiRequestException() {
+		$http_request = $this->prepareHttpRequest(elgg_generate_url('default:services:rest', [
+			'view' => 'json',
+			'method' => 'foo',
+		]));
+		$this->createService($http_request);
+		
+		$api = ApiMethod::factory([
+			'method' => 'foo',
+			'callback' => function() {
+			    throw new PageNotFoundException('bar');
 			},
 		]);
 		$registration = ApiRegistrationService::instance();
@@ -256,7 +289,7 @@ class RestServiceControllerIntegrationTest extends IntegrationTestCase {
 		$api = ApiMethod::factory([
 			'method' => 'foo',
 			'callback' => function() {
-				$result = \ErrorResult::getInstance('bar');
+				$result = new \ErrorResult('bar');
 				$result->setHttpStatus(ELGG_HTTP_NOT_FOUND);
 				
 				return $result;

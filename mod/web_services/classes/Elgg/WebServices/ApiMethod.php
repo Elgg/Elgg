@@ -6,6 +6,7 @@ use Elgg\Collections\CollectionItemInterface;
 use Elgg\Exceptions\AuthenticationException;
 use Elgg\Exceptions\DomainException;
 use Elgg\Exceptions\Http\BadRequestException;
+use Elgg\Exceptions\Http\InternalServerErrorException;
 use Elgg\Exceptions\Http\MethodNotAllowedException;
 use Elgg\Exceptions\Http\NotImplementedException;
 use Elgg\Exceptions\HttpException;
@@ -217,7 +218,7 @@ class ApiMethod implements CollectionItemInterface {
 		try {
 			$this->assertApiAuthentication();
 		} catch (AuthenticationException $e) {
-			$result = \ErrorResult::getInstance($e->getMessage(), \ErrorResult::RESULT_FAIL_APIKEY_INVALID, $e);
+			$result = new \ErrorResult($e->getMessage(), \ErrorResult::RESULT_FAIL_APIKEY_INVALID, $e);
 			$result->setHttpStatus(ELGG_HTTP_FORBIDDEN);
 			
 			return $result;
@@ -226,7 +227,7 @@ class ApiMethod implements CollectionItemInterface {
 		try {
 			$this->assertUserAuthentication();
 		} catch (AuthenticationException $e) {
-			$result = \ErrorResult::getInstance($e->getMessage(), \ErrorResult::RESULT_FAIL_AUTHTOKEN, $e);
+			$result = new \ErrorResult($e->getMessage(), \ErrorResult::RESULT_FAIL_AUTHTOKEN, $e);
 			$result->setHttpStatus(ELGG_HTTP_FORBIDDEN);
 			
 			return $result;
@@ -267,7 +268,7 @@ class ApiMethod implements CollectionItemInterface {
 		}
 		
 		if ($result === false) {
-			return \ErrorResult::getInstance(elgg_echo('APIException:FunctionParseError', [
+			throw new InternalServerErrorException(elgg_echo('APIException:FunctionParseError', [
 				$handlers->describeCallable($this->callback),
 				var_export($parameters, true),
 			]));
@@ -275,14 +276,14 @@ class ApiMethod implements CollectionItemInterface {
 		
 		if ($result === null) {
 			// If no value
-			return \ErrorResult::getInstance(elgg_echo('APIException:FunctionNoReturn', [
+			throw new InternalServerErrorException(elgg_echo('APIException:FunctionNoReturn', [
 				$handlers->describeCallable($this->callback),
 				var_export($parameters, true),
 			]));
 		}
 		
 		// Otherwise assume that the call was successful and return it as a success object.
-		return \SuccessResult::getInstance($result);
+		return new \SuccessResult($result);
 	}
 	
 	/**
