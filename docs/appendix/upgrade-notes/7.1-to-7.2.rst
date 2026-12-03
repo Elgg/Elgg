@@ -63,6 +63,8 @@ Deprecated class functions
 * ``\ElggRelationship::getOriginalAttributes()``
 * ``\ErrorResult::getInstance()`` use ``new \ErrorResult()``
 * ``\SuccessResult::getInstance()`` use ``new \SuccessResult()``
+* ``\Elgg\SystemMessagesService::count()``
+* ``\Elgg\SystemMessagesService::saveRegisters()``
 
 Deprecated constants
 ~~~~~~~~~~~~~~~~~~~~

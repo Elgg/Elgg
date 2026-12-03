@@ -28,7 +28,7 @@ class InviteTest extends ActionResponseTestCase {
 	
 	public function down() {
 		// make sure no system/error messages are left behind
-		_elgg_services()->system_messages->dumpRegister();
+		_elgg_services()->system_messages->clearRegisters();
 	}
 	
 	public function testLoggedInUserRequired() {

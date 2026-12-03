@@ -272,19 +272,15 @@ function elgg_view_page(string $title, string|array $body, string $page_shell = 
 
 	$system_messages = _elgg_services()->system_messages;
 
-	$messages = null;
-	if ($system_messages->count()) {
-		$messages = $system_messages->dumpRegister();
+	$messages = $system_messages->dumpRegister();
+	if (isset($messages['error'])) {
+		// always make sure error is the first type
+		$errors = [
+			'error' => $messages['error']
+		];
 
-		if (isset($messages['error'])) {
-			// always make sure error is the first type
-			$errors = [
-				'error' => $messages['error']
-			];
-
-			unset($messages['error']);
-			$messages = array_merge($errors, $messages);
-		}
+		unset($messages['error']);
+		$messages = array_merge($errors, $messages);
 	}
 
 	$vars['title'] = $title;
