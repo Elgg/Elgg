@@ -51,12 +51,7 @@ function elgg_set_http_header(string $header, bool $replace = true): void {
  * @since 4.2
  */
 function elgg_register_success_message(string|array $options): void {
-	if (!is_array($options)) {
-		$options = ['message' => $options];
-	}
-	
-	$options['type'] = 'success';
-	_elgg_services()->system_messages->addMessage($options);
+	_elgg_services()->system_messages->addSuccessMessage($options);
 }
 
 /**
@@ -70,12 +65,7 @@ function elgg_register_success_message(string|array $options): void {
  * @since 4.2
  */
 function elgg_register_error_message(string|array $options): void {
-	if (!is_array($options)) {
-		$options = ['message' => $options];
-	}
-	
-	$options['type'] = 'error';
-	_elgg_services()->system_messages->addMessage($options);
+	_elgg_services()->system_messages->addErrorMessage($options);
 }
 
 /**

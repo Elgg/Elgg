@@ -36,32 +36,19 @@ class SystemMessagesServiceUnitTest extends \Elgg\UnitTestCase {
 		$this->assertEmpty($this->svc->dumpRegister());
 	}
 
+	function testCanClearMessages() {
+		$this->svc->addSuccessMessage('s1');
+		$this->svc->addErrorMessage('e1');
+
+		$this->assertCount(2, $this->svc->loadRegisters());
+		$this->svc->clearRegisters();
+		$this->assertEmpty($this->svc->loadRegisters());
+	}
+
 	function testMessagesStoredInSession() {
 		$this->svc->addSuccessMessage('s1');
 
 		$this->assertEquals(['success' => ['s1']], $this->session->get(SystemMessagesService::SESSION_KEY));
-	}
-
-	function testCanDumpOneRegister() {
-		$this->svc->addSuccessMessage('s2');
-		$this->svc->addSuccessMessage('s3');
-		$this->svc->addErrorMessage('e1');
-		$this->svc->addErrorMessage('e2');
-		$this->svc->addErrorMessage('e3');
-
-		$this->assertEquals([
-			'success' => ['s2', 's3'],
-		], $this->svc->dumpRegister('success'));
-
-		$this->assertEquals([
-			'success' => [],
-		], $this->svc->dumpRegister('success'));
-
-		$this->assertEquals([
-			'error' => ['e1', 'e2', 'e3'],
-		], $this->svc->dumpRegister('error'));
-
-		$this->assertEmpty($this->svc->dumpRegister());
 	}
 
 	function testCanCount() {
@@ -99,13 +86,10 @@ class SystemMessagesServiceUnitTest extends \Elgg\UnitTestCase {
 		$set['error'] = [$e1, false];
 		$set['invalid'] = true;
 		$this->svc->saveRegisters($set);
-
-		$this->assertEquals([
-			'success' => [$s2],
-		], $this->svc->dumpRegister('success'));
-
-		$this->assertEquals([
-			'error' => [$e1],
-		], $this->svc->dumpRegister('error'));
+		
+		$registers = $this->svc->loadRegisters();
+		
+		$this->assertEquals([$s2], $registers['success']);
+		$this->assertEquals([$e1], $registers['error']);
 	}
 }
