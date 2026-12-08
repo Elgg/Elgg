@@ -25,7 +25,7 @@ $can_default = (!empty($entity_type) && !empty($entity_subtype));
 // module title
 $title = elgg_extract('title', $vars);
 if (!isset($title) && $can_default) {
-	$title = elgg_echo("collection:{$entity_type}:{$entity_subtype}:group");
+	$title = elgg_echo("collection:{$entity_type}:{$entity_subtype}");
 }
 
 // link to listing page

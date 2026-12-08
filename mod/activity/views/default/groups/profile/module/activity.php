@@ -28,7 +28,7 @@ $content = elgg_view('river/listing/group', [
 elgg_pop_context();
 
 echo elgg_view('groups/profile/module', [
-	'title' => elgg_echo('collection:river:group'),
+	'title' => elgg_echo('collection:river'),
 	'content' => $content,
 	'all_link' => $all_link,
 ]);

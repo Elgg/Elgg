@@ -31,7 +31,7 @@ class OwnerBlock {
 		
 		$return[] = \ElggMenuItem::factory([
 			'name' => 'discussion',
-			'text' => elgg_echo('collection:object:discussion:group'),
+			'text' => elgg_echo('collection:object:discussion'),
 			'href' => elgg_generate_url('collection:object:discussion:group', [
 				'guid' => $entity->guid,
 			]),

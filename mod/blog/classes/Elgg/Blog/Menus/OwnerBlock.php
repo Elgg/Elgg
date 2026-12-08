@@ -57,7 +57,7 @@ class OwnerBlock {
 	
 		$return[] = \ElggMenuItem::factory([
 			'name' => 'blog',
-			'text' => elgg_echo('collection:object:blog:group'),
+			'text' => elgg_echo('collection:object:blog'),
 			'href' => elgg_generate_url('collection:object:blog:group', [
 				'guid' => $entity->guid,
 			]),
