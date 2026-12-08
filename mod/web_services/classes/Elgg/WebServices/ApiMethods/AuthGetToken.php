@@ -54,7 +54,7 @@ class AuthGetToken {
 				
 				$token = _elgg_services()->usersApiSessionsTable->createToken($user->guid);
 				if ($token !== false) {
-					return \SuccessResult::getInstance($token);
+					return new \SuccessResult($token);
 				}
 			}
 		} catch (AuthenticationException $e) {

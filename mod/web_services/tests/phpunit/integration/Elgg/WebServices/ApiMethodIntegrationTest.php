@@ -5,6 +5,7 @@ namespace Elgg\WebServices;
 use Elgg\Collections\CollectionItemInterface;
 use Elgg\Exceptions\DomainException;
 use Elgg\Exceptions\Http\BadRequestException;
+use Elgg\Exceptions\Http\InternalServerErrorException;
 use Elgg\Exceptions\Http\NotImplementedException;
 use Elgg\Exceptions\InvalidArgumentException;
 use Elgg\Plugins\IntegrationTestCase;
@@ -405,8 +406,7 @@ class ApiMethodIntegrationTest extends IntegrationTestCase {
 			],
 		];
 		
-		$result = $api->execute($request);
-		
-		$this->assertInstanceOf(\ErrorResult::class, $result);
+		$this->expectException(InternalServerErrorException::class);
+		$api->execute($request);
 	}
 }
