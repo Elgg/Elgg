@@ -81,4 +81,6 @@ return array(
 	'web_services:settings:authentication:allow_key:help' => "Открытый ключ API можно передать в качестве параметра в запросе.",
 	'web_services:settings:authentication:allow_hmac' => "Разрешить аутентификацию API заголовка HMAC",
 	'web_services:settings:authentication:allow_hmac:help' => "При аутентификации HMAC в запросе необходимо передавать специальные заголовки, чтобы гарантировать подлинность запроса.",
+	
+	// upgrades
 );

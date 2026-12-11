@@ -73,8 +73,12 @@ return array(
 	'install:database:label:dbport' => 'Номер порта базы данных',
 	'install:database:label:dbprefix' => 'Префикс таблицы базы данных',
 	'install:database:label:timezone' => "Часовой пояс",
+
+	'install:database:help:dbuser' => 'Пользователь, имеющий полные привилегии к базе данных, которую вы создали для Elgg',
 	'install:database:help:dbpassword' => 'Пароль для вышеуказанной учетной записи пользователя базы данных',
 	'install:database:help:dbname' => 'Название базы данных Elgg',
+	'install:database:help:dbhost' => 'Имя хоста сервера базы данных (обычно localhost)',
+	'install:database:help:dbport' => 'Номер порта сервера базы данных (обычно 3306)',
 	'install:database:help:dbprefix' => "Префикс, присваиваемый всем таблицам Elgg (обычно elgg_)",
 	'install:database:help:timezone' => "Часовой пояс по умолчанию, в котором будет работать сайт",
 
@@ -118,9 +122,9 @@ return array(
 
 	'install:complete:instructions' => 'Теперь ваш Elgg сайт готов к использованию. Нажмите на кнопку ниже, чтобы перейти на ваш сайт.',
 	'install:complete:gotosite' => 'Перейти на сайт',
-	'install:complete:admin_notice' => 'Добро пожаловать на ваш сайт Elgg! Для получения дополнительной информации см. %s.',
-	'install:complete:admin_notice:link_text' => 'страницы настроек',
-	'install:complete:admin_notice:custom_index' => 'Мы включили плагин Front Page Demo, чтобы вы могли управлять своей главной страницей. Настройте его здесь: %s.',
+	'install:complete:admin_notice' => 'Добро пожаловать на ваш сайт Elgg! Для получения дополнительной информации см. %s.', // deprecated, remove in 8.0
+	'install:complete:admin_notice:link_text' => 'страницы настроек', // deprecated, remove in 8.0
+	'install:complete:admin_notice:custom_index' => 'Мы включили плагин Front Page Demo, чтобы вы могли управлять своей главной страницей. Настройте его здесь: %s.',  // deprecated, remove in 8.0
 
 	'InstallationException:CannotLoadSettings' => 'Elgg не смог загрузить файл настроек. Он не существует или проблема с правами на файл.',
 

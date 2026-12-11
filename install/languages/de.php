@@ -118,8 +118,8 @@ Wenn Du bereits bist, um fortzufahren, klicke auf den 'Weiter'-Knopf.",
 
 	'install:complete:instructions' => 'Die Installation Deiner Elgg Community-Seite ist nun abgeschlossen. Klicke auf den Knopf unten, um zur Startseite weitergeleitet zu werden.',
 	'install:complete:gotosite' => 'Zur Seite gehen',
-	'install:complete:admin_notice' => 'Willkommen auf Deiner Elgg-Community-Seite! Für weitere Optionen siehe %s.',
-	'install:complete:admin_notice:link_text' => 'Seiteneinstellungen',
+	'install:complete:admin_notice' => 'Willkommen auf Deiner Elgg-Community-Seite! Für weitere Optionen siehe %s.', // deprecated, remove in 8.0
+	'install:complete:admin_notice:link_text' => 'Seiteneinstellungen', // deprecated, remove in 8.0
 
 	'InstallationException:CannotLoadSettings' => 'Elgg konnte die settings-Datei nicht laden. Entweder existiert die Datei nicht oder es gibt ein Problem aufgrund der Zugriffsrechte, die für die Datei gesetzt sind.',
 

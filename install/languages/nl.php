@@ -122,9 +122,9 @@ Als je klaar bent on verder te gaan, klik op de Volgende knop.",
 
 	'install:complete:instructions' => 'Jouw Elgg site is nu klaar om gebruikt te worden. Klik op de knop hier onder om naar jouw site te gaan.',
 	'install:complete:gotosite' => 'Ga naar de site',
-	'install:complete:admin_notice' => 'Welkom op je Elgg website! Voor meer opties zie de %s.',
-	'install:complete:admin_notice:link_text' => 'instellingen pagina\'s',
-	'install:complete:admin_notice:custom_index' => 'We hebben de Front Page Demo plugin ingeschakeld om de startpagina mee te kunnen beheren. Je kunt dit hier %s configureren.',
+	'install:complete:admin_notice' => 'Welkom op je Elgg website! Voor meer opties zie de %s.', // deprecated, remove in 8.0
+	'install:complete:admin_notice:link_text' => 'instellingen pagina\'s', // deprecated, remove in 8.0
+	'install:complete:admin_notice:custom_index' => 'We hebben de Front Page Demo plugin ingeschakeld om de startpagina mee te kunnen beheren. Je kunt dit hier %s configureren.',  // deprecated, remove in 8.0
 
 	'InstallationException:CannotLoadSettings' => 'Elgg kon het instellingen bestand niet laden. Ofwel bestaat het niet, ofwel is er een probleem met de bevoegdheden.',
 

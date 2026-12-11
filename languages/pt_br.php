@@ -628,9 +628,6 @@ return array(
 
 	'admin:widget:admin_welcome:registration' => "O cadastro de novos usuários está desativado no momento! Você pode ativá-lo na página %s.",
 
-	// argh, this is ugly
-	'admin:widget:admin_welcome:outro' => 'Não deixe de conferir os recursos disponíveis nos links do rodapé e obrigado por usar o Elgg!',
-
 	'admin:widget:control_panel' => 'Painel de controle',
 	'admin:widget:control_panel:help' => "Fornece acesso fácil aos controles comuns",
 

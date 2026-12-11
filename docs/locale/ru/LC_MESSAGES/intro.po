@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Elgg master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 11:20+0200\n"
+"POT-Creation-Date: 2026-11-05 11:57+0100\n"
 "PO-Revision-Date: 2026-03-25 09:33+0000\n"
 "Last-Translator: River Van Rain <vanrain@list.ru>, 2026\n"
 "Language-Team: Russian (https://app.transifex.com/elgg/teams/11337/ru/)\n"
@@ -56,6 +56,11 @@ msgid ""
 "additional information such as relationships between Entities, activity "
 "streams, and various types of settings."
 msgstr ""
+"Elgg использует базу данных для сохранения данных и отображает значения базы"
+" данных в сущности (Entities — представление атомарной единицы информации) и"
+" расширители (Extenders — дополнительная информация и описания о сущностях)."
+" Elgg поддерживает дополнительную информацию, такую как отношения между "
+"сущностями, ленты активности и различные типы настроек."
 
 #: ../../intro/development.rst:18
 msgid "Plugins"
@@ -279,7 +284,7 @@ msgstr "Требования"
 
 #: ../../intro/install.rst:13
 msgid "MariaDB 10.6+ or MySQL 8.4+"
-msgstr ""
+msgstr "MariaDB 10.6+ or MySQL 8.4+"
 
 #: ../../intro/install.rst:14
 msgid "PHP 8.3+ with the following extensions:"
@@ -558,13 +563,16 @@ msgstr ""
 
 #: ../../intro/install.rst:140
 msgid "Create a database"
-msgstr ""
+msgstr "Создание базы данных"
 
 #: ../../intro/install.rst:142
 msgid ""
 "Using your database administration tool of choice (if you're unsure about "
 "this, ask your system administrator), create a new database for Elgg."
 msgstr ""
+"С помощью выбранного вами инструмента администрирования базы данных (если вы"
+" не уверены, спросите вашего системного администратора) создайте новую базу "
+"данных для Elgg."
 
 #: ../../intro/install.rst:146
 msgid ""
@@ -705,7 +713,7 @@ msgstr "Вы проверили, что загружен ``mod_rewrite``?"
 
 #: ../../intro/install.rst:204
 msgid "Is the PHP module ``pdo_mysql`` being loaded?"
-msgstr ""
+msgstr "Загружен ли PHP модуль ``pdo_mysql``?"
 
 #: ../../intro/install.rst:206
 msgid ""
@@ -1013,7 +1021,7 @@ msgstr "Появляется белая страница после отправ
 #: ../../intro/install.rst:335
 msgid ""
 "Check that the PHP ``pdo_mysql`` module is installed and is being loaded."
-msgstr ""
+msgstr "Проверьте, что PHP модуль ``pdo_mysql`` установлен и загружен."
 
 #: ../../intro/install.rst:338
 msgid "I'm getting a 404 error with a really long url"

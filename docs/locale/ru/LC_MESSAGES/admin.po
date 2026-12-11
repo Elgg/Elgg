@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Elgg master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 11:20+0200\n"
+"POT-Creation-Date: 2026-11-05 11:57+0100\n"
 "PO-Revision-Date: 2026-03-25 09:33+0000\n"
 "Last-Translator: River Van Rain <vanrain@list.ru>, 2026\n"
 "Language-Team: Russian (https://app.transifex.com/elgg/teams/11337/ru/)\n"
@@ -93,6 +93,8 @@ msgid ""
 "Full backups of the Elgg directories and databases are performed daily "
 "(automated)"
 msgstr ""
+"Полное резервное копирование каталогов и баз данных Elgg выполняется "
+"ежедневно (в автоматическом режиме)."
 
 #: ../../admin/backup-restore.rst:32
 msgid "The backups are sent to an off-site location via FTP (automated)"
@@ -219,6 +221,9 @@ msgid ""
 "we will name the file:``elgg-ftp-backup-script.pl``) and upload it to the "
 "following directory ``/home/userx/sitebackups``"
 msgstr ""
+"Сохраните файл с расширением ``.pl`` (для целей этой статьи мы назовём файл:"
+" ``elgg-ftp-backup-script.pl``) и загрузите его в каталог "
+"``/home/userx/sitebackups``"
 
 #: ../../admin/backup-restore.rst:100
 msgid ""
@@ -335,7 +340,7 @@ msgstr ""
 
 #: ../../admin/backup-restore.rst:138
 msgid "a database dump file with a ``.sql`` extension"
-msgstr ""
+msgstr "файл дампа базы данных с расширением ``.sql``"
 
 #: ../../admin/backup-restore.rst:140
 msgid "another directory structure with the contents of:"
@@ -444,7 +449,7 @@ msgstr "Загрузите zip-файл, содержащий файлы ``/home
 
 #: ../../admin/backup-restore.rst:168
 msgid "You should now see all of the files in ``/home/usery/elggdata``"
-msgstr ""
+msgstr "Теперь вы должны увидеть все файлы в ``/home/usery/elggdata``"
 
 #: ../../admin/backup-restore.rst:171
 msgid "Program and data file restoration is complete"
@@ -452,7 +457,7 @@ msgstr "Восстановление программы и файлов данн
 
 #: ../../admin/backup-restore.rst:174
 msgid "Restore the Database"
-msgstr ""
+msgstr "Восстановление базы данных"
 
 #: ../../admin/backup-restore.rst:178
 msgid ""
@@ -467,10 +472,20 @@ msgid ""
 " as simple as just restoring the database from backup to the ``usery`` "
 "account. However, having said that, it's not terribly difficult either."
 msgstr ""
+"Снова предположим, что вы восстанавливаете установку Elgg на втором "
+"провайдере общего хостинга. Каждый провайдер общего хостинга добавляет имя "
+"владельца аккаунта к базам данных, связанным с этим аккаунтом. Например, имя"
+" пользователя для нашего основного хостинга — ``userx``, поэтому хостинг "
+"добавит ``userx_``, чтобы получить имя базы данных ``userx_elgg``. Когда мы "
+"восстанавливаем на втором провайдере общего хостинга, мы делаем это с именем"
+" пользователя ``usery``, поэтому имя нашей базы данных будет ``usery_elgg``."
+" Провайдеры хостинга не позволяют изменять это поведение. Поэтому процесс "
+"здесь не так прост, как просто восстановление базы данных из резервной копии"
+" в аккаунт ``usery`` Однако, это должно быть не слишком сложно."
 
 #: ../../admin/backup-restore.rst:187
 msgid "Edit the database backup file"
-msgstr ""
+msgstr "Редактирование резервной копии базы данных"
 
 #: ../../admin/backup-restore.rst:189
 msgid ""
@@ -498,6 +513,8 @@ msgid ""
 "Login to the CPanel application on the new host and click on the "
 "\"MariaDB/MySQL Databases\" icon"
 msgstr ""
+"Войдите в приложение CPanel на новом хостинге и нажмите на значок "
+"\"MariaDB/MySQL Databases\""
 
 #: ../../admin/backup-restore.rst:205
 msgid ""
@@ -518,7 +535,7 @@ msgstr ""
 
 #: ../../admin/backup-restore.rst:208
 msgid "Go to the \"Add New User\" section of the \"MariaDB/MySQL Databases\" page"
-msgstr ""
+msgstr "Перейдите в раздел \"Add New User\" на странице \"MariaDB/MySQL Databases\""
 
 #: ../../admin/backup-restore.rst:209
 msgid ""
@@ -538,6 +555,9 @@ msgid ""
 "Go to the \"Add User To Database\" section of the \"MariaDB/MySQL "
 "Databases\" page. Add the ``usery_elgg`` user to the ``usery_elgg`` database"
 msgstr ""
+"Перейдите в раздел \"Add User To Database\" на странице \"MariaDB/MySQL "
+"Databases\". Добавьте пользователя ``usery_elgg`` к базе данных "
+"``usery_elgg``"
 
 #: ../../admin/backup-restore.rst:214
 msgid "Select \"All Privileges\" and click the \"Make Changes\" button"
@@ -552,12 +572,16 @@ msgid ""
 "Now it's time to restore the database backup file by importing it into our "
 "new database named ``usery_elgg``."
 msgstr ""
+"Теперь пришло время восстановить файл резервной копии базы данных, "
+"импортировав его в нашу новую базу данных с именем \"usery_elgg\"."
 
 #: ../../admin/backup-restore.rst:225
 msgid ""
 "Login to the CPanel application on the new host and click on the "
 "\"phpMyAdmin\" icon"
 msgstr ""
+"Войдите в приложение CPanel на новом хостинге и нажмите на значок "
+"\"phpMyAdmin\""
 
 #: ../../admin/backup-restore.rst:222
 msgid "Choose the ``usery_elgg`` database in the left hand column"
@@ -591,6 +615,9 @@ msgid ""
 "name, database username, directory structure, etc. That's what we're going "
 "to address here."
 msgstr ""
+"Восстановленная установка elgg **ничего** не знает о новом имени базы "
+"данных, имени пользователя базы данных, структуре каталогов и т.д. Именно "
+"это мы и собираемся исправить здесь."
 
 #: ../../admin/backup-restore.rst:235
 msgid ""
@@ -949,10 +976,13 @@ msgid ""
 "commands. As such, a few things will not be covered in this tutorial. These "
 "include:"
 msgstr ""
+"Это руководство предполагает базовые знания команд Apache, MariaDB и Linux. "
+"В связи с этим некоторые вещи не будут рассматриваться в этом руководстве. К"
+" ним относятся:"
 
 #: ../../admin/duplicate-installation.rst:36
 msgid "How to backup and restore MariaDB databases"
-msgstr ""
+msgstr "Как создавать резервные копии и восстанавливать базы данных MariaDB"
 
 #: ../../admin/duplicate-installation.rst:37
 msgid "How to configure Apache to work with Elgg"
@@ -999,6 +1029,11 @@ msgid ""
 "how to backup and restore databases or use Google to find information on "
 "this."
 msgstr ""
+"Резервные копии базы данных можно получить различными способами, включая "
+"phpMyAdmin, официальный графический интерфейс MariaDB и командную строку. "
+"Обратитесь к вашему хостинг-провайдеру за информацией о том, как создавать "
+"резервные копии и восстанавливать базы данных, или используйте Google для "
+"поиска информации по этому вопросу."
 
 #: ../../admin/duplicate-installation.rst:54
 msgid ""
@@ -1149,6 +1184,11 @@ msgid ""
 " a file, create the new database, and then import the tables that you "
 "previously exported."
 msgstr ""
+"Теперь базу данных необходимо скопировать из ``elgg_production`` в "
+"``elgg_test``. Обратитесь к документации вашего менеджера MariaDB, чтобы "
+"узнать, как создать дубликат базы данных. Обычно вы экспортируете текущие "
+"таблицы базы данных в файл, создаёте новую базу данных, а затем импортируете"
+" ранее экспортированные таблицы."
 
 #: ../../admin/duplicate-installation.rst:169
 msgid ""
@@ -1189,6 +1229,8 @@ msgid ""
 "If you have made changes to ``.htaccess`` that modify any paths, make sure "
 "you update them in the test installation."
 msgstr ""
+"Если вы внесли изменения в ``.htaccess``, которые изменяют какие-либо пути, "
+"убедитесь, что вы обновили их в тестовой установке."
 
 #: ../../admin/duplicate-installation.rst:185
 msgid "Update Webserver Config"
@@ -1234,6 +1276,8 @@ msgid ""
 "It is a good idea to keep a test server around to experiment with installing"
 " new mods and doing development work."
 msgstr ""
+"Хорошо иметь под рукой тестовый сервер — для экспериментов с установкой "
+"новых модов и выполнения задач по разработке."
 
 #: ../../admin/duplicate-installation.rst:207
 msgid ":doc:`backup-restore`"
@@ -1828,7 +1872,7 @@ msgstr ""
 
 #: ../../admin/performance.rst:48
 msgid "Tune MariaDB"
-msgstr ""
+msgstr "Настройте MariaDB"
 
 #: ../../admin/performance.rst:50
 msgid ""
@@ -1836,6 +1880,10 @@ msgid ""
 "page load. This is perfectly normal and a well configured database server "
 "will be able to cope with thousands of requests per second."
 msgstr ""
+"Elgg активно использует внутреннюю базу данных, совершая множество обращений"
+" при каждой загрузке страницы. Это совершенно нормально, и хорошо "
+"настроенный сервер базы данных сможет справляться с тысячами запросов в "
+"секунду."
 
 #: ../../admin/performance.rst:53
 msgid "Here are some configuration tips that might help:"
@@ -1846,12 +1894,16 @@ msgid ""
 "Make sure that MariaDB is configured to use an appropriate ``my.cnf`` for "
 "the size of your website."
 msgstr ""
+"Убедитесь, что MariaDB настроен на использование соответствующего my.cnf для"
+" размера вашего сайта."
 
 #: ../../admin/performance.rst:56
 msgid ""
 "Increase the amount of memory available to PHP and MariaDB (you will have to"
 " increase the amount of memory available to the PHP process in any case)"
 msgstr ""
+"Увеличьте объем памяти, доступной для PHP и MariaDB (в любом случае вам "
+"придется увеличить объем памяти, доступной для PHP процесса)"
 
 #: ../../admin/performance.rst:60
 msgid "Enable caching"
@@ -2245,6 +2297,10 @@ msgid ""
 " result in Apache processes getting stalled waiting to talk to one very "
 "overloaded MariaDB process."
 msgstr ""
+"Например, из коробки Apache может обрабатывать довольно высокую нагрузку. "
+"Однако большинство дистрибутивов Linux поставляются с MariaDB настроенным "
+"для небольших сайтов. Это может привести к тому, что процессы Apache будут "
+"зависать в ожидании общения с одним очень перегруженным процессом MariaDB."
 
 #: ../../admin/performance.rst:249
 msgid "Check for poorly-behaved plugins"

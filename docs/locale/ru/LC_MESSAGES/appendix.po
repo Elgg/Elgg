@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Elgg master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-09 09:25+0200\n"
+"POT-Creation-Date: 2026-11-05 11:57+0100\n"
 "PO-Revision-Date: 2026-03-25 09:33+0000\n"
 "Last-Translator: River Van Rain <vanrain@list.ru>, 2026\n"
 "Language-Team: Russian (https://app.transifex.com/elgg/teams/11337/ru/)\n"
@@ -102,7 +102,7 @@ msgstr "установкой плагина в неверную директор
 
 #: ../../appendix/faqs/general.rst:18 ../../appendix/faqs/general.rst:18
 msgid "creating a directory under ``/mod`` that does not contain a plugin"
-msgstr ""
+msgstr "созданием директории под ``/mod``, которая не содержит плагин"
 
 #: ../../appendix/faqs/general.rst:19 ../../appendix/faqs/general.rst:19
 msgid "a bad ftp transfer"
@@ -113,6 +113,8 @@ msgid ""
 "unzipping a plugin into an extra directory (``myplugin.zip`` unzips to "
 "``myplugin/myplugin``)"
 msgstr ""
+"распаковкой плагина в лишнюю директорию (``myplugin.zip`` распаковывается в "
+"``myplugin/myplugin``)"
 
 #: ../../appendix/faqs/general.rst:21 ../../appendix/faqs/general.rst:21
 msgid "incompatible plugin"
@@ -142,19 +144,24 @@ msgstr ""
 
 #: ../../appendix/faqs/general.rst:32 ../../appendix/faqs/general.rst:32
 msgid "corrupted file: try transferring the code again to your server"
-msgstr ""
+msgstr "повреждённый файл: попробуйте снова передать код на ваш сервер"
 
 #: ../../appendix/faqs/general.rst:33 ../../appendix/faqs/general.rst:33
 msgid ""
 "a call to a php module that was not loaded: this can happen after you "
 "install a plugin that requires a specific module."
 msgstr ""
+"вызов модуля php, который не был загружен: это может произойти после "
+"установки плагина, требующего определённый модуль."
 
 #: ../../appendix/faqs/general.rst:34 ../../appendix/faqs/general.rst:34
 msgid ""
 "bad plugin: not all plugins have been written to the same quality so you "
 "should be careful which ones you install."
 msgstr ""
+"некачественный плагин: не все плагины написаны одинаково качественно, "
+"поэтому следует внимательно относиться к тому, какие из них вы "
+"устанавливаете."
 
 #: ../../appendix/faqs/general.rst:36 ../../appendix/faqs/general.rst:36
 msgid ""
@@ -163,6 +170,10 @@ msgid ""
 " page again. You should see a PHP error in your browser. Change the setting "
 "back once you've resolved the problem."
 msgstr ""
+"Чтобы найти, где происходит ошибка, измените файл ``.htaccess`` для "
+"отображения ошибок в браузере. Установите ``display_errors`` в 1 и снова "
+"загрузите ту же страницу. Вы должны увидеть ошибку PHP в вашем браузере. "
+"Верните настройку обратно после решения проблемы."
 
 #: ../../appendix/faqs/general.rst:42 ../../appendix/faqs/general.rst:42
 msgid ""
@@ -261,12 +272,21 @@ msgid ""
 "example, ``www.elgg.org`` vs ``elgg.org``. This causes a problem with "
 "session handling because of the way that web browsers save cookies."
 msgstr ""
+"Если вам приходится входить на сайт дважды, и сообщение об ошибке после "
+"первой попытки говорит о несоответствии токена, URL в настройках Elgg не "
+"совпадает с URL, используемым для доступа к нему. Наиболее частая причина "
+"этого — добавление или удаление \"www\" при доступе к сайту. Например, "
+"``www.elgg.org`` вместо ``elgg.org``. Это вызывает проблему с обработкой "
+"сессий из-за того, как веб-браузеры сохраняют куки."
 
 #: ../../appendix/faqs/general.rst:80 ../../appendix/faqs/general.rst:80
 msgid ""
 "To fix this, you can add rewrite rules. To redirect from ``www.elgg.org`` to"
 " ``elgg.org`` in Apache, the rules might look like:"
 msgstr ""
+"Чтобы исправить это, вы можете добавить правила перезаписи. Для "
+"перенаправления с  ``www.elgg.org `` на ``elgg.org`` в Apache правила могут "
+"выглядеть так:"
 
 #: ../../appendix/faqs/general.rst:88 ../../appendix/faqs/general.rst:88
 msgid "Redirecting from non-www to www could look like this:"
@@ -301,6 +321,10 @@ msgid ""
 "this on an upgrade, make sure you have updated your rewrite rules either in "
 "``.htaccess`` (Apache) or in the server configuration."
 msgstr ""
+"Если вы сталкиваетесь с этим на новой установке, убедитесь, что ваш сервер "
+"правильно настроен и ваши правила перезаписи верны. Если вы сталкиваетесь с "
+"этим при обновлении, убедитесь, что вы обновили правила перезаписи либо в  "
+"``.htaccess `` (Apache), либо в конфигурации сервера."
 
 #: ../../appendix/faqs/general.rst:107 ../../appendix/faqs/general.rst:107
 msgid ""
@@ -324,6 +348,9 @@ msgid ""
 "Maintenance Mode. Complete the form and hit save to disable your site for "
 "everyone except admin users."
 msgstr ""
+"Чтобы временно отключить ваш сайт, перейдите в Administration -> Configure "
+"-> Maintenance Mode. Заполните форму и нажмите Сохранить, чтобы отключить "
+"ваш сайт для всех, кроме пользователей с правами администратора."
 
 #: ../../appendix/faqs/general.rst:117 ../../appendix/faqs/general.rst:117
 msgid "Missing email"
@@ -374,16 +401,23 @@ msgid ""
 "will let you know that PHP and your MTA are correctly configured. If it "
 "fails:"
 msgstr ""
+"Обязательно замените ``your_email@your_host.com`` на ваш реальный адрес "
+"электронной почты. Не забудьте оставить кавычки вокруг него! Когда вы "
+"откроете эту страницу через веб-браузер, она попытается отправить тестовое "
+"письмо. Этот тест покажет, правильно ли настроены PHP и ваш MTA. Если он не "
+"удастся:"
 
 #: ../../appendix/faqs/general.rst:150 ../../appendix/faqs/general.rst:150
 msgid "either you get an error or you never receive the email"
-msgstr ""
+msgstr "либо вы получаете ошибку, либо письмо вообще не приходит"
 
 #: ../../appendix/faqs/general.rst:151 ../../appendix/faqs/general.rst:151
 msgid ""
 "you will need to do more investigating and possibly contact your service "
 "provider."
 msgstr ""
+"вам потребуется провести дополнительное разбирательство и, возможно, "
+"связаться со своим поставщиком услуг."
 
 #: ../../appendix/faqs/general.rst:153 ../../appendix/faqs/general.rst:153
 msgid ""
@@ -391,6 +425,9 @@ msgid ""
 "of this FAQ and you should search the internet for more resources on this. "
 "Some basic information on php parameters can be found on `PHP's site`__"
 msgstr ""
+"Полная настройка MTA и почтовой функциональности PHP выходит за рамки этого "
+"FAQ, и вам следует поискать в интернете дополнительные ресурсы по этой теме."
+" Некоторую базовую информацию о параметрах php можно найти на `сайте PHP`__"
 
 #: ../../appendix/faqs/general.rst:160 ../../appendix/faqs/general.rst:160
 msgid "Server logs"
@@ -414,6 +451,8 @@ msgid ""
 "Linux -- The error log is probably in ``/var/log/httpd`` or "
 "``/var/log/apache2``."
 msgstr ""
+"Linux — лог ошибок, вероятно, находится в ``/var/log/httpd`` или "
+"``/var/log/apache2``."
 
 #: ../../appendix/faqs/general.rst:167 ../../appendix/faqs/general.rst:167
 msgid "Windows - It is probably inside your Apache directory."
@@ -422,6 +461,7 @@ msgstr "Windows — вероятно, находится внутри вашей
 #: ../../appendix/faqs/general.rst:168 ../../appendix/faqs/general.rst:168
 msgid "Mac OS - The error log is probably in ``/var/log/apache2/error_log``"
 msgstr ""
+"Mac OS — лог ошибок, вероятно, находится в ``/var/log/apache2/error_log``"
 
 #: ../../appendix/faqs/general.rst:170 ../../appendix/faqs/general.rst:170
 msgid ""
@@ -483,12 +523,19 @@ msgid ""
 " manually by going to Administration -> Administer -> Users and check the "
 "Unvalidated tab."
 msgstr ""
+"По умолчанию все пользователи, регистрирующиеся самостоятельно, должны "
+"подтвердить свои учётные записи через электронную почту. Если у пользователя"
+" возникают проблемы с подтверждением учётной записи, вы можете подтвердить "
+"пользователей вручную, перейдя в Administration -> Administer -> Users и "
+"проверив вкладку Unvalidated."
 
 #: ../../appendix/faqs/general.rst:193 ../../appendix/faqs/general.rst:193
 msgid ""
 "You can remove this requirement by deactivating the \"User Validation by "
 "Email\" plugin."
 msgstr ""
+"Вы можете убрать это требование, деактивировав плагин \"User Validation by "
+"Email\"."
 
 #: ../../appendix/faqs/general.rst:197 ../../appendix/faqs/general.rst:197
 msgid ""
@@ -671,6 +718,12 @@ msgid ""
 "attributes. For examples of how to do this, see the `PHP documentation`_ on "
 "this."
 msgstr ""
+"Возможно, вы захотите изменить настройки PHP в вашем файле ``.htaccess``. "
+"Это особенно актуально, если ваш хостинг-провайдер не предоставляет вам "
+"доступ к файлу ``php.ini`` сервера. Переменные могут быть связаны с "
+"ограничениями размера загружаемых файлов, безопасностью, длительностью "
+"сессии или любым другим количеством атрибутов PHP. Примеры того, как это "
+"сделать, см. в `документации PHP`_"
 
 #: ../../appendix/faqs/general.rst:273 ../../appendix/faqs/general.rst:273
 msgid "Using a test site"
@@ -926,6 +979,8 @@ msgid ""
 "I know PHP and MariaDB and have a legitimate reason to edit the database. Is"
 " it okay to manually edit the database?"
 msgstr ""
+"Я знаю PHP и MariaDB и у меня есть веская причина отредактировать базу "
+"данных. Можно ли редактировать базу данных вручную?"
 
 #: ../../appendix/faqs/general.rst:378 ../../appendix/faqs/general.rst:378
 msgid ""
@@ -951,6 +1006,11 @@ msgid ""
 "problems. Best to only use one base URL. For details on how to do this see "
 "Login token mismatch error."
 msgstr ""
+"IE не любит работать с сайтами, которые используют как "
+"``http://example.org``, так и ``http://www.example.org``. Он сохраняет "
+"несколько куки, и это вызывает проблемы. Лучше использовать только один "
+"базовый URL. Подробную информацию о том, как это сделать, см. в ошибке Login"
+" token mismatch."
 
 #: ../../appendix/faqs/general.rst:391 ../../appendix/faqs/general.rst:391
 msgid "Chrome Frame"
@@ -994,6 +1054,10 @@ msgid ""
 "variables. A complete list and what they do can be found in the `php "
 "manual`_."
 msgstr ""
+"Длительность сессии контролируется вашей конфигурацией PHP. Сначала вам "
+"нужно найти ваш файл ``php.ini``. В этом файле будут несколько переменных "
+"сессии. Полный список и то, что они делают, можно найти в `руководстве "
+"php`_."
 
 #: ../../appendix/faqs/general.rst:416 ../../appendix/faqs/general.rst:416
 msgid "File is missing an owner"
@@ -1067,6 +1131,8 @@ msgid ""
 "Make sure the data directory's path is correct in the ``settings.php`` file."
 " It should have a trailing slash."
 msgstr ""
+"Убедитесь, что путь к директории данных корректен в файле ``settings.php``. "
+"Он должен иметь завершающий слэш."
 
 #: ../../appendix/faqs/general.rst:445 ../../appendix/faqs/general.rst:445
 msgid "Wrong permissions on the data directory"
@@ -1148,6 +1214,9 @@ msgid ""
 " addresses logged in the System Log plugin can be wrong. It could show only "
 "the IP addresses for the proxy server."
 msgstr ""
+"Если ваша установка Elgg находится за прокси-сервером или балансировщиком "
+"нагрузки, IP-адреса, фиксируемые в журнале System Log плагина, могут быть "
+"неверными. В них могут отображаться только IP-адреса самого прокси-сервера."
 
 #: ../../appendix/faqs/general.rst:480 ../../appendix/faqs/general.rst:480
 msgid ""
@@ -2322,6 +2391,9 @@ msgid ""
 "E.g. 2.3 is the last minor release within 2.x. It will receive bug fixes "
 "until 1 year after 3.0 is released and security fixes until 4.0 is released."
 msgstr ""
+"Например, 2.3 — это последний минорный выпуск в рамках 2.x. Он будет "
+"получать исправления ошибок в течение 1 года после выпуска 3.0 и исправления"
+" безопасности до выпуска 4.0."
 
 #: ../../appendix/support.rst:22
 msgid ":doc:`releases`"
@@ -2529,7 +2601,7 @@ msgstr "Октябрь 2023"
 
 #: ../../appendix/support.rst:81
 msgid "5.1"
-msgstr ""
+msgstr "5.1"
 
 #: ../../appendix/support.rst:81
 msgid "June 2025"
@@ -2537,7 +2609,7 @@ msgstr "Июнь 2025"
 
 #: ../../appendix/support.rst:81 ../../appendix/support.rst:91
 msgid "May 2026"
-msgstr ""
+msgstr "Май 2026"
 
 #: ../../appendix/support.rst:83
 msgid "6.0"
@@ -2565,15 +2637,15 @@ msgstr "Сентябрь 2025"
 
 #: ../../appendix/support.rst:89
 msgid "6.3 LTS"
-msgstr ""
+msgstr "6.3 LTS"
 
 #: ../../appendix/support.rst:89
 msgid "May 2027"
-msgstr ""
+msgstr "Май 2027"
 
 #: ../../appendix/support.rst:89
 msgid "**Until 8.0**"
-msgstr ""
+msgstr "**До версии 8.0**"
 
 #: ../../appendix/support.rst:91
 msgid "7.0"
@@ -2581,15 +2653,15 @@ msgstr "7.0"
 
 #: ../../appendix/support.rst:91 ../../appendix/support.rst:93
 msgid "September 2026"
-msgstr ""
+msgstr "Сентябрь 2026"
 
 #: ../../appendix/support.rst:93
 msgid "7.1"
-msgstr ""
+msgstr "7.1"
 
 #: ../../appendix/support.rst:95
 msgid "8.0"
-msgstr ""
+msgstr "8.0"
 
 #: ../../appendix/support.rst:95
 msgid "TBD"
@@ -18543,6 +18615,9 @@ msgid ""
 "Because of the switch to the Symfony Mailer you might have to update your "
 "PHP hardening to allow the function ``proc_open`` as it's used by Symfony."
 msgstr ""
+"В связи с переходом на Symfony Mailer вам, возможно, потребуется обновить "
+"настройки безопасности PHP, разрешив использование функции ``proc_open``, "
+"поскольку она задействована в Symfony."
 
 #: ../../appendix/upgrade-notes/6.x-to-7.0.rst:39
 msgid "Font Awesome"
@@ -18742,6 +18817,8 @@ msgid ""
 "The ``ElggObject`` class is now abstract and it is required to have your own"
 " extensions of this class for each custom object."
 msgstr ""
+"Класс ``ElggObject`` теперь абстрактный, и требуется иметь собственные "
+"расширения этого класса для каждого пользовательского объекта."
 
 #: ../../appendix/upgrade-notes/6.x-to-7.0.rst:122
 msgid "Response event"
@@ -19042,6 +19119,9 @@ msgid ""
 "``collection:user:user:group_requests`` for consistency with it's purpose "
 "and other routes within the Groups plugin."
 msgstr ""
+"Определение маршрута ``requests:group:group`` было переименовано в "
+"``collection:user:user:group_requests`` для соответствия его назначению, а "
+"также другим маршрутам в составе плагина Groups."
 
 #: ../../appendix/upgrade-notes/6.x-to-7.0.rst:224
 msgid ""
@@ -19166,7 +19246,7 @@ msgstr "Изменённые типы возвращаемых значений 
 
 #: ../../appendix/upgrade-notes/6.x-to-7.0.rst:276
 msgid "``\\Elgg\\Traits\\Di\\ServiceFacade::name()`` now returns a ``string``"
-msgstr ""
+msgstr "``\\Elgg\\Traits\\Di\\ServiceFacade::name()`` теперь возвращает ``string``"
 
 #: ../../appendix/upgrade-notes/6.x-to-7.0.rst:281
 msgid ""
@@ -19186,7 +19266,7 @@ msgstr "``\\Elgg\\Email\\PlainTextPart.php`` был удалён"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:2
 msgid "From 7.0 to 7.1"
-msgstr ""
+msgstr "С 7.0 до 7.1"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:11
 msgid ""
@@ -19195,88 +19275,95 @@ msgid ""
 "improved performance over MySQL and is fully compatible with the MySQL data "
 "and table definitions."
 msgstr ""
+"Мы изменили нашу рекомендацию по умолчанию: теперь вместо MySQL мы советуем "
+"использовать MariaDB. MariaDB — это база данных с открытым исходным кодом, "
+"развитие которой в большей степени опирается на сообщество; кроме того, она "
+"превосходит MySQL по производительности и полностью совместима с данными и "
+"определениями таблиц MySQL."
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:17
 msgid "The minimal MySQL version is now 8.4"
-msgstr ""
+msgstr "Минимальная версия MySQL теперь 8.4"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:20
 msgid "Generic entity controller"
-msgstr ""
+msgstr "Универсальный контроллер сущностей"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:22
 msgid ""
 "Because of the introduction of the generic entity controller the following "
 "resources have been deprecated:"
 msgstr ""
+"В связи с внедрением универсального контроллера сущностей следующие ресурсы "
+"были объявлены устаревшими:"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:24
 msgid "``resources/blog/add``"
-msgstr ""
+msgstr "``resources/blog/add``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:25
 msgid "``resources/blog/edit``"
-msgstr ""
+msgstr "``resources/blog/edit``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:26
 msgid "``resources/blog/view``"
-msgstr ""
+msgstr "``resources/blog/view``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:27
 msgid "``resources/bookmarks/add``"
-msgstr ""
+msgstr "``resources/bookmarks/add``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:28
 msgid "``resources/bookmarks/edit``"
-msgstr ""
+msgstr "``resources/bookmarks/edit``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:29
 msgid "``resources/bookmarks/view``"
-msgstr ""
+msgstr "``resources/bookmarks/view``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:30
 msgid "``resources/discussion/add``"
-msgstr ""
+msgstr "``resources/discussion/add``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:31
 msgid "``resources/discussion/edit``"
-msgstr ""
+msgstr "``resources/discussion/edit``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:32
 msgid "``resources/discussion/view``"
-msgstr ""
+msgstr "``resources/discussion/view``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:33
 msgid "``resources/file/edit``"
-msgstr ""
+msgstr "``resources/file/edit``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:34
 msgid "``resources/file/upload``"
-msgstr ""
+msgstr "``resources/file/upload``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:35
 msgid "``resources/file/view``"
-msgstr ""
+msgstr "``resources/file/view``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:36
 msgid "``resources/pages/add``"
-msgstr ""
+msgstr "``resources/pages/add``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:37
 msgid "``resources/pages/edit``"
-msgstr ""
+msgstr "``resources/pages/edit``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:38
 msgid "``resources/pages/view``"
-msgstr ""
+msgstr "``resources/pages/view``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:39
 msgid "``resources/thewire/view``"
-msgstr ""
+msgstr "``resources/thewire/view``"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:42
 msgid "Generic filter menu items"
-msgstr ""
+msgstr "Общие пункты меню фильтров"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:44
 msgid ""
@@ -19288,6 +19375,13 @@ msgid ""
 "``\\Elgg\\Menus\\Filter::registerAllFilterTab`` and "
 "``\\Elgg\\Menus\\Filter::registerMineFilterTab``."
 msgstr ""
+"Стандартные пункты меню, зарегистрированные в фильтре по умолчанию, такие "
+"как 'All', 'Mine', 'Friends', больше не отображаются на страницах, "
+"владельцем которых является не текущий авторизованный пользователь. "
+"Обработчик событий для пунктов меню 'All' и 'Mine' был разделен на 2 "
+"отдельных обработчика. Функция ``\\Elgg\\Menus\\Filter::registerFilterTabs``"
+" была заменена на ``\\Elgg\\Menus\\Filter::registerAllFilterTab`` и "
+"``\\Elgg\\Menus\\Filter::registerMineFilterTab``."
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:49
 msgid ""
@@ -19295,13 +19389,18 @@ msgid ""
 "'friend_link') have been deprecated. We encourage developers to leverage the"
 " generic route names for these kinds of pages."
 msgstr ""
+"Передача пользовательских переменных `elgg_view_page()` ('all_link', "
+"'mine_link' и 'friend_link') объявлена устаревшей. Мы рекомендуем "
+"разработчикам использовать общие названия маршрутов для страниц такого типа."
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:55
 msgid ""
 "``\\APIException`` use other ``\\Elgg\\Exception\\`` classes which better "
 "suit the need"
 msgstr ""
+"``\\APIException`` используйте другие классы ``\\Elgg\\Exception\\``, "
+"которые лучше соответствуют потребности"
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:60
 msgid "``forms/pages/edit`` use ``forms/page/edit``"
-msgstr ""
+msgstr "``forms/pages/edit`` используйте ``forms/page/edit``"

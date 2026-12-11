@@ -24,6 +24,7 @@ return array(
 	'entity:edit:object:blog:success' => 'Блог сохранен',
 
 	'blog:revisions' => 'Редакции',
+	'blog:revisions:current' => 'Текущая версия',
 	'blog:archives' => 'Архив',
 
 	'groups:tool:blog' => 'Включить блог группы',

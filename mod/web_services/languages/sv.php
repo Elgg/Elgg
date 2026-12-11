@@ -56,4 +56,6 @@ return array(
 	'webservices:action:api_key:regenerate:success' => "API-nyckeln har återskapats",
 	
 	// plugin settings
+	
+	// upgrades
 );
