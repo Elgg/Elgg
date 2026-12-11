@@ -376,9 +376,6 @@ return array(
 	'admin:widget:admin_welcome:help' => "Elggの管理エリアについての短い紹介",
 	'admin:widget:admin_welcome:intro' => 'Elggにようこそ！現在あなたが見ている画面は管理用のダッシュボードです。このページはサイトで何がおこっているかを追跡するのに便利なようにできています。',
 
-	// argh, this is ugly
-	'admin:widget:admin_welcome:outro' => '<br />フッタリンクに’使える’リソースがありますので、チェックしてみてください。Elggをご使用いただき、誠にありがとうございました。',
-
 	'admin:widget:control_panel' => 'コントロールパネル',
 	'admin:widget:control_panel:help' => "簡単に各種設定を行うことができます。",
 

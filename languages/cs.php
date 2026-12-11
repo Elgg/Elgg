@@ -396,9 +396,6 @@ return array(
 	'admin:widget:admin_welcome:help' => "Krátké uvedení do administrace projektu Elgg",
 	'admin:widget:admin_welcome:intro' => 'Vítejte v projektu Elgg! Právě se díváte na správcovskou nástěnku. Hodí se na sledování dějů na stránkách.',
 
-	// argh, this is ugly
-	'admin:widget:admin_welcome:outro' => '<br />Nezapomeňte zkontrolovat zdroje dostupné přes odkazy v patičce. Děkujeme že používáte Elgg!',
-
 	'admin:widget:control_panel' => 'Řídící panel',
 	'admin:widget:control_panel:help' => "Poskytuje snadný přístup k často používaným ovládacím prvkům",
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Elgg master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 11:57+0100\n"
+"POT-Creation-Date: 2026-12-11 09:46+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -51,6 +51,7 @@ msgstr ""
 #: ../../appendix/upgrade-notes/6.2-to-6.3.rst:6
 #: ../../appendix/upgrade-notes/6.x-to-7.0.rst:6
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:6
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:6
 msgid "Contents"
 msgstr ""
 
@@ -3431,6 +3432,7 @@ msgstr ""
 #: ../../appendix/upgrade-notes/6.0-to-6.1.rst:18
 #: ../../appendix/upgrade-notes/6.1-to-6.2.rst:9
 #: ../../appendix/upgrade-notes/6.2-to-6.3.rst:9
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:45
 msgid "Deprecated APIs"
 msgstr ""
 
@@ -10383,6 +10385,7 @@ msgstr ""
 #: ../../appendix/upgrade-notes/4.x-to-5.0.rst:160
 #: ../../appendix/upgrade-notes/5.x-to-6.0.rst:128
 #: ../../appendix/upgrade-notes/6.x-to-7.0.rst:262
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:42
 msgid "Changes in functions"
 msgstr ""
 
@@ -11916,6 +11919,7 @@ msgid "using ``\\ElggObject`` directly has been deprecated. Use your own extensi
 msgstr ""
 
 #: ../../appendix/upgrade-notes/6.2-to-6.3.rst:20
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:60
 msgid "Deprecated class functions"
 msgstr ""
 
@@ -12316,6 +12320,7 @@ msgid "The profile field `Twitter` has been removed."
 msgstr ""
 
 #: ../../appendix/upgrade-notes/6.x-to-7.0.rst:254
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:22
 msgid "Webservices"
 msgstr ""
 
@@ -12473,4 +12478,128 @@ msgstr ""
 
 #: ../../appendix/upgrade-notes/7.0-to-7.1.rst:60
 msgid "``forms/pages/edit`` use ``forms/page/edit``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:2
+msgid "From 7.1 to 7.2"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:9
+msgid "Admin notices"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:11
+msgid "The admin notices feature has been deprecated and will be removed in the next major version. Notices have been replaced with alternative ways of communicating information to admins. Plugin developers that rely on admin notice features to communicate with administrators should also change to alternative ways of communicating."
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:16
+msgid "User prev_last_action metadata"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:18
+msgid "Using the metadata ``prev_last_action`` currently set on ``\\ElggUser`` is deprecated. This data will not be updated anymore in Elgg 8.0. You can use the ``last_action`` attribute for most use cases."
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:25
+msgid "Application token"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:27
+msgid "The API (application) token can now be provided in the ``X-Elgg-apikey`` header. However is any of other the :doc:`/guides/web-services/hmac` headers are provided, those need to be valid."
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:31
+msgid "User token"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:33
+msgid "The user token needed when an API call requires user authentication can now be provided in the ``Authorization`` header as a Bearer token."
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:38
+msgid "For this to work properly on an Apache webserver a small change need to be made in the ``.htaccess``. Check out the ``install/config/htaccess.dist`` file for the ``CGIPassAuth`` setting."
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:47
+msgid "``elgg_add_admin_notice()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:48
+msgid "``elgg_admin_notice_exists()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:49
+msgid "``elgg_delete_admin_notice()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:50
+msgid "``elgg_get_admin_notices()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:51
+msgid "``elgg_get_admins()`` use ``elgg_get_entities()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:52
+msgid "``elgg_get_view_extensions()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:53
+msgid "``elgg_list_entities_from_relationship_count()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:54
+msgid "``elgg_request_new_password()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:55
+msgid "``elgg_save_new_password()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:56
+msgid "``elgg_trigger_after_event()`` use ``elgg()->events->triggerSequence()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:57
+msgid "``elgg_trigger_before_event()`` use ``elgg()->events->triggerSequence()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:62
+msgid "``\\ElggEntity::getDatabase()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:63
+msgid "``\\ElggRelationship::getOriginalAttributes()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:64
+msgid "``\\ErrorResult::getInstance()`` use ``new \\ErrorResult()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:65
+msgid "``\\SuccessResult::getInstance()`` use ``new \\SuccessResult()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:66
+msgid "``\\Elgg\\SystemMessagesService::count()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:67
+msgid "``\\Elgg\\SystemMessagesService::saveRegisters()``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:70
+msgid "Deprecated constants"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:72
+msgid "``\\ElggRelationship::PRIMARY_ATTR_NAMES``"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:75
+msgid "Deprecated events"
+msgstr ""
+
+#: ../../appendix/upgrade-notes/7.1-to-7.2.rst:77
+msgid "``'api_key', 'use'``"
 msgstr ""

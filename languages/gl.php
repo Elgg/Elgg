@@ -378,9 +378,6 @@ return array(
 	'admin:widget:admin_welcome:help' => "Unha breve introdución á zona de administración de Elgg",
 	'admin:widget:admin_welcome:intro' => 'Reciba a nosa benvida a Elgg. O que ten diante agora mesmo é o taboleiro de administración. Resulta útil para facer un seguimento do que está a acontecer no sitio.',
 
-	// argh, this is ugly
-	'admin:widget:admin_welcome:outro' => '<br />Asegúrese de botarlle unha ollada aos recursos dispoñíbeis na parte inferior da páxina, e grazas por usar Elgg!',
-
 	'admin:widget:control_panel' => 'Panel de contro',
 	'admin:widget:control_panel:help' => "Facilita o acceso a controis habituais.",
 

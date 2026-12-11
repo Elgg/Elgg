@@ -392,9 +392,6 @@ return array(
 	'admin:widget:admin_welcome:help' => "توضیح مختصری برای محیط مدیریت Elgg",
 	'admin:widget:admin_welcome:intro' => 'به Elgg خوش آمدید. هم اکنون شما به داشبورد مدیریت نگاه میکنید. این داشبورد برای بررسی رخدادهای سایت کاربرد دارد.',
 
-	// argh, this is ugly
-	'admin:widget:admin_welcome:outro' => '<br/>حتما از منابعی که در پایین صفحه لینک شده اند استفاده کنید و از Elgg متشکر باشید!',
-
 	'admin:widget:control_panel' => 'پنل مدیریت',
 	'admin:widget:control_panel:help' => "اجازه دسترسی راحت به تنظیمات کلی را می دهد",
 

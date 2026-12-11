@@ -661,17 +661,6 @@ Comme Elgg a un grand nombre d\'accès aux fichiers cela va avoir un effet néga
 	'admin:widget:admin_welcome:intro' => 'Bienvenue sur Elgg ! Vous êtes actuellement sur le tableau de bord de l\'administration. Il permet de suivre ce qui se passe sur le site.',
 
 	'admin:widget:admin_welcome:registration' => "L'inscription de nouveaux utilisateurs est actuellement désactivée ! Vous pouvez l'activer sur la page %s.",
-	'admin:widget:admin_welcome:admin_overview' => "La navigation pour la zone d'administration se fait à l'aide du menu de droite. Elle est organisée en trois parties :
-	<dl>
-		<dt>Administrer</dt><dd>Des tâches de base telles que suivre le contenu signalé et activer des plugins.</dd>
-		<dt>Configurer</dt><dd>Des tâches occasionnelles comme définir le nom du site ou configurer les paramètres d'un plugin.</dd>
-		<dt>Utilitaires</dt><dd>Divers outils pour gérer la maintenance du site.</dd>
-		<dt>Information</dt><dd>Des informations à propos de votre site, telles que des statistiques.</dd>
-		<dt>Développer</dt><dd>Pour les développeurs qui créent des plugins ou conçoivent des thèmes. (Nécessite un plugin de développement).</dd>
-	</dl>",
-
-	// argh, this is ugly
-	'admin:widget:admin_welcome:outro' => '<br />Pensez à consulter les ressources disponibles via les liens de bas de page, et merci d\'utiliser Elgg !',
 
 	'admin:widget:control_panel' => 'Panneau de contrôle',
 	'admin:widget:control_panel:help' => "Fournit un accès aisé aux contrôles habituels",

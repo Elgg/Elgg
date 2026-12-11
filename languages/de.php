@@ -556,9 +556,6 @@ Bei der Konfiguration der Simplecache-Option in settings.php kann eine Datenbank
 
 	'admin:widget:admin_welcome:registration' => "Die Erstellung neuer Benutzeraccounts ist derzeit deaktiviert! Du kannst die Neuregistrierung auf der Seite %s aktivieren.",
 
-	// argh, this is ugly
-	'admin:widget:admin_welcome:outro' => '<br />Wirf auch einen Blick auf die zusätzlichen Resourcen, die Du über die Links in der Fußzeile des Admin-Bereichs aufrufen kannst. Und vielen Dank, dass Du Elgg verwendest!',
-
 	'admin:widget:control_panel' => 'Seiten-Administration',
 	'admin:widget:control_panel:help' => "Schnellzugriff auf einige allgemeine administrative Funktionen.",
 

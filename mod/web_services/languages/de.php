@@ -76,4 +76,6 @@ Beachte bitte, dass mindestens eine API-Authentifizierungsmethode aktiviert sein
 	'web_services:settings:authentication:allow_key:help' => "Der öffentliche Schlüssel kann als Parameter bei der Anfrage übergeben werden.",
 	'web_services:settings:authentication:allow_hmac' => "HMAC-Header API-Authentifizierung erlauben",
 	'web_services:settings:authentication:allow_hmac:help' => "Bei der HMAC-Authentifizierung ist es notwendig, dass ein spezieller Header mit der Anfrage übergeben wird, damit die Authenzität der Anfrage sichergestellt werden kann.",
+	
+	// upgrades
 );
