@@ -1,3 +1,45 @@
+<a name="7.2.0"></a>
+## 7.2.0 (2026-12-14)
+
+#### Contributors
+
+* Jeroen Dalsem (23)
+* Jerôme Bakker (12)
+* rohit singh (1)
+
+#### Features
+
+* **webservices:**
+  * support API key in a header [3b05e4986](https://github.com/Elgg/Elgg/commit/3b05e4986b13c3bfb45e52c1d489b692df33fd0a)
+  * add support for Bearer user token [8a1681125](https://github.com/Elgg/Elgg/commit/8a1681125ffc8011ddd343b2933c1577e05f16df) closes [#15002](https://github.com/Elgg/Elgg/issues/15002)
+  * track generation time of api keys [20a77cf34](https://github.com/Elgg/Elgg/commit/20a77cf3495298ef5ac10234334d9fb7b4d19db6) closes [#15163](https://github.com/Elgg/Elgg/issues/15163)
+* **i18n:** added elgg_echo_first to return first matching translation [540e34b3a](https://github.com/Elgg/Elgg/commit/540e34b3a966dfbac585399f768143fb8341ab70)
+* **views:** added helper function to output first existing view [1cfb95b46](https://github.com/Elgg/Elgg/commit/1cfb95b46dd049e55148cf446c363cc6f68156e5)
+
+
+#### Performance
+
+* **session:** only store session data if there is a change [45cccc878](https://github.com/Elgg/Elgg/commit/45cccc878d34c697bb1b09e7ff6b9295e69b0917)
+
+
+#### Bug fixes
+
+* **docs:** spelling in notifications guide [9506a3e00](https://github.com/Elgg/Elgg/commit/9506a3e009f76551832ff86f533e833281a60d20)
+
+
+#### Deprecations
+
+* **users:** the prev_last_action metadata is deprecated for users [4b5313b00](https://github.com/Elgg/Elgg/commit/4b5313b000f447e9650188053271cdb6af23f16f)
+* **engine:**
+  * no need for ElggRelationship->getOriginalAttributes [27fd7c179](https://github.com/Elgg/Elgg/commit/27fd7c179e1c13e4ea7efdaa5dc50ff8fb930748)
+  * there is no need for ElggEntity->getDatabase [f8dea9a1b](https://github.com/Elgg/Elgg/commit/f8dea9a1b68af2791df9ecf90f450afe9c135af7)
+  * function elgg_get_view_extensions is deprecated [6c1c7c2d6](https://github.com/Elgg/Elgg/commit/6c1c7c2d6c15bfd88526c69fc766b98ba8fcda42)
+  * obsolete elgg_list_entities_from_relationship_count [3659ebeb2](https://github.com/Elgg/Elgg/commit/3659ebeb219286810245b56bb9209e216dc272f6)
+  * the function elgg_get_admins is deprecated [9cedabf9c](https://github.com/Elgg/Elgg/commit/9cedabf9c78dc99ba4bdc6f75faaacb60b9d90ee)
+* **events:** trigger before/after event has been deprecated [7d4db4b9d](https://github.com/Elgg/Elgg/commit/7d4db4b9dfbdd79001c9df9ba84fcddf505c9408)
+* **admin:** using admin notices has been deprecated [8b2a6aaa1](https://github.com/Elgg/Elgg/commit/8b2a6aaa10c8bb731dea09cc20ff967b91f1033a)
+
+
 <a name="7.1.5"></a>
 ### 7.1.5 (2026-12-14)
 
