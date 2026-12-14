@@ -100,6 +100,8 @@ return array(
 	/**
 	 * Access
 	 */
+	'groups:access:invite_only' => 'Только по приглашениям — пользователи должны быть приглашены',
+	'groups:access:private' => 'Закрыто — чтобы стать участником, нужно подать запрос',
 	'groups:access:public' => 'Открыто - Любой пользователь может вступить',
 	'groups:access:group' => 'Только участники группы',
 	'groups:closedgroup' => "Это закрытая группа.",
@@ -128,6 +130,7 @@ return array(
 	'groups:joinrequestnotmade' => 'Не удалось отправить запрос на вступление в группу',
 	'groups:joinrequestmade' => 'Запрос на вступление в группу отправлен',
 	'groups:joinrequest:exists' => 'Вы уже запросили членство в этой группе',
+	'groups:join:invite_only' => 'Вступление в эту группу только по приглашению',
 	'groups:button:joined' => 'Вступил',
 	'groups:button:owned' => 'Основал',
 	'groups:joined' => 'Вы вступили в группу!',

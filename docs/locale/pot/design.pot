@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Elgg master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 11:57+0100\n"
+"POT-Creation-Date: 2026-12-11 09:46+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -196,7 +196,7 @@ msgid "An arbitrary subtype (more below)"
 msgstr ""
 
 #: ../../design/database.rst:70
-#: ../../design/database.rst:322
+#: ../../design/database.rst:321
 msgid "An owner"
 msgstr ""
 
@@ -249,7 +249,7 @@ msgid "PHP class"
 msgstr ""
 
 #: ../../design/database.rst:87
-#: ../../design/database.rst:551
+#: ../../design/database.rst:550
 msgid "Represents"
 msgstr ""
 
@@ -446,756 +446,752 @@ msgid "``language`` Their default language code."
 msgstr ""
 
 #: ../../design/database.rst:194
-msgid "``prev_last_action`` The previous value of ``last_action``"
-msgstr ""
-
-#: ../../design/database.rst:195
 msgid "``last_login`` The UNIX timestamp of their last log in"
 msgstr ""
 
-#: ../../design/database.rst:196
+#: ../../design/database.rst:195
 msgid "``prev_last_login`` the previous value of ``last_login``"
 msgstr ""
 
-#: ../../design/database.rst:199
+#: ../../design/database.rst:198
 msgid "ElggSite"
 msgstr ""
 
-#: ../../design/database.rst:201
+#: ../../design/database.rst:200
 msgid "The ``ElggSite`` entity type represents your Elgg installation (via your site URL)."
 msgstr ""
 
-#: ../../design/database.rst:203
+#: ../../design/database.rst:202
 msgid "Beyond the standard ``ElggEntity`` properties, ``ElggSite`` also supports:"
 msgstr ""
 
-#: ../../design/database.rst:205
+#: ../../design/database.rst:204
 msgid "``name`` The site name"
 msgstr ""
 
-#: ../../design/database.rst:206
+#: ../../design/database.rst:205
 msgid "``description`` A description of the site"
 msgstr ""
 
-#: ../../design/database.rst:207
+#: ../../design/database.rst:206
 msgid "``url`` The address of the site"
 msgstr ""
 
-#: ../../design/database.rst:210
+#: ../../design/database.rst:209
 msgid "ElggGroup"
 msgstr ""
 
-#: ../../design/database.rst:212
+#: ../../design/database.rst:211
 msgid "The ``ElggGroup`` entity type represents an association of Elgg users. Users can join, leave, and post content to groups."
 msgstr ""
 
-#: ../../design/database.rst:215
+#: ../../design/database.rst:214
 msgid "Beyond the standard ``ElggEntity`` properties, ``ElggGroup`` also supports:"
 msgstr ""
 
-#: ../../design/database.rst:217
+#: ../../design/database.rst:216
 msgid "``name`` The group's name (HTML escaped text)"
 msgstr ""
 
-#: ../../design/database.rst:218
+#: ../../design/database.rst:217
 msgid "``description`` A description of the group (HTML)"
 msgstr ""
 
-#: ../../design/database.rst:220
+#: ../../design/database.rst:219
 msgid "``ElggGroup`` has addition methods to manage content and membership."
 msgstr ""
 
-#: ../../design/database.rst:223
+#: ../../design/database.rst:222
 msgid "The Groups plugin"
 msgstr ""
 
-#: ../../design/database.rst:225
+#: ../../design/database.rst:224
 msgid "Not to be confused with the entity type ``ElggGroup``, Elgg comes with a plugin called \"Groups\" that provides a default UI/UX for site users to interact with groups. Each group is given a profile page linking users to content within the group."
 msgstr ""
 
-#: ../../design/database.rst:230
+#: ../../design/database.rst:229
 msgid "You can alter the user experience via the traditional means of extending plugins or completely replace the Groups plugin with your own."
 msgstr ""
 
-#: ../../design/database.rst:233
+#: ../../design/database.rst:232
 msgid "Several of the Elgg core plugins offer support for group content like blogs, bookmarks, discussions, files and pages."
 msgstr ""
 
-#: ../../design/database.rst:236
+#: ../../design/database.rst:235
 msgid "Writing a group-aware plugin"
 msgstr ""
 
-#: ../../design/database.rst:238
+#: ../../design/database.rst:237
 msgid "Plugin owners need not worry too much about writing group-aware functionality, but there are a few key points:"
 msgstr ""
 
-#: ../../design/database.rst:242
+#: ../../design/database.rst:241
 msgid "Adding content"
 msgstr ""
 
-#: ../../design/database.rst:244
+#: ../../design/database.rst:243
 msgid "By passing along the group as ``container_guid`` via a hidden input field, you can use a single form and action to add both user and group content."
 msgstr ""
 
-#: ../../design/database.rst:247
+#: ../../design/database.rst:246
 msgid "Use ``ElggEntity->canWriteToContainer(0, $type, $subtype)`` to determine whether or not the current user has the right to add content to a group."
 msgstr ""
 
-#: ../../design/database.rst:250
+#: ../../design/database.rst:249
 msgid "Be aware that you will then need to pass the container GUID or username to the page responsible for posting and the accompanying value, so that this can then be stored in your form as a hidden input field, for easy passing to your actions. Within a \"create\" action, you'll need to take in this input field and save it as a property of your new element (defaulting to the current user's container):"
 msgstr ""
 
-#: ../../design/database.rst:281
+#: ../../design/database.rst:280
 msgid "Ownership"
 msgstr ""
 
-#: ../../design/database.rst:283
+#: ../../design/database.rst:282
 msgid "Entities have a ``owner_guid`` GUID property, which defines its owner. Typically this refers to the GUID of a user, although sites and users themselves often have no owner (a value of 0)."
 msgstr ""
 
-#: ../../design/database.rst:287
+#: ../../design/database.rst:286
 msgid "The ownership of an entity dictates, in part, whether or not you can access or edit that entity."
 msgstr ""
 
-#: ../../design/database.rst:291
+#: ../../design/database.rst:290
 msgid "Containers"
 msgstr ""
 
-#: ../../design/database.rst:293
+#: ../../design/database.rst:292
 msgid "In order to easily search content by group or by user, content is generally set to be \"contained\" by either the user who posted it, or the group to which the user posted. This means the new object's ``container_guid`` property will be set to the GUID of the current ``ElggUser`` or the target ``ElggGroup``."
 msgstr ""
 
-#: ../../design/database.rst:298
+#: ../../design/database.rst:297
 msgid "E.g., three blog posts may be owned by different authors, but all be contained by the group they were posted to."
 msgstr ""
 
-#: ../../design/database.rst:303
+#: ../../design/database.rst:302
 msgid "This is not always true. Comment entities are contained by the object commented upon, and in some 3rd party plugins the container may be used to model a parent-child relationship between entities (e.g. a \"folder\" object containing a file object)."
 msgstr ""
 
-#: ../../design/database.rst:309
+#: ../../design/database.rst:308
 msgid "Annotations"
 msgstr ""
 
-#: ../../design/database.rst:311
+#: ../../design/database.rst:310
 msgid "Annotations are pieces of data attached to an entity that allow users to leave ratings, or other relevant feedback. A poll plugin might register votes as annotations."
 msgstr ""
 
-#: ../../design/database.rst:315
+#: ../../design/database.rst:314
 msgid "Annotations are stored as instances of the ``ElggAnnotation`` class."
 msgstr ""
 
-#: ../../design/database.rst:317
+#: ../../design/database.rst:316
 msgid "Each annotation has:"
 msgstr ""
 
-#: ../../design/database.rst:319
+#: ../../design/database.rst:318
 msgid "An internal annotation type (like *comment*)"
 msgstr ""
 
-#: ../../design/database.rst:320
+#: ../../design/database.rst:319
 msgid "A value (which can be a string, a boolean or an integer)"
 msgstr ""
 
-#: ../../design/database.rst:321
+#: ../../design/database.rst:320
 msgid "An access permission distinct from the entity it's attached to"
 msgstr ""
 
-#: ../../design/database.rst:325
+#: ../../design/database.rst:324
 msgid "Adding an annotation"
 msgstr ""
 
-#: ../../design/database.rst:327
+#: ../../design/database.rst:326
 msgid "The easiest way to annotate is to use the ``annotate`` method on an entity, which is defined as:"
 msgstr ""
 
-#: ../../design/database.rst:340
+#: ../../design/database.rst:339
 msgid "For example, to leave a rating on an entity, you might call:"
 msgstr ""
 
-#: ../../design/database.rst:347
+#: ../../design/database.rst:346
 msgid "Reading annotations"
 msgstr ""
 
-#: ../../design/database.rst:349
+#: ../../design/database.rst:348
 msgid "To retrieve annotations on an object, you can call the following method:"
 msgstr ""
 
-#: ../../design/database.rst:360
+#: ../../design/database.rst:359
 msgid "If your annotation type largely deals with integer values, a couple of useful mathematical functions are provided:"
 msgstr ""
 
-#: ../../design/database.rst:371
+#: ../../design/database.rst:370
 msgid "Useful helper functions"
 msgstr ""
 
-#: ../../design/database.rst:374
+#: ../../design/database.rst:373
 msgid "Comments"
 msgstr ""
 
-#: ../../design/database.rst:376
+#: ../../design/database.rst:375
 msgid "If you want to provide comment functionality on your plugin objects, the following function will provide the full listing, form and actions:"
 msgstr ""
 
-#: ../../design/database.rst:385
+#: ../../design/database.rst:384
 msgid "Metadata"
 msgstr ""
 
-#: ../../design/database.rst:387
+#: ../../design/database.rst:386
 msgid "Metadata in Elgg allows you to store extra data on an ``ElggEntity`` beyond the built-in fields that entity supports. For example, ``ElggObjects`` only support the basic entity fields plus title and description, but you might want to include tags or an ISBN number. Similarly, you might want users to be able to save a date of birth."
 msgstr ""
 
-#: ../../design/database.rst:393
+#: ../../design/database.rst:392
 msgid "Under the hood, metadata is stored as an instance of the ``ElggMetadata`` class, but you don't need to worry about that in practice (although if you're interested, see the ``ElggMetadata`` class reference). What you need to know is:"
 msgstr ""
 
-#: ../../design/database.rst:398
+#: ../../design/database.rst:397
 msgid "You can potentially have multiple items of each type of metadata attached to a single entity"
 msgstr ""
 
-#: ../../design/database.rst:400
+#: ../../design/database.rst:399
 msgid "Like annotations, values are stored as strings, booleans or integers"
 msgstr ""
 
-#: ../../design/database.rst:401
+#: ../../design/database.rst:400
 msgid "The metadata name is case sensitive"
 msgstr ""
 
-#: ../../design/database.rst:404
+#: ../../design/database.rst:403
 msgid "The simple case"
 msgstr ""
 
-#: ../../design/database.rst:407
+#: ../../design/database.rst:406
 msgid "Adding metadata"
 msgstr ""
 
-#: ../../design/database.rst:409
+#: ../../design/database.rst:408
 msgid "To add a piece of metadata to an entity, just call:"
 msgstr ""
 
-#: ../../design/database.rst:415
+#: ../../design/database.rst:414
 msgid "For example, to add a date of birth to a user:"
 msgstr ""
 
-#: ../../design/database.rst:421
+#: ../../design/database.rst:420
 msgid "Or to add a couple of tags to an object:"
 msgstr ""
 
-#: ../../design/database.rst:427
+#: ../../design/database.rst:426
 msgid "When adding metadata like this:"
 msgstr ""
 
-#: ../../design/database.rst:429
+#: ../../design/database.rst:428
 msgid "Reassigning a piece of metadata will overwrite the old value"
 msgstr ""
 
-#: ../../design/database.rst:431
+#: ../../design/database.rst:430
 msgid "This is suitable for most purposes. Be careful to note which attributes are metadata and which are built in to the entity type that you are working with. You do not need to save an entity after adding or updating metadata. You do need to save an entity if you have changed one of its built in attributes. As an example, if you changed the ``access_id`` of an ``ElggObject``, you need to save it or the change isn't pushed to the database."
 msgstr ""
 
-#: ../../design/database.rst:440
+#: ../../design/database.rst:439
 msgid "Reading metadata"
 msgstr ""
 
-#: ../../design/database.rst:442
+#: ../../design/database.rst:441
 msgid "To retrieve metadata, treat it as a property of the entity:"
 msgstr ""
 
-#: ../../design/database.rst:448
+#: ../../design/database.rst:447
 msgid "Note that this will return the absolute value of the metadata. To get metadata as an ``ElggMetadata`` object, you will need to use the methods described in the *finer control* section below."
 msgstr ""
 
-#: ../../design/database.rst:452
+#: ../../design/database.rst:451
 msgid "If you stored multiple values in this piece of metadata (as in the \"tags\" example above), you will get an array of all those values back. If you stored only one value, you will get a string, boolean or integer back. Storing an array with only one value will return a string back to you. E.g."
 msgstr ""
 
-#: ../../design/database.rst:464
+#: ../../design/database.rst:463
 msgid "To always get an array back, simply cast to an array;"
 msgstr ""
 
-#: ../../design/database.rst:471
+#: ../../design/database.rst:470
 msgid "Reading metadata as objects"
 msgstr ""
 
-#: ../../design/database.rst:473
+#: ../../design/database.rst:472
 msgid "``elgg_get_metadata`` is the best function for retrieving metadata as ``ElggMetadata`` objects:"
 msgstr ""
 
-#: ../../design/database.rst:475
+#: ../../design/database.rst:474
 msgid "E.g., to retrieve a user's DOB"
 msgstr ""
 
-#: ../../design/database.rst:484
+#: ../../design/database.rst:483
 msgid "Or to get all metadata objects:"
 msgstr ""
 
-#: ../../design/database.rst:495
+#: ../../design/database.rst:494
 msgid "When retrieving metadata by name the names are matched case-insensitive. Keep your code clean and do not mix uppercase and lowercase metadata names."
 msgstr ""
 
-#: ../../design/database.rst:499
+#: ../../design/database.rst:498
 msgid "Common mistakes"
 msgstr ""
 
-#: ../../design/database.rst:502
+#: ../../design/database.rst:501
 msgid "\"Appending\" metadata"
 msgstr ""
 
-#: ../../design/database.rst:504
+#: ../../design/database.rst:503
 msgid "Note that you cannot \"append\" values to metadata arrays as if they were normal php arrays. For example, the following will not do what it looks like it should do."
 msgstr ""
 
-#: ../../design/database.rst:513
+#: ../../design/database.rst:512
 msgid "Trying to store hashmaps"
 msgstr ""
 
-#: ../../design/database.rst:515
+#: ../../design/database.rst:514
 msgid "Elgg does not support storing ordered maps (name/value pairs) in metadata. For example, the following does not work as you might first expect it to:"
 msgstr ""
 
-#: ../../design/database.rst:524
+#: ../../design/database.rst:523
 msgid "You can instead store the information like so:"
 msgstr ""
 
-#: ../../design/database.rst:533
+#: ../../design/database.rst:532
 msgid "Storing GUIDs in metadata"
 msgstr ""
 
-#: ../../design/database.rst:535
+#: ../../design/database.rst:534
 msgid "Though there are some cases to store entity GUIDs in metadata, `Relationships`_ are a much better construct for relating entities to each other."
 msgstr ""
 
-#: ../../design/database.rst:540
+#: ../../design/database.rst:539
 msgid "Relationships"
 msgstr ""
 
-#: ../../design/database.rst:542
+#: ../../design/database.rst:541
 msgid "Relationships allow you to bind entities together. Examples: an artist has fans, a user is a member of an organization, etc."
 msgstr ""
 
-#: ../../design/database.rst:545
+#: ../../design/database.rst:544
 msgid "The class ``ElggRelationship`` models a directed relationship between two entities, making the statement:"
 msgstr ""
 
-#: ../../design/database.rst:548
+#: ../../design/database.rst:547
 msgid "\"**{subject}** is a **{noun}** of **{target}**.\""
 msgstr ""
 
-#: ../../design/database.rst:551
+#: ../../design/database.rst:550
 msgid "API name"
 msgstr ""
 
-#: ../../design/database.rst:551
+#: ../../design/database.rst:550
 msgid "Models"
 msgstr ""
 
-#: ../../design/database.rst:553
+#: ../../design/database.rst:552
 msgid "``guid_one``"
 msgstr ""
 
-#: ../../design/database.rst:553
+#: ../../design/database.rst:552
 msgid "The subject"
 msgstr ""
 
-#: ../../design/database.rst:553
+#: ../../design/database.rst:552
 msgid "Which entity is being bound"
 msgstr ""
 
-#: ../../design/database.rst:554
+#: ../../design/database.rst:553
 msgid "``relationship``"
 msgstr ""
 
-#: ../../design/database.rst:554
+#: ../../design/database.rst:553
 msgid "The noun"
 msgstr ""
 
-#: ../../design/database.rst:554
+#: ../../design/database.rst:553
 msgid "The type of relationship"
 msgstr ""
 
-#: ../../design/database.rst:555
+#: ../../design/database.rst:554
 msgid "``guid_two``"
 msgstr ""
 
-#: ../../design/database.rst:555
+#: ../../design/database.rst:554
 msgid "The target"
 msgstr ""
 
-#: ../../design/database.rst:555
+#: ../../design/database.rst:554
 msgid "The entity to which the subject is bound"
 msgstr ""
 
-#: ../../design/database.rst:558
+#: ../../design/database.rst:557
 msgid "The type of relationship may alternately be a verb, making the statement:"
 msgstr ""
 
-#: ../../design/database.rst:560
+#: ../../design/database.rst:559
 msgid "\"**{subject}** **{verb}** **{target}**.\""
 msgstr ""
 
-#: ../../design/database.rst:562
+#: ../../design/database.rst:561
 msgid "E.g. User A \"likes\" blog post B"
 msgstr ""
 
-#: ../../design/database.rst:564
+#: ../../design/database.rst:563
 msgid "**Each relationship has direction.** Imagine an archer shoots an arrow at a target; The arrow moves in one direction, binding the subject (the archer) to the target."
 msgstr ""
 
-#: ../../design/database.rst:568
+#: ../../design/database.rst:567
 msgid "**A relationship does not imply reciprocity**. **A** follows **B** does not imply that **B** follows **A**."
 msgstr ""
 
-#: ../../design/database.rst:571
+#: ../../design/database.rst:570
 msgid "**Relationships do not have access control.** They're never hidden from view and can be edited with code at any privilege level, with the caveat that *the entities* in a relationship may be invisible due to access control!"
 msgstr ""
 
-#: ../../design/database.rst:577
+#: ../../design/database.rst:576
 msgid "Working with relationships"
 msgstr ""
 
-#: ../../design/database.rst:580
+#: ../../design/database.rst:579
 msgid "Creating a relationship"
 msgstr ""
 
-#: ../../design/database.rst:582
+#: ../../design/database.rst:581
 msgid "E.g. to establish that \"**$user** is a **fan** of **$artist**\" (user is the subject, artist is the target):"
 msgstr ""
 
-#: ../../design/database.rst:589
+#: ../../design/database.rst:588
 msgid "This triggers the event [create, relationship], passing in the created ``ElggRelationship`` object. If a handler returns ``false``, the relationship will not be created and ``$success`` will be ``false``."
 msgstr ""
 
-#: ../../design/database.rst:595
+#: ../../design/database.rst:594
 msgid "Verifying a relationship"
 msgstr ""
 
-#: ../../design/database.rst:597
+#: ../../design/database.rst:596
 msgid "E.g. to verify that \"**$user** is a **fan** of **$artist**\":"
 msgstr ""
 
-#: ../../design/database.rst:606
+#: ../../design/database.rst:605
 msgid "Deleting a relationship"
 msgstr ""
 
-#: ../../design/database.rst:608
+#: ../../design/database.rst:607
 msgid "E.g. to be able to assert that \"**$user** is no longer a **fan** of **$artist**\":"
 msgstr ""
 
-#: ../../design/database.rst:614
+#: ../../design/database.rst:613
 msgid "This triggers the event [delete, relationship], passing in the associated ``ElggRelationship`` object. If a handler returns ``false``, the relationship will remain, and ``$was_removed`` will be ``false``."
 msgstr ""
 
-#: ../../design/database.rst:619
+#: ../../design/database.rst:618
 msgid "Other useful functions:"
 msgstr ""
 
-#: ../../design/database.rst:621
+#: ../../design/database.rst:620
 msgid "``\\ElggRelationship->delete()``: delete by object"
 msgstr ""
 
-#: ../../design/database.rst:622
+#: ../../design/database.rst:621
 msgid "``\\ElggEntity->removeAllRelationships()``: delete those relating to an entity"
 msgstr ""
 
-#: ../../design/database.rst:625
+#: ../../design/database.rst:624
 msgid "Finding relationships and related entities"
 msgstr ""
 
-#: ../../design/database.rst:627
+#: ../../design/database.rst:626
 msgid "Below are a few functions to fetch relationship objects and/or related entities. A few are listed below:"
 msgstr ""
 
-#: ../../design/database.rst:629
+#: ../../design/database.rst:628
 msgid "``elgg_get_relationship()`` : get a relationship object by ID"
 msgstr ""
 
-#: ../../design/database.rst:630
+#: ../../design/database.rst:629
 msgid "``elgg_get_relationships()`` : fetch relationships"
 msgstr ""
 
-#: ../../design/database.rst:631
+#: ../../design/database.rst:630
 msgid "``elgg_get_entities()`` : fetch entities in relationships in a variety of ways"
 msgstr ""
 
-#: ../../design/database.rst:633
+#: ../../design/database.rst:632
 msgid "E.g. retrieving users who joined your group in January 2014."
 msgstr ""
 
-#: ../../design/database.rst:649
+#: ../../design/database.rst:648
 msgid "Access Control"
 msgstr ""
 
-#: ../../design/database.rst:651
+#: ../../design/database.rst:650
 msgid "Granular access controls are one of the fundamental design principles in Elgg, and a feature that has been at the centre of the system throughout its development. The idea is simple: a user should have full control over who sees an item of data he or she creates."
 msgstr ""
 
-#: ../../design/database.rst:657
+#: ../../design/database.rst:656
 msgid "Access controls in the data model"
 msgstr ""
 
-#: ../../design/database.rst:659
+#: ../../design/database.rst:658
 msgid "In order to achieve this, every entity and annotation contains an ``access_id`` property, which in turn corresponds to one of the pre-defined access controls or an entry in the ``access_collections`` database table."
 msgstr ""
 
-#: ../../design/database.rst:665
+#: ../../design/database.rst:664
 msgid "Pre-defined access controls"
 msgstr ""
 
-#: ../../design/database.rst:667
+#: ../../design/database.rst:666
 msgid "``ACCESS_PRIVATE`` (value: 0) Private."
 msgstr ""
 
-#: ../../design/database.rst:668
+#: ../../design/database.rst:667
 msgid "``ACCESS_LOGGED_IN`` (value: 1) Logged in users."
 msgstr ""
 
-#: ../../design/database.rst:669
+#: ../../design/database.rst:668
 msgid "``ACCESS_PUBLIC`` (value: 2) Public data."
 msgstr ""
 
-#: ../../design/database.rst:672
+#: ../../design/database.rst:671
 msgid "User defined access controls"
 msgstr ""
 
-#: ../../design/database.rst:674
+#: ../../design/database.rst:673
 msgid "You may define additional access groups and assign them to an entity, or annotation. A number of functions have been defined to assist you; see the :doc:`/guides/access` for more information."
 msgstr ""
 
-#: ../../design/database.rst:679
+#: ../../design/database.rst:678
 msgid "How access affects data retrieval"
 msgstr ""
 
-#: ../../design/database.rst:681
+#: ../../design/database.rst:680
 msgid "All data retrieval functions above the database layer - for example ``elgg_get_entities`` will only return items that the current user has access to see. It is not possible to retrieve items that the current user does not have access to. This makes it very hard to create a security hole for retrieval."
 msgstr ""
 
-#: ../../design/database.rst:688
+#: ../../design/database.rst:687
 msgid "Write access"
 msgstr ""
 
-#: ../../design/database.rst:690
+#: ../../design/database.rst:689
 msgid "The following rules govern write access:"
 msgstr ""
 
-#: ../../design/database.rst:692
+#: ../../design/database.rst:691
 msgid "The owner of an entity can always edit it"
 msgstr ""
 
-#: ../../design/database.rst:693
+#: ../../design/database.rst:692
 msgid "The owner of a container can edit anything therein (note that this does not mean that the owner of a group can edit anything therein)"
 msgstr ""
 
-#: ../../design/database.rst:695
+#: ../../design/database.rst:694
 msgid "Admins can edit anything"
 msgstr ""
 
-#: ../../design/database.rst:697
+#: ../../design/database.rst:696
 msgid "You can override this behaviour using a :doc:`event </design/events>` called ``permissions_check``, which passes the entity in question to any function that has announced it wants to be referenced. Returning ``true`` will allow write access; returning ``false`` will deny it. See :ref:`the event reference for permissions\\_check <guides/events-list#permissions>` for more details."
 msgstr ""
 
-#: ../../design/database.rst:704
+#: ../../design/database.rst:703
 msgid "Schema"
 msgstr ""
 
-#: ../../design/database.rst:706
+#: ../../design/database.rst:705
 msgid "The database contains a number of primary and secondary tables. You can follow schema changes in ``engine/schema/migrations/``"
 msgstr ""
 
-#: ../../design/database.rst:708
+#: ../../design/database.rst:707
 msgid "The character set of the database should be ``utf8mb4``, this will provide full unicode character support when storing data."
 msgstr ""
 
-#: ../../design/database.rst:711
+#: ../../design/database.rst:710
 msgid "InnoDB"
 msgstr ""
 
-#: ../../design/database.rst:713
+#: ../../design/database.rst:712
 msgid "As of Elgg 3.0 the database uses the InnoDB engine. In order for a correct installation or migration some settings may need to be adjusted in the database settings."
 msgstr ""
 
-#: ../../design/database.rst:716
+#: ../../design/database.rst:715
 msgid "``innodb_large_prefix`` should be ``on``"
 msgstr ""
 
-#: ../../design/database.rst:717
+#: ../../design/database.rst:716
 msgid "``innodb_file_format`` should be ``Barracuda``"
 msgstr ""
 
-#: ../../design/database.rst:718
+#: ../../design/database.rst:717
 msgid "``innodb_file_per_table`` should be ``1``"
 msgstr ""
 
-#: ../../design/database.rst:721
+#: ../../design/database.rst:720
 msgid "Main tables"
 msgstr ""
 
-#: ../../design/database.rst:723
+#: ../../design/database.rst:722
 msgid "This is a description of the main tables. Keep in mind that in a given Elgg installation, the tables will have a prefix (typically \"elgg\\_\")."
 msgstr ""
 
-#: ../../design/database.rst:727
+#: ../../design/database.rst:726
 msgid "Table: entities"
 msgstr ""
 
-#: ../../design/database.rst:729
+#: ../../design/database.rst:728
 msgid "This is the main `Entities`_ table containing Elgg users, sites, objects and groups. When you first install Elgg this is automatically populated with your first site, your first user and a set of bundled plugins."
 msgstr ""
 
-#: ../../design/database.rst:733
+#: ../../design/database.rst:732
 msgid "It contains the following fields:"
 msgstr ""
 
-#: ../../design/database.rst:735
+#: ../../design/database.rst:734
 msgid "**guid** An auto-incrementing counter producing a GUID that uniquely identifies this entity in the system"
 msgstr ""
 
-#: ../../design/database.rst:736
+#: ../../design/database.rst:735
 msgid "**type** The type of entity - object, user, group or site"
 msgstr ""
 
-#: ../../design/database.rst:737
+#: ../../design/database.rst:736
 msgid "**subtype** A subtype of entity"
 msgstr ""
 
-#: ../../design/database.rst:738
+#: ../../design/database.rst:737
 msgid "**owner\\_guid** The GUID of the owner's entity"
 msgstr ""
 
-#: ../../design/database.rst:739
+#: ../../design/database.rst:738
 msgid "**container\\_guid** The GUID this entity is contained by - either a user or a group"
 msgstr ""
 
-#: ../../design/database.rst:740
+#: ../../design/database.rst:739
 msgid "**access\\_id** Access controls on this entity"
 msgstr ""
 
-#: ../../design/database.rst:741
+#: ../../design/database.rst:740
 msgid "**time\\_created** Unix timestamp of when the entity is created"
 msgstr ""
 
-#: ../../design/database.rst:742
+#: ../../design/database.rst:741
 msgid "**time\\_updated** Unix timestamp of when the entity was updated"
 msgstr ""
 
-#: ../../design/database.rst:743
+#: ../../design/database.rst:742
 msgid "**last\\_action** Unix timestamp of when the user last performed an action or when within the entity as container something happened"
 msgstr ""
 
-#: ../../design/database.rst:744
+#: ../../design/database.rst:743
 msgid "**enabled** If this is 'yes' an entity is accessible, if 'no' the entity has been disabled (Elgg treats it as if it were deleted without actually removing it from the database)"
 msgstr ""
 
-#: ../../design/database.rst:747
+#: ../../design/database.rst:746
 msgid "**deleted** If this is 'yes' an entity is marked as deleted, if 'no' (default) the entity is visible within the regular site. Deleted entities can be viewed in the trash"
 msgstr ""
 
-#: ../../design/database.rst:750
+#: ../../design/database.rst:749
 msgid "**time\\_deleted** Unix timestamp of when the entity was deleted"
 msgstr ""
 
-#: ../../design/database.rst:753
+#: ../../design/database.rst:752
 msgid "Table: metadata"
 msgstr ""
 
-#: ../../design/database.rst:755
+#: ../../design/database.rst:754
 msgid "This table contains `Metadata`_, extra information attached to an entity."
+msgstr ""
+
+#: ../../design/database.rst:756
+#: ../../design/database.rst:768
+#: ../../design/database.rst:795
+msgid "**id** A unique IDentifier"
 msgstr ""
 
 #: ../../design/database.rst:757
 #: ../../design/database.rst:769
-#: ../../design/database.rst:796
-msgid "**id** A unique IDentifier"
+msgid "**entity\\_guid** The entity this is attached to"
 msgstr ""
 
 #: ../../design/database.rst:758
 #: ../../design/database.rst:770
-msgid "**entity\\_guid** The entity this is attached to"
+msgid "**name** The name string"
 msgstr ""
 
 #: ../../design/database.rst:759
 #: ../../design/database.rst:771
-msgid "**name** The name string"
+msgid "**value** The value string"
 msgstr ""
 
 #: ../../design/database.rst:760
 #: ../../design/database.rst:772
-msgid "**value** The value string"
-msgstr ""
-
-#: ../../design/database.rst:761
-#: ../../design/database.rst:773
 msgid "**value\\_type** The value class, either text, bool or an integer"
 msgstr ""
 
-#: ../../design/database.rst:762
+#: ../../design/database.rst:761
 msgid "**time\\_created** Unix timestamp of when the metadata is created"
 msgstr ""
 
-#: ../../design/database.rst:765
+#: ../../design/database.rst:764
 msgid "Table: annotations"
 msgstr ""
 
-#: ../../design/database.rst:767
+#: ../../design/database.rst:766
 msgid "This table contains `Annotations`_, this is distinct from `Metadata`_."
 msgstr ""
 
-#: ../../design/database.rst:774
+#: ../../design/database.rst:773
 msgid "**owner\\_guid** The owner GUID of the owner who set this annotation"
 msgstr ""
 
-#: ../../design/database.rst:775
+#: ../../design/database.rst:774
 msgid "**access\\_id** An Access controls on this annotation"
 msgstr ""
 
-#: ../../design/database.rst:776
+#: ../../design/database.rst:775
 msgid "**time\\_created** Unix timestamp of when the annotation is created."
 msgstr ""
 
-#: ../../design/database.rst:779
+#: ../../design/database.rst:778
 msgid "Table: relationships"
 msgstr ""
 
-#: ../../design/database.rst:781
+#: ../../design/database.rst:780
 msgid "This table defines `Relationships`_, these link one entity with another."
 msgstr ""
 
-#: ../../design/database.rst:783
+#: ../../design/database.rst:782
 msgid "**guid\\_one** The GUID of the subject entity."
 msgstr ""
 
-#: ../../design/database.rst:784
+#: ../../design/database.rst:783
 msgid "**relationship** The type of the relationship."
 msgstr ""
 
-#: ../../design/database.rst:785
+#: ../../design/database.rst:784
 msgid "**guid\\_two** The GUID of the target entity."
 msgstr ""
 
-#: ../../design/database.rst:786
+#: ../../design/database.rst:785
 msgid "**time\\_created** Unix timestamp of when the relationship is created."
 msgstr ""
 
-#: ../../design/database.rst:789
+#: ../../design/database.rst:788
 msgid "Secundairy tables"
 msgstr ""
 
-#: ../../design/database.rst:792
+#: ../../design/database.rst:791
 msgid "Table: access_collections"
 msgstr ""
 
-#: ../../design/database.rst:794
+#: ../../design/database.rst:793
 msgid "This table defines Access Collections, which grant users access to `Entities`_ or `Annotations`_."
 msgstr ""
 
-#: ../../design/database.rst:797
+#: ../../design/database.rst:796
 msgid "**name**  The name of the access collection"
 msgstr ""
 
-#: ../../design/database.rst:798
+#: ../../design/database.rst:797
 msgid "**owner_guid** The GUID of the owning entity (eg. a user or a group)"
 msgstr ""
 
-#: ../../design/database.rst:799
+#: ../../design/database.rst:798
 msgid "**subtype** the subtype of the access collection (eg. `friends` or `group_acl`)"
 msgstr ""
 
@@ -1215,226 +1211,226 @@ msgstr ""
 msgid "When an event is triggered, a set of handlers is executed in order of priority. Each handler is passed arguments and has a chance to influence the process. After execution, the \"trigger\" function returns a value based on the behavior of the handlers."
 msgstr ""
 
-#: ../../design/events.rst:21
+#: ../../design/events.rst:22
 msgid ":doc:`/guides/events-list`"
 msgstr ""
 
-#: ../../design/events.rst:24
+#: ../../design/events.rst:25
 msgid "Elgg Events"
 msgstr ""
 
-#: ../../design/events.rst:26
+#: ../../design/events.rst:27
 msgid "Elgg Events are triggered when an Elgg object is created, updated, or deleted; and at important milestones while the Elgg framework is loading. Examples: a blog post being created or a user logging in."
 msgstr ""
 
-#: ../../design/events.rst:30
+#: ../../design/events.rst:31
 msgid "These events are mostly used to notify the rest of the system that something has happened."
 msgstr ""
 
-#: ../../design/events.rst:32
+#: ../../design/events.rst:33
 msgid "There are also events that are used to influence output, configuration or behaviour of the system."
 msgstr ""
 
-#: ../../design/events.rst:34
+#: ../../design/events.rst:35
 msgid "Each Elgg event has a name and a type (system, user, object, relationship name, annotation, group) describing the type of object passed to the handlers."
 msgstr ""
 
-#: ../../design/events.rst:40
+#: ../../design/events.rst:41
 msgid "Before and After Events"
 msgstr ""
 
-#: ../../design/events.rst:42
+#: ../../design/events.rst:43
 msgid "Some events are split into \"before\" and \"after\". This avoids confusion around the state of the system while in flux. E.g. Is the user logged in during the [login, user] event?"
 msgstr ""
 
-#: ../../design/events.rst:46
+#: ../../design/events.rst:47
 msgid "Before Events have names ending in \":before\" and are triggered before something happens. Handlers can cancel the event by returning ``false``. When ``false`` is returned by a handler, following handlers will not be called."
 msgstr ""
 
-#: ../../design/events.rst:50
+#: ../../design/events.rst:51
 msgid "After Events, with names ending in \":after\", are triggered after something happened. Handlers **cannot** cancel these events; all handlers will always be called."
 msgstr ""
 
-#: ../../design/events.rst:53
+#: ../../design/events.rst:54
 msgid "Where before and after events are available, developers are encouraged to transition to them, though older events will be supported for backwards compatibility."
 msgstr ""
 
-#: ../../design/events.rst:58
+#: ../../design/events.rst:59
 msgid "Elgg Event Handlers"
 msgstr ""
 
-#: ../../design/events.rst:60
+#: ../../design/events.rst:61
 msgid "Elgg event handlers are callables:"
 msgstr ""
 
-#: ../../design/events.rst:75
+#: ../../design/events.rst:76
 msgid "In ``event_handler``, the ``Event`` object has various methods for getting the name, object type, and object of the event. See the ``Elgg\\Event`` class for details."
 msgstr ""
 
-#: ../../design/events.rst:79
+#: ../../design/events.rst:80
 msgid "Register to handle an Elgg Event"
 msgstr ""
 
-#: ../../design/events.rst:81
+#: ../../design/events.rst:82
 msgid "Register your handler to an event using ``elgg_register_event_handler``:"
 msgstr ""
 
-#: ../../design/events.rst:89
-#: ../../design/events.rst:165
-#: ../../design/events.rst:197
-#: ../../design/events.rst:225
+#: ../../design/events.rst:90
+#: ../../design/events.rst:150
+#: ../../design/events.rst:186
+#: ../../design/events.rst:214
 msgid "Parameters:"
 msgstr ""
 
-#: ../../design/events.rst:91
-#: ../../design/events.rst:167
-#: ../../design/events.rst:227
+#: ../../design/events.rst:92
+#: ../../design/events.rst:152
+#: ../../design/events.rst:216
 msgid "**$event** The event name."
 msgstr ""
 
-#: ../../design/events.rst:92
+#: ../../design/events.rst:93
 msgid "**$type** The event type (e.g. \"user\" or \"object\") or 'all' for all types on which the event is fired."
 msgstr ""
 
-#: ../../design/events.rst:93
+#: ../../design/events.rst:94
 msgid "**$handler** The callback of the handler function."
 msgstr ""
 
-#: ../../design/events.rst:94
+#: ../../design/events.rst:95
 msgid "**$priority** The priority - 0 is first and the default is 500."
 msgstr ""
 
-#: ../../design/events.rst:96
+#: ../../design/events.rst:97
 msgid "Example:"
 msgstr ""
 
-#: ../../design/events.rst:108
+#: ../../design/events.rst:109
 msgid "If you handle the \"update\" event on an object, avoid calling ``save()`` in your event handler. For one it's probably not necessary as the object is saved after the event completes, but also because ``save()`` calls another \"update\" event and makes ``$object->getOriginalAttributes()`` no longer available."
 msgstr ""
 
-#: ../../design/events.rst:113
+#: ../../design/events.rst:114
 msgid "Invokable classes as handlers"
 msgstr ""
 
-#: ../../design/events.rst:115
+#: ../../design/events.rst:116
 msgid "You may use a class with an ``__invoke()`` method as a handler. Just register the class name and it will be instantiated (with no arguments) for the lifetime of the event."
 msgstr ""
 
-#: ../../design/events.rst:135
+#: ../../design/events.rst:136
 msgid "Trigger an Elgg Event"
 msgstr ""
 
-#: ../../design/events.rst:137
+#: ../../design/events.rst:138
 msgid "You can trigger a custom Elgg event using ``elgg_trigger_event``:"
 msgstr ""
 
-#: ../../design/events.rst:149
-msgid "For events with ambiguous states, like logging in a user, you should use :ref:`before-after` by calling ``elgg_trigger_before_event`` or ``elgg_trigger_after_event``. This makes it clear for the event handler what state to expect and which events can be cancelled."
-msgstr ""
-
-#: ../../design/events.rst:168
-#: ../../design/events.rst:228
+#: ../../design/events.rst:153
+#: ../../design/events.rst:217
 msgid "**$object_type** The object type (e.g. \"user\" or \"object\")."
 msgstr ""
 
-#: ../../design/events.rst:169
-#: ../../design/events.rst:229
+#: ../../design/events.rst:154
+#: ../../design/events.rst:218
 msgid "**$object** The object (e.g. an instance of ``ElggUser`` or ``ElggGroup``)"
 msgstr ""
 
-#: ../../design/events.rst:171
+#: ../../design/events.rst:156
 msgid "The function will return ``false`` if any of the selected handlers returned ``false`` and the event is stoppable, otherwise it will return ``true``."
 msgstr ""
 
-#: ../../design/events.rst:177
+#: ../../design/events.rst:159
+msgid "For events with ambiguous states, like logging in a user, you should use :ref:`event-sequence` by calling ``elgg()->events->triggerSequence()`` or ``elgg()->events->triggerResultsSequence()``. This makes it clear for the event handler what state to expect and which events can be canceled."
+msgstr ""
+
+#: ../../design/events.rst:166
 msgid "Trigger an Event with results"
 msgstr ""
 
-#: ../../design/events.rst:179
+#: ../../design/events.rst:168
 msgid "Events with results provide a way for plugins to collaboratively determine or alter a value. For example, to decide whether a user has permission to edit an entity or to add additional configuration options to a plugin."
 msgstr ""
 
-#: ../../design/events.rst:183
+#: ../../design/events.rst:172
 msgid "An event has a value passed into the trigger function, and each handler has an opportunity to alter the value before it's passed to the next handler. After the last handler has completed, the final value is returned by the trigger."
 msgstr ""
 
-#: ../../design/events.rst:188
+#: ../../design/events.rst:177
 msgid "You can trigger a custom event using ``elgg_trigger_event_results``:"
 msgstr ""
 
-#: ../../design/events.rst:199
+#: ../../design/events.rst:188
 msgid "**$name** The name of the event."
 msgstr ""
 
-#: ../../design/events.rst:200
+#: ../../design/events.rst:189
 msgid "**$type** The type of the event or 'all' for all types."
 msgstr ""
 
-#: ../../design/events.rst:201
+#: ../../design/events.rst:190
 msgid "**$params** Arbitrary data passed from the trigger to the handlers."
 msgstr ""
 
-#: ../../design/events.rst:202
+#: ../../design/events.rst:191
 msgid "**$value** The initial value of the event."
 msgstr ""
 
-#: ../../design/events.rst:207
+#: ../../design/events.rst:196
 msgid "Trigger an Elgg Event sequence"
 msgstr ""
 
-#: ../../design/events.rst:209
+#: ../../design/events.rst:198
 msgid "Instead of triggering the ``:before`` and ``:after`` event manually, it's possible to trigger an event sequence. This will trigger the ``:before`` event, then the actual event and finally the ``:after`` event."
 msgstr ""
 
-#: ../../design/events.rst:219
+#: ../../design/events.rst:208
 msgid "When called with for example ``'cache:clear', 'system'`` the following three events are triggered"
 msgstr ""
 
-#: ../../design/events.rst:221
+#: ../../design/events.rst:210
 msgid "``'cache:clear:before', 'system'``"
 msgstr ""
 
-#: ../../design/events.rst:222
+#: ../../design/events.rst:211
 msgid "``'cache:clear', 'system'``"
 msgstr ""
 
-#: ../../design/events.rst:223
+#: ../../design/events.rst:212
 msgid "``'cache:clear:after', 'system'``"
 msgstr ""
 
-#: ../../design/events.rst:230
+#: ../../design/events.rst:219
 msgid "**$callable** Callable to run on successful event, before event:after"
 msgstr ""
 
-#: ../../design/events.rst:234
+#: ../../design/events.rst:223
 msgid "As of Elgg 6.0 the ``:after`` event will no longer be triggered if the result of the callable is ``false``. This was done in order to prevent the system from thinking something was done which wasn't successful. For example the ``'delete', 'user'`` event sequence. If the callback (which handles the actual removal from the database) wasn't successful the ``:after`` event implied that the user was deleted. Now this is only triggered when the user is actually removed from the database."
 msgstr ""
 
-#: ../../design/events.rst:241
+#: ../../design/events.rst:230
 msgid "Unregister Event Handlers"
 msgstr ""
 
-#: ../../design/events.rst:243
+#: ../../design/events.rst:232
 msgid "The functions ``elgg_unregister_event_handler`` can be used to remove handlers already registered by another plugin or Elgg core. The parameters are in the same order as the registration functions, except there's no priority parameter."
 msgstr ""
 
-#: ../../design/events.rst:253
+#: ../../design/events.rst:242
 msgid "Anonymous functions or invokable objects cannot be unregistered, but dynamic method callbacks can be unregistered by giving the static version of the callback:"
 msgstr ""
 
-#: ../../design/events.rst:267
+#: ../../design/events.rst:256
 msgid "Even though the event handler references a dynamic method call, the code above will successfully remove the handler."
 msgstr ""
 
-#: ../../design/events.rst:271
+#: ../../design/events.rst:260
 msgid "Handler Calling Order"
 msgstr ""
 
-#: ../../design/events.rst:273
+#: ../../design/events.rst:262
 msgid "Handlers are called first in order of priority, then registration order."
 msgstr ""
 
-#: ../../design/events.rst:277
+#: ../../design/events.rst:266
 msgid "Before Elgg 2.0, registering with the ``all`` keywords caused handlers to be called later, even if they were registered with lower priorities."
 msgstr ""
 

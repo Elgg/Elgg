@@ -66,6 +66,7 @@ return array(
 	'pages:description' => 'Содержимое страницы',
 	'pages:tags' => 'Теги',
 	'pages:parent_guid' => 'Родительская страница',
+	'pages:parent_guid:root' => 'Главная страница (без родительской)',
 
 	/**
 	 * Status and error messages

@@ -623,18 +623,6 @@ Dado que Elgg tiene muchos accesos a archivos, esto impactará negativamente en 
 	'admin:widget:admin_welcome:intro' => 'Bienvenido! Se encuentra viendo el panel de control de la administraci&oacute;n. Es &uacute;til para visualizar las novedades en la red',
 
 	'admin:widget:admin_welcome:registration' => "El registro de nuevos usuarios está deshabilitado. Puede activarlo en la página %s.",
-	'admin:widget:admin_welcome:admin_overview' => "El menú de la derecha permite navegar por el área de administración. Está organizada en
-tres secciones:
-	<dl>
-		<dt>Administrar</dt> <dd>Tareas básicas como la gestión de usuarios, la monitorización de contenidos y la activación de plugins.</dd>
-		<dt>Configurar</dt> <dd>Tareas ocasionales como establecer el nombre del sitio o configurar las preferencias de seguridad.</dd>
-		<dt>Utilidades</dt> <dd>Varias herramientas para apoyar el mantenimiento del sitio.</dd>
-		<dt>Información</dt> <dd>Información sobre su sitio, como estadísticas.</dd>
-		<dt>Desarrollar</dt> <dd>Para desarrolladores que están creando plugins o depurando el sitio. (Requiere un plugin de desarrollador).</dd>
-	</dl>",
-
-	// argh, this is ugly
-	'admin:widget:admin_welcome:outro' => '<br />Aseg&uacute;rese de verificar los recursos disponibles en los enlaces del pi&eacute; de p&aacute;gina y gracias por utilizar Elgg!',
 
 	'admin:widget:control_panel' => 'Panel de control',
 	'admin:widget:control_panel:help' => "Provee un acceso f&aacute;cil a los controles",

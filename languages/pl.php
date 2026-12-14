@@ -362,9 +362,6 @@ return array(
 	'admin:widget:admin_welcome:help' => "Krótkie wprowadzenie to panelu administracyjnego Elgg",
 	'admin:widget:admin_welcome:intro' => 'Witaj w Elgg! Właśnie patrzysz na tablicę administracyjną. Jest ona przydatna, gdy chcesz śledzić co się dzieje na stronie.',
 
-	// argh, this is ugly
-	'admin:widget:admin_welcome:outro' => '<br />Upewnij się, że sprawdziłeś zasoby dostępne poprzez linki dostępne w stopce. Dziękujemy za wybór Elgg!',
-
 	'admin:widget:control_panel' => 'Panel sterowania',
 	'admin:widget:control_panel:help' => "Zapewnia prosty dostęp do często używanych narzędzi",
 

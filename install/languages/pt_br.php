@@ -104,9 +104,9 @@ Se você já está pronto para iniciar, clique no botão Próximo.",
 
 	'install:complete:instructions' => 'Seu site Elgg esta agora pronto para ser usado. Clique no botao abaixo para entrar no seu site.',
 	'install:complete:gotosite' => 'Ir para o  site',
-	'install:complete:admin_notice' => 'Bem-vindo ao seu site Elgg! Para mais opções, veja o%s.',
-	'install:complete:admin_notice:link_text' => 'páginas de configurações',
-	'install:complete:admin_notice:custom_index' => 'Habilitamos o plugin da Página de Demonstração para que você possa adminstrar sua página inicial. Configure aqui: %s.',
+	'install:complete:admin_notice' => 'Bem-vindo ao seu site Elgg! Para mais opções, veja o%s.', // deprecated, remove in 8.0
+	'install:complete:admin_notice:link_text' => 'páginas de configurações', // deprecated, remove in 8.0
+	'install:complete:admin_notice:custom_index' => 'Habilitamos o plugin da Página de Demonstração para que você possa adminstrar sua página inicial. Configure aqui: %s.',  // deprecated, remove in 8.0
 
 	'InstallationException:CannotLoadSettings' => 'Elgg nao pode carregar os arquivos de configuracao. Ele nao existe ou existe uma questao de permissao de acesso ao arquivo.',
 

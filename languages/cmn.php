@@ -435,9 +435,6 @@ return array(
 	'admin:widget:admin_welcome:help' => "管理区域的简短介绍",
 	'admin:widget:admin_welcome:intro' => '欢迎使用Elgg! 现在你正在查看管理面板，它可以跟踪网站使用情况.',
 
-	// argh, this is ugly
-	'admin:widget:admin_welcome:outro' => '<br />通过底部链接检查可用的资源，感谢使用Elgg!',
-
 	'admin:widget:control_panel' => '管理中心',
 	'admin:widget:control_panel:help' => "支持普通控制的快捷访问",
 

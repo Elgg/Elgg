@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Elgg master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 11:20+0200\n"
+"POT-Creation-Date: 2026-11-05 11:57+0100\n"
 "PO-Revision-Date: 2026-03-25 09:33+0000\n"
 "Last-Translator: River Van Rain <vanrain@list.ru>, 2026\n"
 "Language-Team: Russian (https://app.transifex.com/elgg/teams/11337/ru/)\n"
@@ -1010,7 +1010,7 @@ msgstr "``input/location`` отображает поле ввода местоп
 
 #: ../../guides/actions.rst:490
 msgid "Default entity form"
-msgstr ""
+msgstr "Форма сущности по умолчанию"
 
 #: ../../guides/actions.rst:492
 msgid ""
@@ -1019,56 +1019,65 @@ msgid ""
 "It'll use the fields as defined for the ``<entity_type>:<entity_subtype>``. "
 "The function will check for the form view in the following order:"
 msgstr ""
+"Если вы хотите вывести базовую форму для редактирования/создания сущности, "
+"можно воспользоваться функцией ``elgg_view_entity_form($entity_type, "
+"$entity_subtype, $entity)``. Она будет использовать поля, определенные для "
+"``<entity_type>:<entity_subtype>``. Функция выполняет поиск представления "
+"формы в следующем порядке:"
 
 #: ../../guides/actions.rst:496 ../../guides/actions.rst:509
 msgid "``<entity_type>/<entity_subtype>/edit``"
-msgstr ""
+msgstr "``<entity_type>/<entity_subtype>/edit``"
 
 #: ../../guides/actions.rst:497 ../../guides/actions.rst:510
 msgid "``<entity_subtype>/edit``"
-msgstr ""
+msgstr "``<entity_subtype>/edit``"
 
 #: ../../guides/actions.rst:498
 msgid "``entity/edit``"
-msgstr ""
+msgstr "``entity/edit``"
 
 #: ../../guides/actions.rst:500
 msgid "The form will be provided with the following in ``$vars``:"
-msgstr ""
+msgstr "Форма будет предоставлена ​​со следующим содержимым ``$vars``:"
 
 #: ../../guides/actions.rst:502
 msgid "``entity_type``: the type of the entity for this form"
-msgstr ""
+msgstr "``entity_type``: тип сущности для этой формы"
 
 #: ../../guides/actions.rst:503
 msgid "``entity_subtype``: the subtype of the entity for this form"
-msgstr ""
+msgstr "``entity_subtype``: подтип сущности для этой формы"
 
 #: ../../guides/actions.rst:504
 msgid "``entity``: the entity (when editing an entity)"
-msgstr ""
+msgstr "``entity``: сущность (при редактировании сущности)"
 
 #: ../../guides/actions.rst:505
 msgid "``fields``: the fields for the ``<entity_type>:<entity_subtype>``"
-msgstr ""
+msgstr "``fields``: поля для ``<entity_type>:<entity_subtype>``"
 
 #: ../../guides/actions.rst:507
 msgid ""
 "The function will also check for the availability of an action in the "
 "following order:"
-msgstr ""
+msgstr "Функция также проверит наличие действия в следующем порядке:"
 
 #: ../../guides/actions.rst:512
 msgid ""
 "If neither is provided an ``\\Elgg\\Exceptions\\DomainException`` will be "
 "thrown."
 msgstr ""
+"Если ни то, ни другое не предоставлено, будет выброшено исключение "
+"``\\Elgg\\Exceptions\\DomainException``."
 
 #: ../../guides/actions.rst:514
 msgid ""
 "These actions should work very well with the "
 "``\\Elgg\\Controllers\\EntityEditAction`` controller."
 msgstr ""
+"Эти действия должны отлично работать с контроллером "
+"``\\Elgg\\Controllers\\EntityEditAction``."
 
 #: ../../guides/actions.rst:517
 msgid "Files and images"
@@ -4163,14 +4172,18 @@ msgstr ""
 #: ../../guides/events-list.rst:182
 msgid "params['all_link'] will be used for the ``all`` tab (deprecated)"
 msgstr ""
+"params['all_link'] будет использоваться для вкладки ``all`` (устарело)"
 
 #: ../../guides/events-list.rst:183
 msgid "params['mine_link'] will be used for the ``mine`` tab (deprecated)"
 msgstr ""
+"params['mine_link'] будет использоваться для вкладки ``mine`` (устарело)"
 
 #: ../../guides/events-list.rst:184
 msgid "params['friend_link'] will be used for the ``friend`` tab (deprecated)"
 msgstr ""
+"params['friends_link'] будет использоваться для вкладки ``friend`` "
+"(устарело)"
 
 #: ../../guides/events-list.rst:186
 msgid ""
@@ -6256,13 +6269,16 @@ msgstr ""
 
 #: ../../guides/events-list.rst:929
 msgid "**form:register:fields, <entity_type>:<entity_subtype>** |results|"
-msgstr ""
+msgstr "**form:register:fields, <entity_type>:<entity_subtype>** |results|"
 
 #: ../../guides/events-list.rst:923
 msgid ""
 "Register fields to be drawn on an entity form. This gets prefilled with the "
 "registered entity fields. You can add/remove fields when needed."
 msgstr ""
+"Зарегистрируйте поля, которые должны отображаться в форме сущности. Поля, "
+"уже зарегистрированные для данной сущности, будут добавлены автоматически. "
+"При необходимости вы можете добавлять или удалять поля."
 
 #: ../../guides/events-list.rst:926
 msgid ""
@@ -6270,6 +6286,9 @@ msgid ""
 "``entity_subtype``: the subtype of the entity * ``entity``: the entity being"
 " edited or ``null`` when adding a new entity"
 msgstr ""
+"Массив ``$params`` включает: * ``entity_type``: тип сущности * "
+"``entity_subtype``: подтип сущности * ``entity``: редактируемая сущность или"
+" ``null`` при добавлении новой сущности"
 
 #: ../../guides/events-list.rst:937
 msgid "**head, page** |results|"
@@ -12218,17 +12237,19 @@ msgstr ""
 
 #: ../../guides/routing.rst:444
 msgid "Entity controller"
-msgstr ""
+msgstr "Контроллер сущности"
 
 #: ../../guides/routing.rst:446
 msgid ""
 "Elgg offers a default entity controller. This controller will render a full "
 "page with:"
 msgstr ""
+"В Elgg предусмотрен стандартный контроллер сущностей. Этот контроллер "
+"формирует полноценную страницу, содержащую:"
 
 #: ../../guides/routing.rst:450
 msgid "A view of an entity or the form to create/edit the entity"
-msgstr ""
+msgstr "Представление сущности или форма для создания/редактирования сущности"
 
 #: ../../guides/routing.rst:454
 msgid ""
@@ -12236,6 +12257,9 @@ msgid ""
 "**edit:<entity_type>:<entity_subtype>** "
 "**view:<entity_type>:<entity_subtype>**"
 msgstr ""
+"**add:<entity_type>:<entity_subtype>** "
+"**edit:<entity_type>:<entity_subtype>** "
+"**view:<entity_type>:<entity_subtype>**"
 
 #: ../../guides/routing.rst:458
 msgid ""
@@ -12244,6 +12268,10 @@ msgid ""
 "``edit:<entity_type>:<entity_subtype>`` or the display name of the entity "
 "(by calling ``$entity->getDisplayName()``."
 msgstr ""
+"Заголовок страницы будет языковым ключом "
+"``add:<entity_type>:<entity_subtype>``, "
+"``edit:<entity_type>:<entity_subtype>`` или отображаемое имя сущности (путем"
+" вызова ``$entity->getDisplayName()``."
 
 #: ../../guides/routing.rst:461
 msgid ""
@@ -12251,6 +12279,9 @@ msgid ""
 " is allowed to create the ``<entity_type>:<entity_subtype>`` in the provided"
 " container."
 msgstr ""
+"Для страницы ``add`` будут проверяться права доступа: разрешено ли вошедшему"
+" в систему пользователю создавать ``<entity_type>:<entity_subtype>`` в "
+"указанном контейнере."
 
 #: ../../guides/routing.rst:464
 msgid ""
@@ -12258,6 +12289,10 @@ msgid ""
 "user is allowed to edit the given entity and that the given entity is of the"
 " ``<entity_type>:<entity_subtype>`` as defined in the route name."
 msgstr ""
+"Для страницы ``edit`` проверяются права доступа: имеет ли вошедший в систему"
+" пользователь разрешение на редактирование указанной сущности и "
+"соответствует ли эта сущность типу ``<entity_type>:<entity_subtype>``, "
+"определённому в названии маршрута."
 
 #: ../../guides/routing.rst:467
 msgid ""
@@ -12265,6 +12300,9 @@ msgid ""
 "allowed to view the given entity and that the given entity is of the "
 "``<entity_type>:<entity_subtype>`` as defined in the route name."
 msgstr ""
+"Для страницы ``view`` будут проверяться права доступа: имеет ли посетитель "
+"разрешение на просмотр указанного объекта и соответствует ли этот объект "
+"типу ``<entity_type>:<entity_subtype>``, как определено в названии маршрута."
 
 #: ../../guides/routing.rst:506
 msgid "The ``route:rewrite`` event"

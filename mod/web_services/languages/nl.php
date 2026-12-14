@@ -63,6 +63,7 @@ return array(
 	'webservices:api_key:public' => "Publieke sleutel:",
 	'webservices:api_key:secret' => "Geheime sleutel:",
 	'webservices:api_key:secret:show' => "Toon geheime sleutel",
+	'webservices:api_key:last_refresh' => "Laatste verversing: %s",
 	
 	'webservices:action:api_key:edit:success' => "Het API token is succesvol opgeslagen",
 	'webservices:action:api_key:regenerate:success' => "De API sleutels zijn vernieuwd",
@@ -77,8 +78,22 @@ return array(
 	'web_services:settings:authentication:description' => "Sommige API methodes vereisen dat verzoeken zichzelf authenticeren. Er moet dan een API key pair (public en secret key) worden aangeleverd.
 
 Let er op dat er minstens één API authenticatie methode actief moet zijn om de API verzoeken te autoriseren.",
+	
+	'web_services:settings:authentication:api' => "Applicatie instellingen",
 	'web_services:settings:authentication:allow_key' => "Sta basic API public key authenticatie toe",
 	'web_services:settings:authentication:allow_key:help' => "De API public key wordt aangeleverd als een parameter in het verzoek",
+	'web_services:settings:authentication:allow_header' => "Sta API authenticatie toe door middel van een header",
+	'web_services:settings:authentication:allow_header:help' => "De publieke API sleutel kan worden opgegeven in de 'X-Elgg-apikey' header tijdens het verzoek.",
 	'web_services:settings:authentication:allow_hmac' => "Sta HMAC header API authenticatie toe",
 	'web_services:settings:authentication:allow_hmac:help' => "Voor HMAC authenticatie moeten speciale headers worden meegeleverd in het API verzoek om de authenticiteit te controleren.",
+	
+	'web_services:settings:authentication:user' => "Gebruiker instellingen",
+	'web_services:settings:authentication:user:token' => "Sta het toe om het gebruikers token op te sturen als POST/GET variabele",
+	'web_services:settings:authentication:user:token:help' => "Voor API verzoeken die gebruiker authenticatie vereisen kan het token worden opgestuurd als de POST/GET variabele 'auth_token'.",
+	'web_services:settings:authentication:user:bearer' => "Sta het toe om het gebruikers token op de sturen in een Bearer Authorization header",
+	'web_services:settings:authentication:user:bearer:help' => "Voor API verzoeken die gebruiker authenticatie vereisen kan het token worden opgestuurd in een Bearer Authorization header.",
+	
+	// upgrades
+	'web_services:upgrade:2026120101:title' => "Update de API steutel generatie tijd",
+	'web_services:upgrade:2026120101:description' => "API sleutels houden in de database bij wanneer ze zijn gegenereerd. Update deze tijd voor oudere sleutels.",
 );

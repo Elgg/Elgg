@@ -118,9 +118,9 @@ Pour commencer l'installation, cliquez sur le bouton Suivant.",
 
 	'install:complete:instructions' => 'Votre site Elgg est maintenant prêt à être utilisé. Cliquez sur le bouton ci-dessous pour vous rendre sur votre site.',
 	'install:complete:gotosite' => 'Aller sur le site',
-	'install:complete:admin_notice' => 'Bienvenue sur votre site Elgg ! Pour plus d\'options, lisez le %s.',
-	'install:complete:admin_notice:link_text' => 'pages de paramètres',
-	'install:complete:admin_notice:custom_index' => 'Le plugin Front Page Demo a été activé afin que vous puissiez gérer votre page d\'accueil. Configurez-le ici : %s.',
+	'install:complete:admin_notice' => 'Bienvenue sur votre site Elgg ! Pour plus d\'options, lisez le %s.', // deprecated, remove in 8.0
+	'install:complete:admin_notice:link_text' => 'pages de paramètres', // deprecated, remove in 8.0
+	'install:complete:admin_notice:custom_index' => 'Le plugin Front Page Demo a été activé afin que vous puissiez gérer votre page d\'accueil. Configurez-le ici : %s.',  // deprecated, remove in 8.0
 
 	'InstallationException:CannotLoadSettings' => 'Elgg n\'a pas pu charger le ficher de configuration. Celui-ci n\'existe pas ou alors il y a un problème de permissions. ',
 

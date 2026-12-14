@@ -589,6 +589,7 @@ Het zorgt er voor dat Elgg geen database verbinding hoeft op te zetten op het mo
 	'admin:upgrades:run' => 'Start alle upgrades',
 	'admin:upgrades:error:invalid_upgrade' => 'Entity %s bestaat niet of is geen geldig type van een ElggUpgrade',
 	'admin:upgrades:error:invalid_batch' => 'Batch runner voor de upgrade %s (%s) kon niet worden geïnstantieerd',
+	'admin:upgrades:error:completed' => 'Deze upgrade is al afgerond',
 	'admin:upgrades:completed' => 'Upgrade "%s" is afgerond om %s',
 	'admin:upgrades:completed:errors' => 'Upgrade "%s" is afgerond om %s, maar bevatte %s fouten',
 	'admin:upgrades:failed' => 'Upgrade "%s" is mislukt',
@@ -660,16 +661,17 @@ Het zorgt er voor dat Elgg geen database verbinding hoeft op te zetten op het mo
 	'admin:widget:admin_welcome:intro' => 'Welkom in Elgg! Op dit moment kijk je naar het beheerdersdashboard. Dit is makkelijk om te zien wat er op je site gebeurt.',
 
 	'admin:widget:admin_welcome:registration' => "Registratie voor nieuwe gebruikers is op dit moment uitgeschakeld. Je kunt dit activeren op de %s pagina.",
-	'admin:widget:admin_welcome:admin_overview' => "Navigatie door het beheer gedeelte is mogelijk door het menu aan de rechterkant. Dit is georganiseerd in drie secties:
+	'admin:widget:admin_welcome:admin_overview' => "Navigatie door het beheer gedeelte is georganiseerd in verschillende secties:
 	<dl>
 		<dt>Beheer</dt><dd>Basis taken zoals het beheren van gebruikers, bekijken van gerapporteerde content en het activeren van plugins</dd>
 		<dt>Configureer</dt><dd>Incidentele taken zoals het wijzigen van de site naam, of het configureren van plugin instellingen</dd>
+		<dt>Hulpmiddelen</dt><dd>Verschillende functionaliteiten om je site te beheren</dd>
 		<dt>Informatie</dt><dd>Informatie over je website zoals content statistieken</dd>
 		<dt>Ontwikkel</dt><dd>Voor ontwikkelaars welke bezig zijn met het ontwikkelen van een plugin of een theme. (Vereist de developer plugin)</dd>
-</dl>",
+	</dl>",
 
-	// argh, this is ugly
-	'admin:widget:admin_welcome:outro' => '<br>Controleer de links onderaan de pagina voor meer informatie en bedankt voor het gebruik van Elgg!',
+	'admin:widget:admin_welcome:custom_index' => 'De Front Page Demo plugin is ingeschakeld om de startpagina mee te beheren. Je kunt dit hier %s configureren.',
+	'admin:widget:admin_welcome:outro' => 'Controleer de links onderaan de pagina voor meer informatie en bedankt voor het gebruik van Elgg!',
 
 	'admin:widget:control_panel' => 'Configuratiescherm',
 	'admin:widget:control_panel:help' => "Biedt snelle toegang tot veelgebruikte opties",
@@ -1571,6 +1573,7 @@ Nadat je bent aangemeld raden we je aan je wachtwoord te wijzigen.',
 	'upgrade:finished' => 'Upgrade is voltooid.',
 	'upgrade:finished_with_errors' => '<p>De upgrade is afgerond, maar er zijn fouten geconstateerd. Ververs de pagina en probeer de upgrade opnieuw uit te voeren.</p></p><br />Als de fouten zich opnieuw voordoen, kijk dan in je serverlog of daar een mogelijke oorzaak te vinden is. Je kunt bijstand krijgen bij het oplossen van de fout op de community van Elgg <a href="http://community.elgg.org/groups/profile/179063/elgg-technical-support">in de groep \'technisch(e) support\'</a>',
 	'upgrade:should_be_skipped' => 'Geen items om te upgraden',
+	'upgrade:should_be_skipped:notice' => 'Er zijn geen items om bij te werken. Deze upgrade is nu gemarkeerd als afgerond.',
 	'upgrade:count_items' => '%d items om te upgraden',
 	
 	// Strings specific for the database guid columns reply upgrade

@@ -421,9 +421,6 @@ Consente a Elgg di saltare la connessione al database quando servono file JavaSc
 	'admin:widget:admin_welcome:help' => "Piccola introduzione all'area amministrativa di Elgg",
 	'admin:widget:admin_welcome:intro' => 'Benvenuti in Elgg! In questo momento siete di fronte al pannello di controllo che viene utilizzato per tenere sotto controllo quello che sta succedendo nel sito.',
 
-	// argh, this is ugly
-	'admin:widget:admin_welcome:outro' => '<br />Consultate anche le risorse accessibili tramite i link di fondo pagina e soprattutto grazie che state usando Elgg!',
-
 	'admin:widget:control_panel' => 'Pannello di controllo',
 	'admin:widget:control_panel:help' => "Fornisce un facile accesso ai controlli più comuni",
 

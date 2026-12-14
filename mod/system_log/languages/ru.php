@@ -8,6 +8,11 @@
 return array(
 	'admin:administer_utilities:logbrowser' => 'Журнал логов',
 	
+	'system_log:settings:enable_ip_logging' => 'Записывать IP-адрес клиента',
+	'system_log:settings:enable_ip_logging:help' => 'При включении этой функции IP-адрес клиента, выполняющего действие, записывается в журнал',
+	'system_log:settings:clear_ip_addresses' => 'Очистить записанные IP-адреса',
+	'system_log:action:clear_ip_addresses:success' => 'IP-адреса удалены из таблицы системного журнала',
+	
 	'logbrowser:search' => 'Уточнить результаты',
 	'logbrowser:user' => 'Имя пользователя для поиска',
 	'logbrowser:starttime' => 'Начальное время (например, "в прошлый понедельник", "1 час назад")',
