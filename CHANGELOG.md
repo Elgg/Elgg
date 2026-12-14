@@ -1,3 +1,15 @@
+<a name="7.1.5"></a>
+### 7.1.5 (2026-12-14)
+
+#### Contributors
+
+* Jerôme Bakker (2)
+
+#### Bug fixes
+
+* **webservices:** default api output [ba11ece6f](https://github.com/Elgg/Elgg/commit/ba11ece6f7ccfeefa6ab37562721b9a3dea699c4)
+
+
 <a name="7.1.4"></a>
 ### 7.1.4 (2026-11-27)
 
