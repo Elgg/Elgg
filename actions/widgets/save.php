@@ -25,6 +25,11 @@ if (!$widget->canEdit()) {
 }
 
 foreach ($params as $name => $value) {
+	if (in_array($name, \ElggWidget::PRIMARY_ATTR_NAMES) || in_array($name, ['handler', 'context', 'column', 'order'])) {
+		// prevent abuse
+		continue;
+	}
+	
 	$widget->$name = $value;
 }
 
