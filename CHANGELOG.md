@@ -266,6 +266,19 @@
 * **profile:** the Twitter profile field has been removed [6095844fb](https://github.com/Elgg/Elgg/commit/6095844fbebd7f42199d1dae11c8c562f7235d6a) closes [#14925](https://github.com/Elgg/Elgg/issues/14925)
 
 
+<a name="6.3.12"></a>
+### 6.3.12 (2026-12-14)
+
+#### Contributors
+
+* Jerôme Bakker (4)
+
+#### Bug fixes
+
+* **widgets:** prevent saving of some widget attributes [9a699cae3](https://github.com/Elgg/Elgg/commit/9a699cae354497413167006ef7959796b1fac772)
+* **web_services:** do not disclose expected HMAC in authentication error [b476efa0e](https://github.com/Elgg/Elgg/commit/b476efa0e64fd408cbbdf0384e4ea74f0af7a362)
+
+
 <a name="6.3.11"></a>
 ### 6.3.11 (2026-11-25)
 
