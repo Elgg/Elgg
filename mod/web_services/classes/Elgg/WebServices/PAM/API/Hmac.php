@@ -41,8 +41,8 @@ class Hmac {
 			$api_header->method === 'POST' ? $api_header->posthash : ''
 		);
 		
-		if ($api_header->hmac !== $hmac) {
-			throw new SecurityException("HMAC is invalid. {$api_header->hmac} != [calc]{$hmac}");
+		if (!hash_equals($hmac, (string) $api_header->hmac)) {
+			throw new SecurityException('HMAC is invalid.');
 		}
 		
 		// Now make sure this is not a replay
