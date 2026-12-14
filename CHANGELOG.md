@@ -1,3 +1,15 @@
+<a name="7.1.5"></a>
+### 7.1.5 (2026-12-14)
+
+#### Contributors
+
+* Jerôme Bakker (2)
+
+#### Bug fixes
+
+* **webservices:** default api output [ba11ece6f](https://github.com/Elgg/Elgg/commit/ba11ece6f7ccfeefa6ab37562721b9a3dea699c4)
+
+
 <a name="7.1.4"></a>
 ### 7.1.4 (2026-11-27)
 
@@ -264,6 +276,19 @@
 * **cache:** built-in support for Redis and Memcached has been removed [7b2d6158e](https://github.com/Elgg/Elgg/commit/7b2d6158e95d2012e1f9a6895e052983c2858831)
 * **css:** CSS Crush preprocessing has been removed [7301391b5](https://github.com/Elgg/Elgg/commit/7301391b5c0b29e781f54c549b9a5c1cae5f8d1e)
 * **profile:** the Twitter profile field has been removed [6095844fb](https://github.com/Elgg/Elgg/commit/6095844fbebd7f42199d1dae11c8c562f7235d6a) closes [#14925](https://github.com/Elgg/Elgg/issues/14925)
+
+
+<a name="6.3.12"></a>
+### 6.3.12 (2026-12-14)
+
+#### Contributors
+
+* Jerôme Bakker (4)
+
+#### Bug fixes
+
+* **widgets:** prevent saving of some widget attributes [9a699cae3](https://github.com/Elgg/Elgg/commit/9a699cae354497413167006ef7959796b1fac772)
+* **web_services:** do not disclose expected HMAC in authentication error [b476efa0e](https://github.com/Elgg/Elgg/commit/b476efa0e64fd408cbbdf0384e4ea74f0af7a362)
 
 
 <a name="6.3.11"></a>
