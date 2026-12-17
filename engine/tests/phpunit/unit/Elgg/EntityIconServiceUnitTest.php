@@ -89,6 +89,8 @@ class EntityIconServiceUnitTest extends \Elgg\UnitTestCase {
 		$dir = (new \Elgg\EntityDirLocator($this->entity->owner_guid))->getPath();
 		$this->owner_dir_path = _elgg_services()->config->dataroot . $dir;
 		elgg_delete_directory($this->owner_dir_path);
+		
+		elgg_set_config('webp_enabled', true);
 	}
 
 	public function down() {
@@ -211,10 +213,15 @@ class EntityIconServiceUnitTest extends \Elgg\UnitTestCase {
 		$service = $this->createService();
 
 		$icon = $service->getIcon($this->entity, 'small');
-		$this->assertEquals(Paths::sanitize("{$this->entity_dir_path}icons/icon/small.jpg", false), $icon->getFilenameOnFilestore());
+		$this->assertEquals(Paths::sanitize("{$this->entity_dir_path}icons/icon/small.webp", false), $icon->getFilenameOnFilestore());
 
 		$cover = $service->getIcon($this->entity, 'small', 'cover');
-		$this->assertEquals(Paths::sanitize("{$this->entity_dir_path}icons/cover/small.jpg", false), $cover->getFilenameOnFilestore());
+		$this->assertEquals(Paths::sanitize("{$this->entity_dir_path}icons/cover/small.webp", false), $cover->getFilenameOnFilestore());
+		
+		// test with webp disabled
+		elgg_set_config('webp_enabled', false);
+		$icon = $service->getIcon($this->entity, 'small');
+		$this->assertEquals(Paths::sanitize("{$this->entity_dir_path}icons/icon/small.jpg", false), $icon->getFilenameOnFilestore());
 	}
 
 	public function testCanReplaceIconFile() {
@@ -236,10 +243,10 @@ class EntityIconServiceUnitTest extends \Elgg\UnitTestCase {
 		$service = $this->createService();
 
 		$icon = $service->getIcon($this->entity, 'small');
-		$this->assertEquals(Paths::sanitize("{$this->owner_dir_path}foo/bar/icon/small.jpg", false), $icon->getFilenameOnFilestore());
+		$this->assertEquals(Paths::sanitize("{$this->owner_dir_path}foo/bar/icon/small.webp", false), $icon->getFilenameOnFilestore());
 
 		$cover = $service->getIcon($this->entity, 'large', 'cover');
-		$this->assertEquals(Paths::sanitize("{$this->owner_dir_path}foo/bar/cover/large.jpg", false), $cover->getFilenameOnFilestore());
+		$this->assertEquals(Paths::sanitize("{$this->owner_dir_path}foo/bar/cover/large.webp", false), $cover->getFilenameOnFilestore());
 	}
 
 	public function testThrowsExceptionOnInvalidEventHandlerReturnForIconFile() {

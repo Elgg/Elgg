@@ -391,7 +391,7 @@ class EntityIconService {
 			throw new UnexpectedValueException("'entity:{$type}:file', {$entity_type} event must return an instance of \ElggIcon");
 		}
 		
-		if ($size !== 'master' && $this->hasWebPSupport()) {
+		if ($size !== 'master' && $this->images->hasWebPSupport()) {
 			if (pathinfo($icon->getFilename(), PATHINFO_EXTENSION) === 'jpg') {
 				$icon->setFilename(substr($icon->getFilename(), 0, -3) . 'webp');
 			}
@@ -682,14 +682,5 @@ class EntityIconService {
 		}
 		
 		return $auto_coords;
-	}
-
-	/**
-	 * Checks if browser has WebP support and if the webserver is able to generate
-	 *
-	 * @return bool
-	 */
-	protected function hasWebPSupport(): bool {
-		return in_array('image/webp', $this->request->getAcceptableContentTypes()) && $this->images->hasWebPSupport();
 	}
 }
