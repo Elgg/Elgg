@@ -233,6 +233,7 @@ class Service {
 					'class' => "elgg-{$menu_name}-dropdown-menu",
 				],
 				'children' => $items,
+				'show_with_empty_children' => false, // handles cases where children have no menu item output
 			]),
 		]);
 		
