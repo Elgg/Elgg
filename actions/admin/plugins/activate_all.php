@@ -57,7 +57,7 @@ do {
 		unset($plugins[$key]);
 		
 		// remove errors set from previous loop
-		unset($errors[$plugin->getDisplayName()]);
+		unset($errors[$plugin->getID()]);
 	}
 	
 	if (!$additional_plugins_activated) {
